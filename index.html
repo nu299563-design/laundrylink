@@ -6,40 +6,48 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="LaundryLink — misplaced clothes, uncollected bags and timing updates for IIM Bodh Gaya hostel laundry, sorted by your schedule group." />
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
     <title>LaundryLink</title>
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #f4f5f7;
+        --bg: #f4f5f6;
         --surface: #ffffff;
-        --surface-alt: #eceef1;
-        --text: #232a35;
-        --dim: #5c6675;
-        --border: #d8dde3;
+        --surface-alt: #eceef0;
+        --illus-bg: #eef2f1;
+        --text: #26303a;
+        --dim: #5d6874;
+        --border: #d4dade;
         --accent: #2f6f6a;
-        --accent-soft: #e2efec;
+        --accent-dark: #265a56;
+        --accent-soft: #e3efec;
         --on-accent: #ffffff;
         --good: #2f6f5e;
-        --good-bg: #e3f0ea;
-        --warn: #8a5a12;
-        --warn-bg: #f7ecd4;
-        --radius: 14px;
+        --good-bg: #e4f0ea;
+        --warn: #845712;
+        --warn-bg: #f6ecd3;
+        --star: #b07d1e;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #16191d;
-          --surface: #1f2329;
-          --surface-alt: #282e36;
-          --text: #e6e9ed;
-          --dim: #a3adb9;
-          --border: #363e48;
-          --accent: #6fb3ab;
-          --accent-soft: #22332f;
-          --on-accent: #10201e;
-          --good: #7fc4ae;
-          --good-bg: #1e3229;
-          --warn: #e0b96a;
-          --warn-bg: #38301c;
+          --bg: #171a1d;
+          --surface: #20242a;
+          --surface-alt: #2a2f37;
+          --illus-bg: #232c2b;
+          --text: #e6e9ec;
+          --dim: #a6afba;
+          --border: #39414b;
+          --accent: #74b5ad;
+          --accent-dark: #8fc4bd;
+          --accent-soft: #243633;
+          --on-accent: #12211f;
+          --good: #82c5af;
+          --good-bg: #20332a;
+          --warn: #dfb96d;
+          --warn-bg: #38301d;
+          --star: #e3b959;
         }
       }
       * { box-sizing: border-box; }
@@ -47,416 +55,708 @@
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        line-height: 1.5;
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      button, select, input { font: inherit; min-height: 2.75rem; }
+      button, select, input, textarea { font: inherit; }
       button { cursor: pointer; }
-      main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-      section { margin-top: 2.25rem; }
-      h1 { font-size: 1.875rem; margin: 0; letter-spacing: -0.01em; }
-      h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
-      h3 { font-size: 1rem; margin: 0 0 0.5rem; }
-      .subtitle { margin: 0.35rem 0 0; color: var(--dim); font-size: 1rem; }
-      .demo-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--dim); }
-      .section-intro { margin: 0 0 1rem; color: var(--dim); font-size: 0.9375rem; }
+      main { max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
+      h1 { font-size: 1.6rem; margin: 0; font-weight: 700; }
+      h2 { font-size: 1.25rem; margin: 0 0 0.25rem; font-weight: 700; }
+      h3 { font-size: 1.05rem; margin: 0; font-weight: 700; }
+      .section-intro { margin: 0 0 1rem; color: var(--dim); }
+      [hidden] { display: none !important; }
 
-      .page-nav { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .page-nav a {
-        color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 600;
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: 999px; padding: 0.45rem 0.9rem;
+      /* Tab bar */
+      .tabbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        margin: 0 -1rem;
+        padding: 0 0.5rem;
       }
-      .page-nav a:hover { border-color: var(--accent); color: var(--accent); }
+      .tabbar-inner { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 52rem; margin: 0 auto; }
+      .tab-btn {
+        border: 0; background: none; color: var(--dim);
+        padding: 0.8rem 0.15rem 0.65rem;
+        font-size: 0.95rem; font-weight: 600;
+        border-bottom: 3px solid transparent;
+        min-height: 2.9rem;
+      }
+      .tab-btn:hover { color: var(--text); }
+      .tab-btn[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+      @media (max-width: 430px) { .tab-btn { font-size: 0.83rem; } }
+
+      .panel { padding-top: 1.4rem; }
+      .panel > section { margin-top: 1.9rem; }
+      .panel > section:first-of-type { margin-top: 1.4rem; }
 
       /* Tutorial */
-      .tutorial-grid { display: grid; gap: 0.75rem; }
-      @media (min-width: 640px) { .tutorial-grid { grid-template-columns: 1fr 1fr; } }
-      .tutorial-card {
+      .tutorial-head { margin-bottom: 0.4rem; }
+      .tutorial-head p { margin: 0.3rem 0 0; color: var(--dim); }
+      .flow { margin-top: 1.9rem; }
+      .flow-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+      .flow-head p { margin: 0; color: var(--dim); font-size: 0.95rem; }
+      .step-grid {
+        display: grid; gap: 0.7rem; margin-top: 0.8rem;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 640px) { .step-grid { grid-template-columns: repeat(3, 1fr); } }
+      .step-card {
         background: var(--surface); border: 1px solid var(--border);
-        border-radius: var(--radius); padding: 1.1rem 1.1rem 0.9rem;
+        border-radius: 8px; overflow: hidden; position: relative;
       }
-      .tutorial-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-      .tutorial-steps li {
-        counter-increment: step; position: relative;
-        padding: 0 0 0.65rem 2.15rem; font-size: 0.9375rem; color: var(--dim);
-      }
-      .tutorial-steps li:last-child { padding-bottom: 0.15rem; }
-      .tutorial-steps li::before {
-        content: counter(step); position: absolute; left: 0; top: 0.05rem;
-        width: 1.5rem; height: 1.5rem; border-radius: 50%;
-        background: var(--accent-soft); color: var(--accent);
-        font-size: 0.8125rem; font-weight: 700;
+      .step-num {
+        position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2;
+        width: 1.45rem; height: 1.45rem; border-radius: 50%;
+        background: var(--accent); color: var(--on-accent);
+        font-size: 0.85rem; font-weight: 700;
         display: flex; align-items: center; justify-content: center;
       }
-      .tutorial-steps strong { color: var(--text); font-weight: 600; }
+      .illus {
+        background: var(--illus-bg);
+        border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center;
+        padding: 0.7rem 0.5rem 0.55rem;
+      }
+      .illus svg { width: 100%; max-width: 8.2rem; height: auto; display: block; }
+      .illus .ln { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .illus .ln-soft { fill: none; stroke: var(--dim); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .illus .ln-accent { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .illus .fill-surface { fill: var(--surface); stroke: var(--text); stroke-width: 2.4; stroke-linejoin: round; }
+      .illus .fill-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+      .illus .fill-solid { fill: var(--accent); }
+      .illus .fill-warn { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 2.2; stroke-linejoin: round; }
+      .illus text { font-family: inherit; font-weight: 700; fill: var(--accent); }
+      .step-body { padding: 0.65rem 0.8rem 0.8rem; }
+      .step-body h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; }
+      .step-body p { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.92rem; line-height: 1.35; }
+      .tutorial-end { margin-top: 2.2rem; text-align: center; }
+      .install-note {
+        margin: 1rem auto 0; max-width: 34rem;
+        background: var(--surface-alt); border: 1px solid var(--border);
+        border-radius: 8px; padding: 0.8rem 1rem; color: var(--dim); font-size: 0.95rem;
+      }
 
       /* Group / hostel selector */
       .group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      @media (min-width: 640px) { .group-grid { grid-template-columns: repeat(4, 1fr); } }
       .group-btn {
         text-align: left; border: 1px solid var(--border); background: var(--surface);
-        border-radius: var(--radius); padding: 0.8rem; color: var(--text);
+        border-radius: 8px; padding: 0.65rem 0.75rem; color: var(--text); min-height: 2.75rem;
       }
-      .group-btn[aria-pressed="true"] {
-        border-color: var(--accent); background: var(--accent-soft);
-        box-shadow: 0 0 0 1px var(--accent);
-      }
+      .group-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
       .group-btn .g-name { display: block; font-weight: 700; }
-      .group-btn .g-hostels { display: block; font-size: 0.75rem; color: var(--dim); margin-top: 0.15rem; line-height: 1.35; }
-      .hostel-row { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .group-btn .g-hostels { display: block; font-size: 0.78rem; color: var(--dim); margin-top: 0.1rem; line-height: 1.3; }
+      .hostel-row { margin-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
       .hostel-btn {
-        border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600;
+        border-radius: 6px; padding: 0.45rem 0.85rem; font-weight: 600; min-height: 2.6rem;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
       }
       .hostel-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
       .group-meta {
-        margin-top: 1rem; background: var(--surface); border: 1px solid var(--border);
-        border-radius: var(--radius); padding: 0.9rem 1rem;
-        font-size: 0.9375rem; color: var(--dim); line-height: 1.6;
+        margin: 0.85rem 0 0; background: var(--surface); border: 1px solid var(--border);
+        border-radius: 8px; padding: 0.75rem 0.95rem; color: var(--dim);
       }
-      .group-meta .dates { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--text); }
+      .group-meta .dates { font-weight: 700; color: var(--text); }
       .group-meta strong { color: var(--text); }
 
-      /* Role toggle */
-      .role-toggle {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem;
-        background: var(--surface-alt); border-radius: 1rem; padding: 0.25rem;
-      }
-      .role-toggle button {
-        border: 0; border-radius: 0.75rem; background: transparent; color: var(--dim);
-        padding: 0.75rem 1rem; font-weight: 700; font-size: 1rem;
-      }
-      .role-toggle button[aria-pressed="true"] {
-        background: var(--surface); color: var(--text);
-        box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-      }
-      .notice { margin-top: 1rem; border-radius: 0.75rem; padding: 0.8rem 1rem; font-size: 0.9375rem; font-weight: 600; display: none; }
+      .notice { margin-top: 1rem; border-radius: 8px; padding: 0.75rem 1rem; font-weight: 600; display: none; }
       .notice.show { display: block; }
-      .notice.good { background: var(--good-bg); color: var(--good); }
-      .notice.warn { background: var(--warn-bg); color: var(--warn); }
+      .notice.good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good); }
 
       /* Cards and lists */
-      .card {
-        border: 1px solid var(--border); background: var(--surface);
-        border-radius: var(--radius); padding: 1rem;
-        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-      }
+      .card { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 0.95rem 1rem; }
       .stack { display: grid; gap: 0.5rem; }
-      .badge {
-        display: inline-block; border-radius: 999px; padding: 0.125rem 0.55rem;
-        font-size: 0.75rem; font-weight: 700; vertical-align: middle;
-      }
+      .badge { display: inline-block; border-radius: 4px; padding: 0.05rem 0.45rem; font-size: 0.78rem; font-weight: 700; vertical-align: middle; }
       .badge.good { background: var(--good-bg); color: var(--good); }
       .badge.warn { background: var(--warn-bg); color: var(--warn); }
       .badge.plain { background: var(--surface-alt); color: var(--dim); }
-      .item-title { font-weight: 700; font-size: 1rem; }
-      .item-meta { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); line-height: 1.5; }
-      .empty { font-size: 0.9375rem; color: var(--dim); margin: 0; }
+      .item-title { font-weight: 700; }
+      .item-meta { margin: 0.2rem 0 0; font-size: 0.92rem; color: var(--dim); }
+      .empty { color: var(--dim); margin: 0; }
       .item-row { display: flex; gap: 0.85rem; align-items: flex-start; }
       .item-row .grow { flex: 1; min-width: 0; }
-      .thumb {
-        width: 4rem; height: 4rem; object-fit: cover; flex: none;
-        border-radius: 0.65rem; border: 1px solid var(--border); background: var(--surface-alt);
-      }
-      .thumb-pair { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+      .thumb { width: 4rem; height: 4rem; object-fit: cover; flex: none; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-alt); }
+      .thumb-pair { display: flex; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap; }
       .thumb-pair figure { margin: 0; }
-      .thumb-pair figcaption { font-size: 0.75rem; color: var(--dim); margin-top: 0.2rem; text-align: center; }
+      .thumb-pair figcaption { font-size: 0.78rem; color: var(--dim); margin-top: 0.2rem; text-align: center; }
 
       /* Forms */
       .form-grid { display: grid; gap: 0.85rem; }
       .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-      @media (max-width: 420px) { .form-2col { grid-template-columns: 1fr; } }
+      @media (max-width: 460px) { .form-2col { grid-template-columns: 1fr; } }
       label.field { display: block; }
-      label.field > span { display: block; margin-bottom: 0.3rem; font-size: 0.875rem; font-weight: 600; }
+      label.field > span, .field-label { display: block; margin-bottom: 0.3rem; font-weight: 600; font-size: 0.95rem; }
       .input {
-        width: 100%; border-radius: 0.7rem; border: 1px solid var(--border);
-        background: var(--surface); padding: 0.55rem 0.75rem; font-size: 1rem; color: var(--text);
+        width: 100%; border-radius: 6px; border: 1px solid var(--border);
+        background: var(--surface); padding: 0.55rem 0.7rem; color: var(--text); min-height: 2.75rem;
       }
+      textarea.input { min-height: 5.5rem; resize: vertical; }
       .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-      input[type="file"].input { padding: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--dim); }
+      input[type="file"].input { color: var(--dim); }
       .photo-preview { display: none; margin-top: 0.6rem; align-items: center; gap: 0.75rem; }
       .photo-preview.show { display: flex; }
-      .photo-preview img {
-        width: 4.5rem; height: 4.5rem; object-fit: cover;
-        border-radius: 0.65rem; border: 1px solid var(--border);
-      }
+      .photo-preview img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
       .primary {
-        width: 100%; border: 0; border-radius: 0.7rem; background: var(--accent);
-        color: var(--on-accent); padding: 0.8rem 1rem; font-size: 1rem; font-weight: 700;
+        border: 1px solid var(--accent); border-radius: 6px; background: var(--accent);
+        color: var(--on-accent); padding: 0.7rem 1.2rem; font-weight: 700; min-height: 2.9rem;
       }
+      .primary:hover { background: var(--accent-dark); }
+      .primary.wide { width: 100%; }
+      .primary.big { font-size: 1.1rem; padding: 0.85rem 2rem; }
       .small-btn {
-        border-radius: 0.7rem; border: 1px solid var(--border); background: var(--surface-alt);
-        padding: 0.55rem 0.85rem; font-size: 0.875rem; font-weight: 600; color: var(--text);
+        border-radius: 6px; border: 1px solid var(--border); background: var(--surface-alt);
+        padding: 0.5rem 0.85rem; font-weight: 600; color: var(--text); min-height: 2.6rem;
       }
       .mt2 { margin-top: 0.5rem; }
       .mt3 { margin-top: 0.75rem; }
-      .form-error { font-size: 0.875rem; font-weight: 700; color: var(--warn); margin: 0; display: none; }
+      .form-error { font-weight: 700; color: var(--warn); margin: 0; display: none; }
       .form-error.show { display: block; }
-      .hint { margin: 0 0 0.9rem; font-size: 0.9375rem; color: var(--dim); }
+      .hint { margin: 0 0 0.9rem; color: var(--dim); }
       .bag-row { display: flex; gap: 0.5rem; align-items: end; }
       .bag-row .grow { flex: 1; }
-      .bag-result { margin-top: 0.85rem; border-radius: 0.7rem; padding: 0.8rem 1rem; font-size: 0.9375rem; font-weight: 600; display: none; }
+      .bag-result { margin-top: 0.85rem; border-radius: 6px; padding: 0.75rem 1rem; font-weight: 600; display: none; }
       .bag-result.show { display: block; }
       .bag-result.warn { background: var(--warn-bg); color: var(--warn); }
       .bag-result.good { background: var(--good-bg); color: var(--good); }
-      .claim-actions { display: flex; gap: 0.5rem; }
+      .claim-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
       .claim-actions .primary { flex: 1; }
 
-      /* Schedule */
-      .schedule-grid { display: grid; gap: 0.5rem; }
-      @media (min-width: 640px) { .schedule-grid { grid-template-columns: 1fr 1fr; } }
-      .schedule-grid p { margin: 0; }
-      .schedule-grid .s-title { font-weight: 700; }
-      .schedule-grid .s-hostels { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
-      .schedule-grid .s-dates { margin-top: 0.35rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; font-weight: 700; }
-      .schedule-grid .s-times { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
-      .schedule-grid .card.is-current { border-color: var(--accent); background: var(--accent-soft); }
-      .install-note {
-        margin-top: 1rem; border-radius: var(--radius); background: var(--surface-alt);
-        padding: 0.9rem 1rem; font-size: 0.9375rem;
+      /* Stars */
+      .stars { display: flex; gap: 0.25rem; }
+      .star-btn {
+        border: 0; background: none; padding: 0.2rem 0.3rem;
+        font-size: 1.9rem; line-height: 1; color: var(--border); min-height: 2.75rem; min-width: 2.6rem;
       }
-      [hidden] { display: none !important; }
+      .star-btn.on { color: var(--star); }
+      .stars-shown { color: var(--star); letter-spacing: 0.08em; }
+      .stars-shown .off { color: var(--border); }
+
+      /* Schedule table */
+      .schedule-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+      table.schedule { width: 100%; border-collapse: collapse; }
+      table.schedule th, table.schedule td { text-align: left; padding: 0.7rem 0.85rem; vertical-align: top; }
+      table.schedule thead th { background: var(--surface-alt); font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+      table.schedule tbody tr + tr td { border-top: 1px solid var(--border); }
+      table.schedule tr.is-current td { background: var(--accent-soft); }
+      table.schedule .s-group { font-weight: 700; white-space: nowrap; }
+      table.schedule .s-dates { font-weight: 700; white-space: nowrap; }
+      @media (max-width: 700px) {
+        table.schedule thead { display: none; }
+        table.schedule, table.schedule tbody, table.schedule tr, table.schedule td { display: block; width: 100%; }
+        table.schedule tbody tr { padding: 0.55rem 0; }
+        table.schedule tbody tr + tr { border-top: 1px solid var(--border); }
+        table.schedule tbody tr + tr td { border-top: 0; }
+        table.schedule td { padding: 0.18rem 0.95rem; }
+        table.schedule td::before {
+          content: attr(data-label); display: inline-block; min-width: 7.2rem;
+          color: var(--dim); font-size: 0.88rem; font-weight: 600;
+        }
+        table.schedule td.s-group::before { content: ""; min-width: 0; }
+        table.schedule td.s-group { font-size: 1.05rem; padding-top: 0.35rem; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <!-- 1. Header -->
-      <header>
-        <h1>LaundryLink</h1>
-        <p class="subtitle">Misplaced clothes, uncollected bags and timing updates — sorted by your schedule group.</p>
-        <p class="demo-note">Shared demo for Team 4 — entries you add stay in your own browser.</p>
-        <nav class="page-nav" aria-label="Page sections">
-          <a href="#how-to-use">How to use</a>
-          <a href="#your-group">Your group</a>
-          <a href="#portal">Portal</a>
-          <a href="#schedule">Schedule</a>
-        </nav>
-      </header>
-
-      <!-- 2. Tutorial -->
-      <section id="how-to-use" aria-labelledby="tutorial-heading">
-        <h2 id="tutorial-heading">How to use LaundryLink</h2>
-        <p class="section-intro">Pick the situation that matches yours and follow the steps. Everything happens inside your schedule group and hostel, so you only see entries that concern you.</p>
-        <div class="tutorial-grid">
-          <div class="tutorial-card">
-            <h3>My clothes are lost / came in someone else's bag</h3>
-            <ol class="tutorial-steps">
-              <li>Open LaundryLink and select <strong>your schedule group and hostel</strong> below.</li>
-              <li>Stay in the <strong>Student</strong> view and go to <strong>"Report a misplaced cloth"</strong>.</li>
-              <li>Give your details: <strong>item type, colour, date given for washing, and your room number</strong> (shown only to the operator).</li>
-              <li><strong>Upload a photo</strong> of your misplaced clothes so the finder and operator can recognise them.</li>
-              <li>Submit. The portal matches your report with found items. When a match is found, you are <strong>aligned with the other student to exchange the items back</strong>, and the operator verifies your hidden detail before closing the query.</li>
-            </ol>
-          </div>
-
-          <div class="tutorial-card">
-            <h3>I found someone else's item</h3>
-            <ol class="tutorial-steps">
-              <li>Hand the item to the <strong>laundry operator</strong> at the distribution place.</li>
-              <li>The operator logs it under <strong>"Log a found item"</strong> with a photo and a hidden detail only the owner would know.</li>
-              <li>The owner sees it under <strong>"Search found items"</strong> in their hostel and taps <strong>"This is mine — claim it"</strong>.</li>
-              <li>They enter the hidden detail and their room number. The operator verifies it, both students exchange the item back, and the query is closed.</li>
-            </ol>
-          </div>
-
-          <div class="tutorial-card">
-            <h3>I missed collecting my bag</h3>
-            <ol class="tutorial-steps">
-              <li>Select your schedule group and hostel, then open <strong>"Your bag status"</strong> in the Student view.</li>
-              <li>Enter <strong>your room number</strong> and tap <strong>Check</strong>.</li>
-              <li>If the operator has flagged your bag as uncollected, you will see the flag and note here — collect it from the distribution place.</li>
-              <li>Operators flag bags left behind after distribution under <strong>"Uncollected bags"</strong>, so no bag sits unnoticed.</li>
-            </ol>
-          </div>
-
-          <div class="tutorial-card">
-            <h3>Timings changed / distribution is late</h3>
-            <ol class="tutorial-steps">
-              <li>Select <strong>your schedule group</strong> — announcements are posted per group.</li>
-              <li>Check <strong>"Operator announcements"</strong> at the top of the Student view for delays, timing changes or date changes.</li>
-              <li>The operator posts updates from the <strong>Operator</strong> view, so changes reach your whole group at once instead of by word of mouth.</li>
-            </ol>
-          </div>
+      <nav class="tabbar" aria-label="LaundryLink sections">
+        <div class="tabbar-inner" role="tablist">
+          <button type="button" class="tab-btn" role="tab" data-tab="tutorial" aria-selected="true">Tutorial</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="student" aria-selected="false">Student</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="operator" aria-selected="false">Operator</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="schedule" aria-selected="false">Schedule</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="feedback" aria-selected="false">Feedback</button>
         </div>
-      </section>
+      </nav>
 
-      <!-- 3. Group / hostel selector -->
-      <section id="your-group" aria-labelledby="group-heading">
-        <h2 id="group-heading">Your schedule group</h2>
-        <p class="section-intro">Choose your group, then your hostel. Reports, found items, flags and announcements below all belong to this selection.</p>
-        <div class="group-grid" id="group-grid"></div>
-        <div class="hostel-row" id="hostel-row" role="group" aria-label="Choose your hostel"></div>
-        <p class="group-meta" id="group-meta"></p>
-      </section>
+      <p class="notice good" id="notice" role="status"></p>
 
-      <!-- 4. Portal: role toggle + views -->
-      <section id="portal" aria-labelledby="portal-heading">
-        <h2 id="portal-heading">Portal</h2>
-        <p class="section-intro">Students report and claim items. The operator logs found items, flags uncollected bags and posts announcements.</p>
-        <div class="role-toggle" role="group" aria-label="Choose your role">
-          <button type="button" id="role-student" aria-pressed="true">Student</button>
-          <button type="button" id="role-operator" aria-pressed="false">Operator</button>
+      <!-- ============ 1. TUTORIAL ============ -->
+      <div class="panel" id="panel-tutorial" role="tabpanel">
+        <div class="tutorial-head">
+          <h1>How LaundryLink works</h1>
+          <p>Find your situation below and follow the pictures. It takes a minute.</p>
         </div>
 
-        <p class="notice good" id="notice" role="status"></p>
-
-        <!-- STUDENT VIEW -->
-        <div id="student-view">
-          <section aria-labelledby="ann-heading">
-            <h2 id="ann-heading">Operator announcements</h2>
-            <div class="stack mt3" id="student-announcements"></div>
-          </section>
-
-          <section aria-labelledby="bag-heading">
-            <h2 id="bag-heading">Your bag status</h2>
-            <div class="card mt3">
-              <form id="bag-form" class="bag-row">
-                <div class="grow">
-                  <label class="field">
-                    <span id="bag-room-label">Your room number (Shastri-9)</span>
-                    <input class="input" id="bag-room" aria-label="Your room number for bag status" placeholder="e.g. 305" autocomplete="off" />
-                  </label>
-                </div>
-                <button type="submit" class="small-btn">Check</button>
-              </form>
-              <p class="bag-result" id="bag-result"></p>
+        <!-- Flow A -->
+        <section class="flow" aria-labelledby="flow-a">
+          <div class="flow-head">
+            <h2 id="flow-a">My clothes are lost / in someone else's bag</h2>
+          </div>
+          <div class="step-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-surface" d="M40 32 h40 l4 40 a5 5 0 0 1 -5 5 h-38 a5 5 0 0 1 -5 -5 z"/>
+                  <path class="ln" d="M48 32 v-6 a12 9 0 0 1 24 0 v6"/>
+                  <path class="ln-soft" d="M46 48 h28 M46 58 h28"/>
+                  <circle class="fill-warn" cx="88" cy="26" r="13"/>
+                  <text x="88" y="32" text-anchor="middle" font-size="17">?</text>
+                </svg>
+              </div>
+              <div class="step-body"><h4>A cloth is missing</h4><p>It may have gone into another student's bag, even with name and room tags.</p></div>
             </div>
-          </section>
 
-          <section aria-labelledby="report-heading">
-            <h2 id="report-heading">Report a misplaced cloth</h2>
-            <div class="card mt3">
-              <p class="hint">Clothes can get exchanged between bags even with name and room tags. Report it here — your room number is shown only to the operator.</p>
-              <form id="report-form" class="form-grid" novalidate>
-                <div class="form-2col">
-                  <label class="field"><span>Item type</span>
-                    <input class="input" id="report-type" aria-label="Item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
-                  <label class="field"><span>Colour</span>
-                    <input class="input" id="report-colour" aria-label="Colour" placeholder="White, blue…" autocomplete="off" /></label>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <rect class="fill-surface" x="44" y="8" width="34" height="74" rx="5"/>
+                  <path class="ln-soft" d="M52 20 h18"/>
+                  <rect class="fill-accent" x="50" y="28" width="22" height="11" rx="2"/>
+                  <rect class="fill-surface" x="50" y="43" width="22" height="11" rx="2"/>
+                  <path class="ln-accent" d="M54 33.5 l3.5 3.5 l6 -6"/>
+                  <circle class="fill-solid" cx="61" cy="74" r="2.6"/>
+                  <path class="ln-accent" d="M88 62 q10 -4 8 -16 M92 40 l4 7 l-8 1"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Open the Student tab</h4><p>Select your schedule group and your hostel.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <rect class="fill-surface" x="32" y="10" width="46" height="70" rx="3"/>
+                  <path class="ln-soft" d="M41 24 h28 M41 36 h28 M41 48 h18"/>
+                  <rect class="fill-accent" x="41" y="58" width="28" height="12" rx="2"/>
+                  <path class="ln" d="M82 66 l16 -22 l7 6 l-16 22 l-9 2 z"/>
+                  <path class="ln-soft" d="M94 50 l7 6"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Report it</h4><p>Item, colour, date given for washing, and your room number.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">4</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-surface" d="M24 34 a4 4 0 0 1 4 -4 h10 l5 -8 h34 l5 8 h10 a4 4 0 0 1 4 4 v38 a4 4 0 0 1 -4 4 h-64 a4 4 0 0 1 -4 -4 z"/>
+                  <circle class="fill-accent" cx="60" cy="54" r="15"/>
+                  <circle class="ln" cx="60" cy="54" r="7"/>
+                  <path class="ln-accent" d="M60 44 v-14 M52 37 l8 -8 l8 8"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Add a photo</h4><p>Upload a photo of your misplaced clothes so they are easy to recognise.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">5</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <circle class="fill-surface" cx="28" cy="26" r="9"/>
+                  <path class="ln" d="M14 62 q2 -18 14 -18 q12 0 14 18"/>
+                  <circle class="fill-surface" cx="92" cy="26" r="9"/>
+                  <path class="ln" d="M78 62 q2 -18 14 -18 q12 0 14 18"/>
+                  <path class="ln-accent" d="M46 34 h26 M66 27 l8 7 l-8 7"/>
+                  <path class="ln-accent" d="M74 56 h-26 M54 49 l-8 7 l8 7"/>
+                  <path class="fill-accent" d="M52 70 h16 l2 10 h-20 z"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Get matched, exchange back</h4><p>The portal matches your report with a found item and aligns you with the other student.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">6</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-accent" d="M60 8 l28 9 v24 q0 26 -28 41 q-28 -15 -28 -41 v-24 z"/>
+                  <path class="ln-accent" d="M46 44 l10 10 l19 -21"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Operator verifies</h4><p>You confirm a hidden detail only you know. The operator checks it and closes the query.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Flow B -->
+        <section class="flow" aria-labelledby="flow-b">
+          <div class="flow-head"><h2 id="flow-b">I found someone else's item</h2></div>
+          <div class="step-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-surface" d="M45 18 l-22 14 l9 13 l7 -4 v37 h42 v-37 l7 4 l9 -13 l-22 -14 a15 9 0 0 1 -30 0 z"/>
+                  <circle class="fill-warn" cx="90" cy="66" r="14"/>
+                  <path class="ln" d="M84 60 a7 7 0 1 0 0.1 0 M89 71 l8 8"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Extra item in your bag</h4><p>Someone else's cloth has come back with your clothes.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <circle class="fill-surface" cx="60" cy="22" r="11"/>
+                  <path class="ln" d="M38 78 q3 -28 22 -28 q19 0 22 28"/>
+                  <rect class="fill-accent" x="46" y="56" width="28" height="18" rx="3"/>
+                  <path class="ln-soft" d="M52 63 h16 M52 69 h16"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Hand it to the operator</h4><p>Give the item to the laundry operator at the distribution place.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <rect class="fill-surface" x="30" y="12" width="44" height="66" rx="3"/>
+                  <rect class="fill-accent" x="38" y="20" width="28" height="20" rx="2"/>
+                  <circle class="ln" cx="52" cy="30" r="6"/>
+                  <path class="ln-soft" d="M38 50 h28 M38 60 h20"/>
+                  <path class="ln-accent" d="M82 58 l6 6 l12 -14"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Operator logs it</h4><p>With a photo and a hidden detail only the owner would know.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">4</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-warn" d="M34 22 h34 l28 28 l-34 34 l-28 -28 z"/>
+                  <circle class="fill-surface" cx="47" cy="35" r="5"/>
+                  <path class="ln-accent" d="M58 58 l6 6 l12 -14"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Owner claims it</h4><p>They find it under "Search found items", prove the hidden detail, and exchange it back.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Flow C -->
+        <section class="flow" aria-labelledby="flow-c">
+          <div class="flow-head"><h2 id="flow-c">I missed collecting my bag</h2></div>
+          <div class="step-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-surface" d="M38 36 h38 l4 38 a5 5 0 0 1 -5 5 h-36 a5 5 0 0 1 -5 -5 z"/>
+                  <path class="ln" d="M46 36 v-6 a11 9 0 0 1 22 0 v6"/>
+                  <path class="ln" d="M76 36 v-22"/>
+                  <path class="fill-warn" d="M76 14 h26 l-6 8 l6 8 h-26 z"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Bag left behind</h4><p>The operator flags bags not collected after distribution.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <rect class="fill-surface" x="44" y="8" width="34" height="74" rx="5"/>
+                  <path class="ln-soft" d="M52 22 h18"/>
+                  <rect class="fill-surface" x="50" y="32" width="22" height="14" rx="2"/>
+                  <text x="61" y="43" text-anchor="middle" font-size="11">305</text>
+                  <rect class="fill-accent" x="50" y="52" width="22" height="11" rx="2"/>
+                  <circle class="fill-solid" cx="61" cy="74" r="2.6"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Check your room number</h4><p>In the Student tab, under "Your bag status", enter your room and tap Check.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-surface" d="M42 34 h36 l4 38 a5 5 0 0 1 -5 5 h-34 a5 5 0 0 1 -5 -5 z"/>
+                  <path class="ln" d="M50 34 v-6 a10 9 0 0 1 20 0 v6"/>
+                  <path class="ln-accent" d="M50 56 l7 7 l14 -16"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Collect it</h4><p>If your bag is flagged, collect it from the distribution place.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Flow D -->
+        <section class="flow" aria-labelledby="flow-d">
+          <div class="flow-head"><h2 id="flow-d">Timings changed / distribution is late</h2></div>
+          <div class="step-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <circle class="fill-surface" cx="52" cy="46" r="32"/>
+                  <path class="ln" d="M52 28 v18 l13 8"/>
+                  <path class="ln-soft" d="M52 20 v5 M52 67 v5 M26 46 h5 M73 46 h5"/>
+                  <path class="fill-warn" d="M84 18 h24 l-5 7 l5 7 h-24 z"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Timing changes</h4><p>Distribution is late, or the time or date has moved.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <path class="fill-accent" d="M22 40 h14 l44 -20 v50 l-44 -20 h-14 z"/>
+                  <path class="ln" d="M36 52 l6 24 h13 l-6 -24"/>
+                  <path class="ln-accent" d="M90 34 q8 11 0 22 M98 27 q13 18 0 36"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>Operator posts it</h4><p>The update goes to your whole schedule group at once.</p></div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div class="illus" aria-hidden="true">
+                <svg viewBox="0 0 120 90">
+                  <rect class="fill-surface" x="42" y="10" width="36" height="72" rx="5"/>
+                  <path class="ln-accent" d="M60 24 a9 9 0 0 1 9 9 q0 9 4 12 h-26 q4 -3 4 -12 a9 9 0 0 1 9 -9 z"/>
+                  <circle class="fill-solid" cx="60" cy="50" r="3"/>
+                  <path class="ln-soft" d="M50 62 h20"/>
+                  <circle class="fill-solid" cx="60" cy="74" r="2.6"/>
+                </svg>
+              </div>
+              <div class="step-body"><h4>You see it first</h4><p>Check "Operator announcements" at the top of the Student tab.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="tutorial-end">
+          <button type="button" class="primary big" data-goto="student">Go to Student tab</button>
+          <p class="install-note">LaundryLink works in your browser. Use <strong>Install / Add to Home Screen</strong> to keep it on your phone like an app. Entries you add in this demo stay in your own browser.</p>
+        </div>
+      </div>
+
+      <!-- ============ 2. STUDENT ============ -->
+      <div class="panel" id="panel-student" role="tabpanel" hidden>
+        <h1>Student</h1>
+        <p class="section-intro">Report a misplaced cloth, claim a found item, check your bag and read announcements — all for your group and hostel.</p>
+
+        <section aria-labelledby="student-group-heading">
+          <h2 id="student-group-heading">Your schedule group</h2>
+          <p class="section-intro">Choose your group, then your hostel. Everything below belongs to this selection.</p>
+          <div id="student-selector"></div>
+        </section>
+
+        <section aria-labelledby="ann-heading">
+          <h2 id="ann-heading">Operator announcements</h2>
+          <div class="stack mt3" id="student-announcements"></div>
+        </section>
+
+        <section aria-labelledby="bag-heading">
+          <h2 id="bag-heading">Your bag status</h2>
+          <div class="card mt3">
+            <form id="bag-form" class="bag-row">
+              <div class="grow">
+                <label class="field">
+                  <span id="bag-room-label">Your room number (Shastri-9)</span>
+                  <input class="input" id="bag-room" aria-label="Your room number for bag status" placeholder="e.g. 305" autocomplete="off" />
+                </label>
+              </div>
+              <button type="submit" class="small-btn">Check</button>
+            </form>
+            <p class="bag-result" id="bag-result"></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="report-heading">
+          <h2 id="report-heading">Report a misplaced cloth</h2>
+          <div class="card mt3">
+            <p class="hint">Clothes can get exchanged between bags even with name and room tags. Report it here — your room number is shown only to the operator.</p>
+            <form id="report-form" class="form-grid" novalidate>
+              <div class="form-2col">
+                <label class="field"><span>Item type</span>
+                  <input class="input" id="report-type" aria-label="Item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
+                <label class="field"><span>Colour</span>
+                  <input class="input" id="report-colour" aria-label="Colour" placeholder="White, blue…" autocomplete="off" /></label>
+              </div>
+              <div class="form-2col">
+                <label class="field"><span>Date given for washing</span>
+                  <input class="input" type="date" id="report-date" aria-label="Date given for washing" /></label>
+                <label class="field"><span>Your room number (operator only)</span>
+                  <input class="input" id="report-room" aria-label="Your room number, operator only" placeholder="e.g. 214" autocomplete="off" /></label>
+              </div>
+              <div>
+                <label class="field"><span>Photo of your misplaced clothes (optional)</span>
+                  <input class="input" type="file" id="report-photo" accept="image/*" aria-label="Photo of your misplaced clothes, optional" /></label>
+                <div class="photo-preview" id="report-photo-preview">
+                  <img id="report-photo-img" alt="Preview of your uploaded photo" />
+                  <button type="button" class="small-btn" id="report-photo-remove">Remove photo</button>
                 </div>
-                <div class="form-2col">
-                  <label class="field"><span>Date given for washing</span>
-                    <input class="input" type="date" id="report-date" aria-label="Date given for washing" /></label>
-                  <label class="field"><span>Your room number (operator only)</span>
-                    <input class="input" id="report-room" aria-label="Your room number, operator only" placeholder="e.g. 214" autocomplete="off" /></label>
+              </div>
+              <p class="form-error" id="report-error" role="alert"></p>
+              <button type="submit" class="primary wide">Report misplaced cloth</button>
+            </form>
+          </div>
+        </section>
+
+        <section aria-labelledby="found-heading">
+          <h2 id="found-heading">Search found items</h2>
+          <label class="field mt3"><span id="search-label">Found items in Shastri-9</span>
+            <input class="input" id="found-search" aria-label="Search found items" placeholder="Search by item or colour…" autocomplete="off" /></label>
+          <div class="stack mt3" id="student-found"></div>
+        </section>
+
+        <section aria-labelledby="open-reports-heading">
+          <h2 id="open-reports-heading">Open reports in Shastri-9</h2>
+          <div class="stack mt3" id="student-reports"></div>
+        </section>
+      </div>
+
+      <!-- ============ 3. OPERATOR ============ -->
+      <div class="panel" id="panel-operator" role="tabpanel" hidden>
+        <h1>Operator</h1>
+        <p class="section-intro">Log found items, match them with student reports, flag uncollected bags and post announcements.</p>
+
+        <section aria-labelledby="operator-group-heading">
+          <h2 id="operator-group-heading">Schedule group</h2>
+          <p class="section-intro">Same selection as the Student tab — changing it here changes it there too.</p>
+          <div id="operator-selector"></div>
+        </section>
+
+        <section aria-labelledby="matches-heading">
+          <h2 id="matches-heading">Possible matches (same item + colour)</h2>
+          <div class="stack mt3" id="op-matches"></div>
+        </section>
+
+        <section aria-labelledby="op-reports-heading">
+          <h2 id="op-reports-heading">Student reports — Shastri-9</h2>
+          <div class="stack mt3" id="op-reports"></div>
+        </section>
+
+        <section aria-labelledby="log-found-heading">
+          <h2 id="log-found-heading">Log a found item</h2>
+          <div class="card mt3">
+            <form id="found-form" class="form-grid" novalidate>
+              <div class="form-2col">
+                <label class="field"><span>Item type</span>
+                  <input class="input" id="found-type" aria-label="Found item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
+                <label class="field"><span>Colour</span>
+                  <input class="input" id="found-colour" aria-label="Found item colour" placeholder="White, blue…" autocomplete="off" /></label>
+              </div>
+              <div class="form-2col">
+                <label class="field"><span>Found in bag of room (operator only)</span>
+                  <input class="input" id="found-room" aria-label="Found in bag of room, operator only" placeholder="e.g. 218" autocomplete="off" /></label>
+                <label class="field"><span>Hidden detail (not shown to students)</span>
+                  <input class="input" id="found-hidden" aria-label="Hidden detail, not shown to students" placeholder="Blue stripe on edge…" autocomplete="off" /></label>
+              </div>
+              <div>
+                <label class="field"><span>Photo of the found item (optional)</span>
+                  <input class="input" type="file" id="found-photo" accept="image/*" aria-label="Photo of the found item, optional" /></label>
+                <div class="photo-preview" id="found-photo-preview">
+                  <img id="found-photo-img" alt="Preview of the found item photo" />
+                  <button type="button" class="small-btn" id="found-photo-remove">Remove photo</button>
                 </div>
+              </div>
+              <p class="form-error" id="found-error" role="alert"></p>
+              <button type="submit" class="primary wide">Log found item</button>
+            </form>
+          </div>
+          <div class="stack mt3" id="op-found"></div>
+        </section>
+
+        <section aria-labelledby="flags-heading">
+          <h2 id="flags-heading">Uncollected bags</h2>
+          <div class="card mt3">
+            <form id="flag-form" class="form-grid" novalidate>
+              <div class="form-2col">
+                <label class="field"><span id="flag-room-label">Room number (Shastri-9)</span>
+                  <input class="input" id="flag-room" aria-label="Room number of uncollected bag" placeholder="e.g. 305" autocomplete="off" /></label>
+                <label class="field"><span>Note (optional)</span>
+                  <input class="input" id="flag-note" aria-label="Note for uncollected bag" placeholder="Not collected on 15 Dec" autocomplete="off" /></label>
+              </div>
+              <p class="form-error" id="flag-error" role="alert"></p>
+              <button type="submit" class="primary wide">Flag uncollected bag</button>
+            </form>
+          </div>
+          <div class="stack mt3" id="op-flags"></div>
+        </section>
+
+        <section aria-labelledby="announce-heading">
+          <h2 id="announce-heading">Post an announcement — Group 4</h2>
+          <div class="card mt3">
+            <form id="announce-form" class="form-grid" novalidate>
+              <label class="field"><span>Type</span>
+                <select class="input" id="announce-kind" aria-label="Announcement type">
+                  <option value="delay">Delay</option>
+                  <option value="timing">Timing change</option>
+                  <option value="date">Date change</option>
+                  <option value="info">General info</option>
+                </select></label>
+              <label class="field"><span>Message</span>
+                <input class="input" id="announce-message" aria-label="Announcement message" placeholder="e.g. Distribution starts 30 minutes late today" autocomplete="off" /></label>
+              <p class="form-error" id="announce-error" role="alert"></p>
+              <button type="submit" class="primary wide">Post announcement</button>
+            </form>
+          </div>
+          <div class="stack mt3" id="op-announcements"></div>
+        </section>
+      </div>
+
+      <!-- ============ 4. SCHEDULE ============ -->
+      <div class="panel" id="panel-schedule" role="tabpanel" hidden>
+        <h1>December 2026 laundry schedule</h1>
+        <p class="section-intro">Official IIM Bodh Gaya schedule. Your selected group is highlighted — change it in the Student tab.</p>
+        <div class="schedule-wrap">
+          <table class="schedule">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Hostels</th>
+                <th scope="col">Dates</th>
+                <th scope="col">Place</th>
+                <th scope="col">Distribution</th>
+                <th scope="col">Collection</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+        <p class="section-intro mt3">Distribution is when washed clothes come back. Collection is when you give dry clothes for washing.</p>
+      </div>
+
+      <!-- ============ 5. FEEDBACK ============ -->
+      <div class="panel" id="panel-feedback" role="tabpanel" hidden>
+        <h1>Feedback for the operator</h1>
+        <p class="section-intro">Tell the laundry operator what worked and what did not. It helps them fix problems for your group.</p>
+
+        <section aria-labelledby="feedback-form-heading">
+          <h2 id="feedback-form-heading">Send feedback</h2>
+          <div class="card mt3">
+            <form id="feedback-form" class="form-grid" novalidate>
+              <label class="field"><span>Category</span>
+                <select class="input" id="feedback-category" aria-label="Feedback category">
+                  <option value="Lost / misplaced clothes">Lost / misplaced clothes</option>
+                  <option value="Collection timing">Collection timing</option>
+                  <option value="Bag not collected">Bag not collected</option>
+                  <option value="Staff help">Staff help</option>
+                  <option value="Other">Other</option>
+                </select></label>
+              <div>
+                <span class="field-label" id="rating-label">Your rating</span>
+                <div class="stars" role="radiogroup" aria-labelledby="rating-label" id="feedback-stars"></div>
+              </div>
+              <label class="field"><span>Message</span>
+                <textarea class="input" id="feedback-message" aria-label="Feedback message" placeholder="What happened? What should improve?"></textarea></label>
+              <div class="form-2col">
+                <label class="field"><span>Room number (optional)</span>
+                  <input class="input" id="feedback-room" aria-label="Room number, optional" placeholder="e.g. 214" autocomplete="off" /></label>
                 <div>
-                  <label class="field"><span>Photo of your misplaced clothes (optional)</span>
-                    <input class="input" type="file" id="report-photo" accept="image/*" aria-label="Photo of your misplaced clothes, optional" /></label>
-                  <div class="photo-preview" id="report-photo-preview">
-                    <img id="report-photo-img" alt="Preview of your uploaded photo" />
-                    <button type="button" class="small-btn" id="report-photo-remove">Remove photo</button>
-                  </div>
+                  <span class="field-label">Group and hostel</span>
+                  <p class="item-meta" id="feedback-context" style="margin-top:0.55rem"></p>
                 </div>
-                <p class="form-error" id="report-error" role="alert"></p>
-                <button type="submit" class="primary">Report misplaced cloth</button>
-              </form>
-            </div>
-          </section>
+              </div>
+              <p class="form-error" id="feedback-error" role="alert"></p>
+              <button type="submit" class="primary wide">Send feedback</button>
+            </form>
+          </div>
+        </section>
 
-          <section aria-labelledby="found-heading">
-            <h2 id="found-heading">Search found items</h2>
-            <label class="field mt3"><span id="search-label">Found items in Shastri-9</span>
-              <input class="input" id="found-search" aria-label="Search found items" placeholder="Search by item or colour…" autocomplete="off" /></label>
-            <div class="stack mt3" id="student-found"></div>
-          </section>
-
-          <section aria-labelledby="open-reports-heading">
-            <h2 id="open-reports-heading">Open reports in Shastri-9</h2>
-            <div class="stack mt3" id="student-reports"></div>
-          </section>
-        </div>
-
-        <!-- OPERATOR VIEW -->
-        <div id="operator-view" hidden>
-          <section aria-labelledby="matches-heading">
-            <h2 id="matches-heading">Possible matches (same item + colour)</h2>
-            <div class="stack mt3" id="op-matches"></div>
-          </section>
-
-          <section aria-labelledby="op-reports-heading">
-            <h2 id="op-reports-heading">Student reports — Shastri-9</h2>
-            <div class="stack mt3" id="op-reports"></div>
-          </section>
-
-          <section aria-labelledby="log-found-heading">
-            <h2 id="log-found-heading">Log a found item</h2>
-            <div class="card mt3">
-              <form id="found-form" class="form-grid" novalidate>
-                <div class="form-2col">
-                  <label class="field"><span>Item type</span>
-                    <input class="input" id="found-type" aria-label="Found item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
-                  <label class="field"><span>Colour</span>
-                    <input class="input" id="found-colour" aria-label="Found item colour" placeholder="White, blue…" autocomplete="off" /></label>
-                </div>
-                <div class="form-2col">
-                  <label class="field"><span>Found in bag of room (operator only)</span>
-                    <input class="input" id="found-room" aria-label="Found in bag of room, operator only" placeholder="e.g. 218" autocomplete="off" /></label>
-                  <label class="field"><span>Hidden detail (not shown to students)</span>
-                    <input class="input" id="found-hidden" aria-label="Hidden detail, not shown to students" placeholder="Blue stripe on edge…" autocomplete="off" /></label>
-                </div>
-                <div>
-                  <label class="field"><span>Photo of the found item (optional)</span>
-                    <input class="input" type="file" id="found-photo" accept="image/*" aria-label="Photo of the found item, optional" /></label>
-                  <div class="photo-preview" id="found-photo-preview">
-                    <img id="found-photo-img" alt="Preview of the found item photo" />
-                    <button type="button" class="small-btn" id="found-photo-remove">Remove photo</button>
-                  </div>
-                </div>
-                <p class="form-error" id="found-error" role="alert"></p>
-                <button type="submit" class="primary">Log found item</button>
-              </form>
-            </div>
-            <div class="stack mt3" id="op-found"></div>
-          </section>
-
-          <section aria-labelledby="flags-heading">
-            <h2 id="flags-heading">Uncollected bags</h2>
-            <div class="card mt3">
-              <form id="flag-form" class="form-grid" novalidate>
-                <div class="form-2col">
-                  <label class="field"><span id="flag-room-label">Room number (Shastri-9)</span>
-                    <input class="input" id="flag-room" aria-label="Room number of uncollected bag" placeholder="e.g. 305" autocomplete="off" /></label>
-                  <label class="field"><span>Note (optional)</span>
-                    <input class="input" id="flag-note" aria-label="Note for uncollected bag" placeholder="Not collected on 15 Dec" autocomplete="off" /></label>
-                </div>
-                <p class="form-error" id="flag-error" role="alert"></p>
-                <button type="submit" class="primary">Flag uncollected bag</button>
-              </form>
-            </div>
-            <div class="stack mt3" id="op-flags"></div>
-          </section>
-
-          <section aria-labelledby="announce-heading">
-            <h2 id="announce-heading">Post an announcement — Group 4</h2>
-            <div class="card mt3">
-              <form id="announce-form" class="form-grid" novalidate>
-                <label class="field"><span>Type</span>
-                  <select class="input" id="announce-kind" aria-label="Announcement type">
-                    <option value="delay">Delay</option>
-                    <option value="timing">Timing change</option>
-                    <option value="date">Date change</option>
-                    <option value="info">General info</option>
-                  </select></label>
-                <label class="field"><span>Message</span>
-                  <input class="input" id="announce-message" aria-label="Announcement message" placeholder="e.g. Distribution starts 30 minutes late today" autocomplete="off" /></label>
-                <p class="form-error" id="announce-error" role="alert"></p>
-                <button type="submit" class="primary">Post announcement</button>
-              </form>
-            </div>
-            <div class="stack mt3" id="op-announcements"></div>
-          </section>
-        </div>
-      </section>
-
-      <!-- 5. Official schedule -->
-      <section id="schedule" aria-labelledby="schedule-heading">
-        <h2 id="schedule-heading">December 2026 laundry schedule</h2>
-        <p class="section-intro">Official IIM Bodh Gaya schedule. Your selected group is highlighted.</p>
-        <div class="schedule-grid" id="schedule-grid"></div>
-        <p class="install-note">Works in your browser — use Install / Add to Home Screen to keep LaundryLink like an app.</p>
-      </section>
+        <section aria-labelledby="feedback-list-heading">
+          <h2 id="feedback-list-heading">Recent feedback</h2>
+          <div class="stack mt3" id="feedback-list"></div>
+        </section>
+      </div>
     </main>
 
     <script>
@@ -467,12 +767,14 @@
         { id: 4, hostels: ["Saing (H7)", "Bose (H8)", "Shastri-9"], dates: "03, 09, 15, 21, 27, 02", place: "Tilak Block-2" }
       ];
       var KIND_LABEL = { delay: "Delay", timing: "Timing change", date: "Date change", info: "Info" };
+      var TABS = ["tutorial", "student", "operator", "schedule", "feedback"];
 
       var nextId = 100;
       var pendingReportPhoto = "";
       var pendingFoundPhoto = "";
+      var feedbackRating = 0;
       var state = {
-        role: "student",
+        tab: "tutorial",
         groupId: 4,
         hostel: "Shastri-9",
         claimFor: null,
@@ -494,6 +796,14 @@
           { id: 4, groupId: 4, kind: "delay",
             message: "Sample: distribution starts 30 minutes late today — 6:00 PM instead of 5:30 PM.",
             isSample: true, createdAt: "2026-12-15" }
+        ],
+        feedback: [
+          { id: 5, groupId: 4, hostel: "Shastri-9", category: "Lost / misplaced clothes", rating: 5,
+            message: "Sample: my towel came in another bag and the operator matched it the same evening. Very helpful.",
+            room: "", isSample: true, createdAt: "2026-12-15" },
+          { id: 6, groupId: 4, hostel: "Shastri-9", category: "Collection timing", rating: 3,
+            message: "Sample: distribution started late twice this month and we heard about it only at the counter. Please post updates here.",
+            room: "", isSample: true, createdAt: "2026-12-09" }
         ]
       };
 
@@ -523,9 +833,7 @@
       function badge(tone, text) { return '<span class="badge ' + tone + '">' + esc(text) + "</span>"; }
       function sampleBadge(row) { return row.isSample ? " " + badge("plain", "Sample") : ""; }
       function thumb(row, alt) {
-        return row.photo
-          ? '<img class="thumb" src="' + esc(row.photo) + '" alt="' + esc(alt) + '" />'
-          : "";
+        return row.photo ? '<img class="thumb" src="' + esc(row.photo) + '" alt="' + esc(alt) + '" />' : "";
       }
       function showNotice(msg) {
         var n = $("notice");
@@ -538,6 +846,29 @@
         e.textContent = msg || "";
         e.className = "form-error" + (msg ? " show" : "");
       }
+      function starsHtml(rating) {
+        var out = '<span class="stars-shown" aria-label="' + rating + ' out of 5 stars">';
+        for (var i = 1; i <= 5; i++) out += i <= rating ? "★" : '<span class="off">★</span>';
+        return out + "</span>";
+      }
+
+      function selectorHtml() {
+        var g = group();
+        var html = '<div class="group-grid">' + GROUPS.map(function (gr) {
+          return '<button type="button" class="group-btn" data-group="' + gr.id + '" aria-pressed="' +
+            (state.groupId === gr.id) + '"><span class="g-name">Group ' + gr.id + '</span>' +
+            '<span class="g-hostels">' + esc(gr.hostels.join(" · ")) + "</span></button>";
+        }).join("") + "</div>";
+        html += '<div class="hostel-row" role="group" aria-label="Choose your hostel">' + g.hostels.map(function (h) {
+          return '<button type="button" class="hostel-btn" data-hostel="' + esc(h) + '" aria-pressed="' +
+            (state.hostel === h) + '">' + esc(h) + "</button>";
+        }).join("") + "</div>";
+        html += '<p class="group-meta">Group ' + g.id + ' dates: <span class="dates">' + esc(g.dates) +
+          "</span> · Place: <strong>" + esc(g.place) + "</strong><br>" +
+          "Distribution (washed clothes back): <strong>5:30–8:30 PM</strong> · " +
+          "Collection (give dry clothes): <strong>7:00–9:30 PM</strong></p>";
+        return html;
+      }
 
       function announcementHtml(list) {
         if (!list.length) return '<p class="empty">No announcements for this group right now.</p>';
@@ -549,32 +880,23 @@
       }
 
       function render() {
-        var g = group();
         var reports = inScope(state.reports);
         var found = inScope(state.foundItems);
         var flags = inScope(state.flags);
         var anns = state.announcements.filter(function (a) { return a.groupId === state.groupId; });
 
-        // Role toggle + views
-        $("role-student").setAttribute("aria-pressed", state.role === "student" ? "true" : "false");
-        $("role-operator").setAttribute("aria-pressed", state.role === "operator" ? "true" : "false");
-        $("student-view").hidden = state.role !== "student";
-        $("operator-view").hidden = state.role !== "operator";
+        // Tabs
+        TABS.forEach(function (t) {
+          $("panel-" + t).hidden = state.tab !== t;
+        });
+        var tabBtns = document.querySelectorAll("[data-tab]");
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].setAttribute("aria-selected", tabBtns[i].getAttribute("data-tab") === state.tab ? "true" : "false");
+        }
 
-        // Group picker
-        $("group-grid").innerHTML = GROUPS.map(function (gr) {
-          return '<button type="button" class="group-btn" data-group="' + gr.id + '" aria-pressed="' +
-            (state.groupId === gr.id) + '"><span class="g-name">Group ' + gr.id + '</span>' +
-            '<span class="g-hostels">' + esc(gr.hostels.join(" · ")) + "</span></button>";
-        }).join("");
-        $("hostel-row").innerHTML = g.hostels.map(function (h) {
-          return '<button type="button" class="hostel-btn" data-hostel="' + esc(h) + '" aria-pressed="' +
-            (state.hostel === h) + '">' + esc(h) + "</button>";
-        }).join("");
-        $("group-meta").innerHTML =
-          "Group " + g.id + ' dates: <span class="dates">' + esc(g.dates) + "</span> · Place: <strong>" +
-          esc(g.place) + "</strong><br>Distribution (washed clothes back): <strong>5:30–8:30 PM</strong> · " +
-          "Collection (give dry clothes): <strong>7:00–9:30 PM</strong>";
+        // Shared group/hostel selector (Student + Operator)
+        $("student-selector").innerHTML = selectorHtml();
+        $("operator-selector").innerHTML = selectorHtml();
 
         // Labels that name the current hostel / group
         $("bag-room-label").textContent = "Your room number (" + state.hostel + ")";
@@ -583,6 +905,8 @@
         $("op-reports-heading").textContent = "Student reports — " + state.hostel;
         $("flag-room-label").textContent = "Room number (" + state.hostel + ")";
         $("announce-heading").textContent = "Post an announcement — Group " + state.groupId;
+        $("feedback-context").textContent = "Group " + state.groupId + " · " + state.hostel +
+          " (change in the Student tab)";
 
         // ---- Student ----
         $("student-announcements").innerHTML = announcementHtml(anns);
@@ -705,7 +1029,7 @@
         }).join("");
 
         $("op-flags").innerHTML = flags.length ? flags.map(function (f) {
-          return '<div class="card"><div><span class="item-title" style="font-family:ui-monospace,Menlo,monospace">Room ' +
+          return '<div class="card"><div><span class="item-title">Room ' +
             esc(f.room) + "</span>" + sampleBadge(f) + " " +
             (f.status === "active" ? badge("warn", "Uncollected") : badge("good", "Collected")) + "</div>" +
             (f.note ? '<p class="item-meta">' + esc(f.note) + "</p>" : "") +
@@ -716,15 +1040,41 @@
 
         $("op-announcements").innerHTML = announcementHtml(anns);
 
-        // Schedule
-        $("schedule-grid").innerHTML = GROUPS.map(function (gr) {
+        // ---- Schedule ----
+        $("schedule-body").innerHTML = GROUPS.map(function (gr) {
           var current = gr.id === state.groupId;
-          return '<div class="card' + (current ? " is-current" : "") + '"><p class="s-title">Group ' + gr.id +
-            " — " + esc(gr.place) + (current ? " " + badge("good", "Your group") : "") + "</p>" +
-            '<p class="s-hostels">' + esc(gr.hostels.join(", ")) + "</p>" +
-            '<p class="s-dates">Dates: ' + esc(gr.dates) + "</p>" +
-            '<p class="s-times">Distribution 5:30–8:30 PM · Collection 7:00–9:30 PM</p></div>';
+          return '<tr' + (current ? ' class="is-current"' : "") + ">" +
+            '<td class="s-group" data-label="">Group ' + gr.id +
+            (current ? " " + badge("good", "Your group") : "") + "</td>" +
+            '<td data-label="Hostels">' + esc(gr.hostels.join(", ")) + "</td>" +
+            '<td class="s-dates" data-label="Dates">' + esc(gr.dates) + "</td>" +
+            '<td data-label="Place">' + esc(gr.place) + "</td>" +
+            '<td data-label="Distribution">5:30–8:30 PM</td>' +
+            '<td data-label="Collection">7:00–9:30 PM</td></tr>';
         }).join("");
+
+        // ---- Feedback ----
+        var starBtns = "";
+        for (var s = 1; s <= 5; s++) {
+          starBtns += '<button type="button" class="star-btn' + (s <= feedbackRating ? " on" : "") +
+            '" data-star="' + s + '" role="radio" aria-checked="' + (feedbackRating === s) +
+            '" aria-label="' + s + (s === 1 ? " star" : " stars") + '">★</button>';
+        }
+        $("feedback-stars").innerHTML = starBtns;
+
+        $("feedback-list").innerHTML = state.feedback.length ? state.feedback.map(function (fb) {
+          return '<div class="card"><div><span class="item-title">' + esc(fb.category) + "</span>" +
+            sampleBadge(fb) + " " + starsHtml(fb.rating) + "</div>" +
+            '<p class="item-meta" style="color:var(--text);font-size:1rem">' + esc(fb.message) + "</p>" +
+            '<p class="item-meta">Group ' + fb.groupId + " · " + esc(fb.hostel) +
+            (fb.room ? " · Room " + esc(fb.room) : "") + " · " + esc(fmtDate(fb.createdAt)) + "</p></div>";
+        }).join("") : '<p class="empty">No feedback yet.</p>';
+      }
+
+      function goToTab(tab) {
+        state.tab = tab;
+        render();
+        window.scrollTo(0, 0);
       }
 
       // ---- Photo upload helpers (client-side only) ----
@@ -758,12 +1108,19 @@
         function (v) { pendingFoundPhoto = v; });
 
       // ---- Events ----
-      $("role-student").addEventListener("click", function () { state.role = "student"; render(); });
-      $("role-operator").addEventListener("click", function () { state.role = "operator"; render(); });
-
       document.addEventListener("click", function (e) {
         var t = e.target;
-        var groupBtn = t.closest ? t.closest("[data-group]") : null;
+        if (!t.closest) return;
+
+        var tabBtn = t.closest("[data-tab]");
+        if (tabBtn) { goToTab(tabBtn.getAttribute("data-tab")); return; }
+        var gotoBtn = t.closest("[data-goto]");
+        if (gotoBtn) { goToTab(gotoBtn.getAttribute("data-goto")); return; }
+
+        var starBtn = t.closest("[data-star]");
+        if (starBtn) { feedbackRating = Number(starBtn.getAttribute("data-star")); render(); return; }
+
+        var groupBtn = t.closest("[data-group]");
         if (groupBtn) {
           state.groupId = Number(groupBtn.getAttribute("data-group"));
           state.hostel = group().hostels[0];
@@ -772,7 +1129,7 @@
           render();
           return;
         }
-        var hostelBtn = t.closest ? t.closest("[data-hostel]") : null;
+        var hostelBtn = t.closest("[data-hostel]");
         if (hostelBtn) {
           state.hostel = hostelBtn.getAttribute("data-hostel");
           state.claimFor = null;
@@ -780,7 +1137,7 @@
           render();
           return;
         }
-        var claimBtn = t.closest ? t.closest("[data-claim]") : null;
+        var claimBtn = t.closest("[data-claim]");
         if (claimBtn) {
           state.claimFor = Number(claimBtn.getAttribute("data-claim"));
           render();
@@ -788,9 +1145,9 @@
           if (detail) detail.focus();
           return;
         }
-        if (t.closest && t.closest("[data-claim-cancel]")) { state.claimFor = null; render(); return; }
+        if (t.closest("[data-claim-cancel]")) { state.claimFor = null; render(); return; }
 
-        var closeMatch = t.closest ? t.closest("[data-close-match]") : null;
+        var closeMatch = t.closest("[data-close-match]");
         if (closeMatch) {
           var parts = closeMatch.getAttribute("data-close-match").split(":");
           state.reports.forEach(function (r) { if (r.id === Number(parts[0])) r.status = "resolved"; });
@@ -799,7 +1156,7 @@
           render();
           return;
         }
-        var resolveReport = t.closest ? t.closest("[data-resolve-report]") : null;
+        var resolveReport = t.closest("[data-resolve-report]");
         if (resolveReport) {
           state.reports.forEach(function (r) {
             if (r.id === Number(resolveReport.getAttribute("data-resolve-report"))) r.status = "resolved";
@@ -808,7 +1165,7 @@
           render();
           return;
         }
-        var resolveFound = t.closest ? t.closest("[data-resolve-found]") : null;
+        var resolveFound = t.closest("[data-resolve-found]");
         if (resolveFound) {
           state.foundItems.forEach(function (f) {
             if (f.id === Number(resolveFound.getAttribute("data-resolve-found"))) f.status = "resolved";
@@ -817,7 +1174,7 @@
           render();
           return;
         }
-        var collected = t.closest ? t.closest("[data-collected]") : null;
+        var collected = t.closest("[data-collected]");
         if (collected) {
           state.flags.forEach(function (f) {
             if (f.id === Number(collected.getAttribute("data-collected"))) f.status = "collected";
@@ -928,6 +1285,27 @@
         });
         $("announce-message").value = "";
         showNotice("Announcement posted for this group.");
+        render();
+      });
+
+      $("feedback-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var message = $("feedback-message").value.trim();
+        if (!feedbackRating || !message) {
+          showError("feedback-error", "Please tap a star rating and write a short message.");
+          return;
+        }
+        showError("feedback-error", "");
+        state.feedback.unshift({
+          id: nextId++, groupId: state.groupId, hostel: state.hostel,
+          category: $("feedback-category").value, rating: feedbackRating,
+          message: message, room: $("feedback-room").value.trim(),
+          isSample: false, createdAt: today()
+        });
+        $("feedback-message").value = "";
+        $("feedback-room").value = "";
+        feedbackRating = 0;
+        showNotice("Thank you — your feedback has been sent to the operator and added below.");
         render();
       });
 
