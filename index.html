@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="LaundryLink — misplaced clothes, uncollected bags and timing updates for IIM Bodh Gaya hostel laundry, sorted by your schedule group." />
+    <link rel="icon" href="data:," />
+    <title>LaundryLink</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-alt: #eceef1;
+        --text: #232a35;
+        --dim: #5c6675;
+        --border: #d8dde3;
+        --accent: #2f6f6a;
+        --accent-soft: #e2efec;
+        --on-accent: #ffffff;
+        --good: #2f6f5e;
+        --good-bg: #e3f0ea;
+        --warn: #8a5a12;
+        --warn-bg: #f7ecd4;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16191d;
+          --surface: #1f2329;
+          --surface-alt: #282e36;
+          --text: #e6e9ed;
+          --dim: #a3adb9;
+          --border: #363e48;
+          --accent: #6fb3ab;
+          --accent-soft: #22332f;
+          --on-accent: #10201e;
+          --good: #7fc4ae;
+          --good-bg: #1e3229;
+          --warn: #e0b96a;
+          --warn-bg: #38301c;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font: inherit; min-height: 2.75rem; }
+      button { cursor: pointer; }
+      main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+      section { margin-top: 2.25rem; }
+      h1 { font-size: 1.875rem; margin: 0; letter-spacing: -0.01em; }
+      h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+      h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+      .subtitle { margin: 0.35rem 0 0; color: var(--dim); font-size: 1rem; }
+      .demo-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--dim); }
+      .section-intro { margin: 0 0 1rem; color: var(--dim); font-size: 0.9375rem; }
+
+      .page-nav { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .page-nav a {
+        color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 600;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 999px; padding: 0.45rem 0.9rem;
+      }
+      .page-nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+      /* Tutorial */
+      .tutorial-grid { display: grid; gap: 0.75rem; }
+      @media (min-width: 640px) { .tutorial-grid { grid-template-columns: 1fr 1fr; } }
+      .tutorial-card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 1.1rem 1.1rem 0.9rem;
+      }
+      .tutorial-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+      .tutorial-steps li {
+        counter-increment: step; position: relative;
+        padding: 0 0 0.65rem 2.15rem; font-size: 0.9375rem; color: var(--dim);
+      }
+      .tutorial-steps li:last-child { padding-bottom: 0.15rem; }
+      .tutorial-steps li::before {
+        content: counter(step); position: absolute; left: 0; top: 0.05rem;
+        width: 1.5rem; height: 1.5rem; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent);
+        font-size: 0.8125rem; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tutorial-steps strong { color: var(--text); font-weight: 600; }
+
+      /* Group / hostel selector */
+      .group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .group-btn {
+        text-align: left; border: 1px solid var(--border); background: var(--surface);
+        border-radius: var(--radius); padding: 0.8rem; color: var(--text);
+      }
+      .group-btn[aria-pressed="true"] {
+        border-color: var(--accent); background: var(--accent-soft);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .group-btn .g-name { display: block; font-weight: 700; }
+      .group-btn .g-hostels { display: block; font-size: 0.75rem; color: var(--dim); margin-top: 0.15rem; line-height: 1.35; }
+      .hostel-row { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .hostel-btn {
+        border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 600;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      }
+      .hostel-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+      .group-meta {
+        margin-top: 1rem; background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 0.9rem 1rem;
+        font-size: 0.9375rem; color: var(--dim); line-height: 1.6;
+      }
+      .group-meta .dates { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--text); }
+      .group-meta strong { color: var(--text); }
+
+      /* Role toggle */
+      .role-toggle {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem;
+        background: var(--surface-alt); border-radius: 1rem; padding: 0.25rem;
+      }
+      .role-toggle button {
+        border: 0; border-radius: 0.75rem; background: transparent; color: var(--dim);
+        padding: 0.75rem 1rem; font-weight: 700; font-size: 1rem;
+      }
+      .role-toggle button[aria-pressed="true"] {
+        background: var(--surface); color: var(--text);
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+      }
+      .notice { margin-top: 1rem; border-radius: 0.75rem; padding: 0.8rem 1rem; font-size: 0.9375rem; font-weight: 600; display: none; }
+      .notice.show { display: block; }
+      .notice.good { background: var(--good-bg); color: var(--good); }
+      .notice.warn { background: var(--warn-bg); color: var(--warn); }
+
+      /* Cards and lists */
+      .card {
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: var(--radius); padding: 1rem;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+      }
+      .stack { display: grid; gap: 0.5rem; }
+      .badge {
+        display: inline-block; border-radius: 999px; padding: 0.125rem 0.55rem;
+        font-size: 0.75rem; font-weight: 700; vertical-align: middle;
+      }
+      .badge.good { background: var(--good-bg); color: var(--good); }
+      .badge.warn { background: var(--warn-bg); color: var(--warn); }
+      .badge.plain { background: var(--surface-alt); color: var(--dim); }
+      .item-title { font-weight: 700; font-size: 1rem; }
+      .item-meta { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); line-height: 1.5; }
+      .empty { font-size: 0.9375rem; color: var(--dim); margin: 0; }
+      .item-row { display: flex; gap: 0.85rem; align-items: flex-start; }
+      .item-row .grow { flex: 1; min-width: 0; }
+      .thumb {
+        width: 4rem; height: 4rem; object-fit: cover; flex: none;
+        border-radius: 0.65rem; border: 1px solid var(--border); background: var(--surface-alt);
+      }
+      .thumb-pair { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+      .thumb-pair figure { margin: 0; }
+      .thumb-pair figcaption { font-size: 0.75rem; color: var(--dim); margin-top: 0.2rem; text-align: center; }
+
+      /* Forms */
+      .form-grid { display: grid; gap: 0.85rem; }
+      .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+      @media (max-width: 420px) { .form-2col { grid-template-columns: 1fr; } }
+      label.field { display: block; }
+      label.field > span { display: block; margin-bottom: 0.3rem; font-size: 0.875rem; font-weight: 600; }
+      .input {
+        width: 100%; border-radius: 0.7rem; border: 1px solid var(--border);
+        background: var(--surface); padding: 0.55rem 0.75rem; font-size: 1rem; color: var(--text);
+      }
+      .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      input[type="file"].input { padding: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--dim); }
+      .photo-preview { display: none; margin-top: 0.6rem; align-items: center; gap: 0.75rem; }
+      .photo-preview.show { display: flex; }
+      .photo-preview img {
+        width: 4.5rem; height: 4.5rem; object-fit: cover;
+        border-radius: 0.65rem; border: 1px solid var(--border);
+      }
+      .primary {
+        width: 100%; border: 0; border-radius: 0.7rem; background: var(--accent);
+        color: var(--on-accent); padding: 0.8rem 1rem; font-size: 1rem; font-weight: 700;
+      }
+      .small-btn {
+        border-radius: 0.7rem; border: 1px solid var(--border); background: var(--surface-alt);
+        padding: 0.55rem 0.85rem; font-size: 0.875rem; font-weight: 600; color: var(--text);
+      }
+      .mt2 { margin-top: 0.5rem; }
+      .mt3 { margin-top: 0.75rem; }
+      .form-error { font-size: 0.875rem; font-weight: 700; color: var(--warn); margin: 0; display: none; }
+      .form-error.show { display: block; }
+      .hint { margin: 0 0 0.9rem; font-size: 0.9375rem; color: var(--dim); }
+      .bag-row { display: flex; gap: 0.5rem; align-items: end; }
+      .bag-row .grow { flex: 1; }
+      .bag-result { margin-top: 0.85rem; border-radius: 0.7rem; padding: 0.8rem 1rem; font-size: 0.9375rem; font-weight: 600; display: none; }
+      .bag-result.show { display: block; }
+      .bag-result.warn { background: var(--warn-bg); color: var(--warn); }
+      .bag-result.good { background: var(--good-bg); color: var(--good); }
+      .claim-actions { display: flex; gap: 0.5rem; }
+      .claim-actions .primary { flex: 1; }
+
+      /* Schedule */
+      .schedule-grid { display: grid; gap: 0.5rem; }
+      @media (min-width: 640px) { .schedule-grid { grid-template-columns: 1fr 1fr; } }
+      .schedule-grid p { margin: 0; }
+      .schedule-grid .s-title { font-weight: 700; }
+      .schedule-grid .s-hostels { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .schedule-grid .s-dates { margin-top: 0.35rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; font-weight: 700; }
+      .schedule-grid .s-times { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .schedule-grid .card.is-current { border-color: var(--accent); background: var(--accent-soft); }
+      .install-note {
+        margin-top: 1rem; border-radius: var(--radius); background: var(--surface-alt);
+        padding: 0.9rem 1rem; font-size: 0.9375rem;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- 1. Header -->
+      <header>
+        <h1>LaundryLink</h1>
+        <p class="subtitle">Misplaced clothes, uncollected bags and timing updates — sorted by your schedule group.</p>
+        <p class="demo-note">Shared demo for Team 4 — entries you add stay in your own browser.</p>
+        <nav class="page-nav" aria-label="Page sections">
+          <a href="#how-to-use">How to use</a>
+          <a href="#your-group">Your group</a>
+          <a href="#portal">Portal</a>
+          <a href="#schedule">Schedule</a>
+        </nav>
+      </header>
+
+      <!-- 2. Tutorial -->
+      <section id="how-to-use" aria-labelledby="tutorial-heading">
+        <h2 id="tutorial-heading">How to use LaundryLink</h2>
+        <p class="section-intro">Pick the situation that matches yours and follow the steps. Everything happens inside your schedule group and hostel, so you only see entries that concern you.</p>
+        <div class="tutorial-grid">
+          <div class="tutorial-card">
+            <h3>My clothes are lost / came in someone else's bag</h3>
+            <ol class="tutorial-steps">
+              <li>Open LaundryLink and select <strong>your schedule group and hostel</strong> below.</li>
+              <li>Stay in the <strong>Student</strong> view and go to <strong>"Report a misplaced cloth"</strong>.</li>
+              <li>Give your details: <strong>item type, colour, date given for washing, and your room number</strong> (shown only to the operator).</li>
+              <li><strong>Upload a photo</strong> of your misplaced clothes so the finder and operator can recognise them.</li>
+              <li>Submit. The portal matches your report with found items. When a match is found, you are <strong>aligned with the other student to exchange the items back</strong>, and the operator verifies your hidden detail before closing the query.</li>
+            </ol>
+          </div>
+
+          <div class="tutorial-card">
+            <h3>I found someone else's item</h3>
+            <ol class="tutorial-steps">
+              <li>Hand the item to the <strong>laundry operator</strong> at the distribution place.</li>
+              <li>The operator logs it under <strong>"Log a found item"</strong> with a photo and a hidden detail only the owner would know.</li>
+              <li>The owner sees it under <strong>"Search found items"</strong> in their hostel and taps <strong>"This is mine — claim it"</strong>.</li>
+              <li>They enter the hidden detail and their room number. The operator verifies it, both students exchange the item back, and the query is closed.</li>
+            </ol>
+          </div>
+
+          <div class="tutorial-card">
+            <h3>I missed collecting my bag</h3>
+            <ol class="tutorial-steps">
+              <li>Select your schedule group and hostel, then open <strong>"Your bag status"</strong> in the Student view.</li>
+              <li>Enter <strong>your room number</strong> and tap <strong>Check</strong>.</li>
+              <li>If the operator has flagged your bag as uncollected, you will see the flag and note here — collect it from the distribution place.</li>
+              <li>Operators flag bags left behind after distribution under <strong>"Uncollected bags"</strong>, so no bag sits unnoticed.</li>
+            </ol>
+          </div>
+
+          <div class="tutorial-card">
+            <h3>Timings changed / distribution is late</h3>
+            <ol class="tutorial-steps">
+              <li>Select <strong>your schedule group</strong> — announcements are posted per group.</li>
+              <li>Check <strong>"Operator announcements"</strong> at the top of the Student view for delays, timing changes or date changes.</li>
+              <li>The operator posts updates from the <strong>Operator</strong> view, so changes reach your whole group at once instead of by word of mouth.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Group / hostel selector -->
+      <section id="your-group" aria-labelledby="group-heading">
+        <h2 id="group-heading">Your schedule group</h2>
+        <p class="section-intro">Choose your group, then your hostel. Reports, found items, flags and announcements below all belong to this selection.</p>
+        <div class="group-grid" id="group-grid"></div>
+        <div class="hostel-row" id="hostel-row" role="group" aria-label="Choose your hostel"></div>
+        <p class="group-meta" id="group-meta"></p>
+      </section>
+
+      <!-- 4. Portal: role toggle + views -->
+      <section id="portal" aria-labelledby="portal-heading">
+        <h2 id="portal-heading">Portal</h2>
+        <p class="section-intro">Students report and claim items. The operator logs found items, flags uncollected bags and posts announcements.</p>
+        <div class="role-toggle" role="group" aria-label="Choose your role">
+          <button type="button" id="role-student" aria-pressed="true">Student</button>
+          <button type="button" id="role-operator" aria-pressed="false">Operator</button>
+        </div>
+
+        <p class="notice good" id="notice" role="status"></p>
+
+        <!-- STUDENT VIEW -->
+        <div id="student-view">
+          <section aria-labelledby="ann-heading">
+            <h2 id="ann-heading">Operator announcements</h2>
+            <div class="stack mt3" id="student-announcements"></div>
+          </section>
+
+          <section aria-labelledby="bag-heading">
+            <h2 id="bag-heading">Your bag status</h2>
+            <div class="card mt3">
+              <form id="bag-form" class="bag-row">
+                <div class="grow">
+                  <label class="field">
+                    <span id="bag-room-label">Your room number (Shastri-9)</span>
+                    <input class="input" id="bag-room" aria-label="Your room number for bag status" placeholder="e.g. 305" autocomplete="off" />
+                  </label>
+                </div>
+                <button type="submit" class="small-btn">Check</button>
+              </form>
+              <p class="bag-result" id="bag-result"></p>
+            </div>
+          </section>
+
+          <section aria-labelledby="report-heading">
+            <h2 id="report-heading">Report a misplaced cloth</h2>
+            <div class="card mt3">
+              <p class="hint">Clothes can get exchanged between bags even with name and room tags. Report it here — your room number is shown only to the operator.</p>
+              <form id="report-form" class="form-grid" novalidate>
+                <div class="form-2col">
+                  <label class="field"><span>Item type</span>
+                    <input class="input" id="report-type" aria-label="Item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
+                  <label class="field"><span>Colour</span>
+                    <input class="input" id="report-colour" aria-label="Colour" placeholder="White, blue…" autocomplete="off" /></label>
+                </div>
+                <div class="form-2col">
+                  <label class="field"><span>Date given for washing</span>
+                    <input class="input" type="date" id="report-date" aria-label="Date given for washing" /></label>
+                  <label class="field"><span>Your room number (operator only)</span>
+                    <input class="input" id="report-room" aria-label="Your room number, operator only" placeholder="e.g. 214" autocomplete="off" /></label>
+                </div>
+                <div>
+                  <label class="field"><span>Photo of your misplaced clothes (optional)</span>
+                    <input class="input" type="file" id="report-photo" accept="image/*" aria-label="Photo of your misplaced clothes, optional" /></label>
+                  <div class="photo-preview" id="report-photo-preview">
+                    <img id="report-photo-img" alt="Preview of your uploaded photo" />
+                    <button type="button" class="small-btn" id="report-photo-remove">Remove photo</button>
+                  </div>
+                </div>
+                <p class="form-error" id="report-error" role="alert"></p>
+                <button type="submit" class="primary">Report misplaced cloth</button>
+              </form>
+            </div>
+          </section>
+
+          <section aria-labelledby="found-heading">
+            <h2 id="found-heading">Search found items</h2>
+            <label class="field mt3"><span id="search-label">Found items in Shastri-9</span>
+              <input class="input" id="found-search" aria-label="Search found items" placeholder="Search by item or colour…" autocomplete="off" /></label>
+            <div class="stack mt3" id="student-found"></div>
+          </section>
+
+          <section aria-labelledby="open-reports-heading">
+            <h2 id="open-reports-heading">Open reports in Shastri-9</h2>
+            <div class="stack mt3" id="student-reports"></div>
+          </section>
+        </div>
+
+        <!-- OPERATOR VIEW -->
+        <div id="operator-view" hidden>
+          <section aria-labelledby="matches-heading">
+            <h2 id="matches-heading">Possible matches (same item + colour)</h2>
+            <div class="stack mt3" id="op-matches"></div>
+          </section>
+
+          <section aria-labelledby="op-reports-heading">
+            <h2 id="op-reports-heading">Student reports — Shastri-9</h2>
+            <div class="stack mt3" id="op-reports"></div>
+          </section>
+
+          <section aria-labelledby="log-found-heading">
+            <h2 id="log-found-heading">Log a found item</h2>
+            <div class="card mt3">
+              <form id="found-form" class="form-grid" novalidate>
+                <div class="form-2col">
+                  <label class="field"><span>Item type</span>
+                    <input class="input" id="found-type" aria-label="Found item type" placeholder="Towel, shirt…" autocomplete="off" /></label>
+                  <label class="field"><span>Colour</span>
+                    <input class="input" id="found-colour" aria-label="Found item colour" placeholder="White, blue…" autocomplete="off" /></label>
+                </div>
+                <div class="form-2col">
+                  <label class="field"><span>Found in bag of room (operator only)</span>
+                    <input class="input" id="found-room" aria-label="Found in bag of room, operator only" placeholder="e.g. 218" autocomplete="off" /></label>
+                  <label class="field"><span>Hidden detail (not shown to students)</span>
+                    <input class="input" id="found-hidden" aria-label="Hidden detail, not shown to students" placeholder="Blue stripe on edge…" autocomplete="off" /></label>
+                </div>
+                <div>
+                  <label class="field"><span>Photo of the found item (optional)</span>
+                    <input class="input" type="file" id="found-photo" accept="image/*" aria-label="Photo of the found item, optional" /></label>
+                  <div class="photo-preview" id="found-photo-preview">
+                    <img id="found-photo-img" alt="Preview of the found item photo" />
+                    <button type="button" class="small-btn" id="found-photo-remove">Remove photo</button>
+                  </div>
+                </div>
+                <p class="form-error" id="found-error" role="alert"></p>
+                <button type="submit" class="primary">Log found item</button>
+              </form>
+            </div>
+            <div class="stack mt3" id="op-found"></div>
+          </section>
+
+          <section aria-labelledby="flags-heading">
+            <h2 id="flags-heading">Uncollected bags</h2>
+            <div class="card mt3">
+              <form id="flag-form" class="form-grid" novalidate>
+                <div class="form-2col">
+                  <label class="field"><span id="flag-room-label">Room number (Shastri-9)</span>
+                    <input class="input" id="flag-room" aria-label="Room number of uncollected bag" placeholder="e.g. 305" autocomplete="off" /></label>
+                  <label class="field"><span>Note (optional)</span>
+                    <input class="input" id="flag-note" aria-label="Note for uncollected bag" placeholder="Not collected on 15 Dec" autocomplete="off" /></label>
+                </div>
+                <p class="form-error" id="flag-error" role="alert"></p>
+                <button type="submit" class="primary">Flag uncollected bag</button>
+              </form>
+            </div>
+            <div class="stack mt3" id="op-flags"></div>
+          </section>
+
+          <section aria-labelledby="announce-heading">
+            <h2 id="announce-heading">Post an announcement — Group 4</h2>
+            <div class="card mt3">
+              <form id="announce-form" class="form-grid" novalidate>
+                <label class="field"><span>Type</span>
+                  <select class="input" id="announce-kind" aria-label="Announcement type">
+                    <option value="delay">Delay</option>
+                    <option value="timing">Timing change</option>
+                    <option value="date">Date change</option>
+                    <option value="info">General info</option>
+                  </select></label>
+                <label class="field"><span>Message</span>
+                  <input class="input" id="announce-message" aria-label="Announcement message" placeholder="e.g. Distribution starts 30 minutes late today" autocomplete="off" /></label>
+                <p class="form-error" id="announce-error" role="alert"></p>
+                <button type="submit" class="primary">Post announcement</button>
+              </form>
+            </div>
+            <div class="stack mt3" id="op-announcements"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 5. Official schedule -->
+      <section id="schedule" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">December 2026 laundry schedule</h2>
+        <p class="section-intro">Official IIM Bodh Gaya schedule. Your selected group is highlighted.</p>
+        <div class="schedule-grid" id="schedule-grid"></div>
+        <p class="install-note">Works in your browser — use Install / Add to Home Screen to keep LaundryLink like an app.</p>
+      </section>
+    </main>
+
+    <script>
+      var GROUPS = [
+        { id: 1, hostels: ["Bhaskar Boys (H3)", "Gargi (H6)"], dates: "4, 10, 16, 22, 28, 03", place: "Patel Block-1" },
+        { id: 2, hostels: ["Patel (B1)", "Tilak (B2)", "Azad (B3)"], dates: "6, 11, 17, 23, 29, 04", place: "Azad Block-3" },
+        { id: 3, hostels: ["Atri (B4)", "Aryabhatta (H2)", "Ashoka (H4)", "Bhaskar Girls"], dates: "1, 7, 13, 19, 25, 31", place: "Aryabhatta Hostel-2" },
+        { id: 4, hostels: ["Saing (H7)", "Bose (H8)", "Shastri-9"], dates: "03, 09, 15, 21, 27, 02", place: "Tilak Block-2" }
+      ];
+      var KIND_LABEL = { delay: "Delay", timing: "Timing change", date: "Date change", info: "Info" };
+
+      var nextId = 100;
+      var pendingReportPhoto = "";
+      var pendingFoundPhoto = "";
+      var state = {
+        role: "student",
+        groupId: 4,
+        hostel: "Shastri-9",
+        claimFor: null,
+        checkedRoom: null,
+        reports: [
+          { id: 1, groupId: 4, hostel: "Shastri-9", itemType: "Towel", colour: "White",
+            dateGiven: "2026-12-15", room: "214", photo: "", status: "open", isSample: true, createdAt: "2026-12-15" }
+        ],
+        foundItems: [
+          { id: 2, groupId: 4, hostel: "Shastri-9", itemType: "Towel", colour: "White",
+            foundRoom: "218", hiddenDetail: "Blue stripe on the edge", photo: "", status: "open",
+            claimDetail: "", claimRoom: "", isSample: true, createdAt: "2026-12-15" }
+        ],
+        flags: [
+          { id: 3, groupId: 4, hostel: "Shastri-9", room: "305",
+            note: "Not collected on 15 Dec distribution", status: "active", isSample: true }
+        ],
+        announcements: [
+          { id: 4, groupId: 4, kind: "delay",
+            message: "Sample: distribution starts 30 minutes late today — 6:00 PM instead of 5:30 PM.",
+            isSample: true, createdAt: "2026-12-15" }
+        ]
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function norm(s) { return String(s || "").trim().toLowerCase(); }
+      function today() { return new Date().toISOString().slice(0, 10); }
+      function fmtDate(iso) {
+        var d = new Date(iso + "T00:00:00");
+        return isNaN(d) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      }
+      function group() {
+        for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === state.groupId) return GROUPS[i];
+        return GROUPS[3];
+      }
+      function inScope(rows) {
+        return rows.filter(function (r) { return r.groupId === state.groupId && r.hostel === state.hostel; });
+      }
+      function isMatch(r, f) {
+        return r.groupId === f.groupId && r.hostel === f.hostel &&
+          norm(r.itemType) === norm(f.itemType) && norm(r.colour) === norm(f.colour);
+      }
+      function badge(tone, text) { return '<span class="badge ' + tone + '">' + esc(text) + "</span>"; }
+      function sampleBadge(row) { return row.isSample ? " " + badge("plain", "Sample") : ""; }
+      function thumb(row, alt) {
+        return row.photo
+          ? '<img class="thumb" src="' + esc(row.photo) + '" alt="' + esc(alt) + '" />'
+          : "";
+      }
+      function showNotice(msg) {
+        var n = $("notice");
+        n.textContent = msg;
+        n.className = "notice good show";
+        n.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function showError(id, msg) {
+        var e = $(id);
+        e.textContent = msg || "";
+        e.className = "form-error" + (msg ? " show" : "");
+      }
+
+      function announcementHtml(list) {
+        if (!list.length) return '<p class="empty">No announcements for this group right now.</p>';
+        return list.map(function (a) {
+          return '<div class="card"><div>' + badge("warn", KIND_LABEL[a.kind] || "Info") + sampleBadge(a) +
+            ' <span class="item-meta">' + esc(fmtDate(a.createdAt)) + "</span></div>" +
+            '<p class="item-meta" style="color:var(--text);font-size:1rem">' + esc(a.message) + "</p></div>";
+        }).join("");
+      }
+
+      function render() {
+        var g = group();
+        var reports = inScope(state.reports);
+        var found = inScope(state.foundItems);
+        var flags = inScope(state.flags);
+        var anns = state.announcements.filter(function (a) { return a.groupId === state.groupId; });
+
+        // Role toggle + views
+        $("role-student").setAttribute("aria-pressed", state.role === "student" ? "true" : "false");
+        $("role-operator").setAttribute("aria-pressed", state.role === "operator" ? "true" : "false");
+        $("student-view").hidden = state.role !== "student";
+        $("operator-view").hidden = state.role !== "operator";
+
+        // Group picker
+        $("group-grid").innerHTML = GROUPS.map(function (gr) {
+          return '<button type="button" class="group-btn" data-group="' + gr.id + '" aria-pressed="' +
+            (state.groupId === gr.id) + '"><span class="g-name">Group ' + gr.id + '</span>' +
+            '<span class="g-hostels">' + esc(gr.hostels.join(" · ")) + "</span></button>";
+        }).join("");
+        $("hostel-row").innerHTML = g.hostels.map(function (h) {
+          return '<button type="button" class="hostel-btn" data-hostel="' + esc(h) + '" aria-pressed="' +
+            (state.hostel === h) + '">' + esc(h) + "</button>";
+        }).join("");
+        $("group-meta").innerHTML =
+          "Group " + g.id + ' dates: <span class="dates">' + esc(g.dates) + "</span> · Place: <strong>" +
+          esc(g.place) + "</strong><br>Distribution (washed clothes back): <strong>5:30–8:30 PM</strong> · " +
+          "Collection (give dry clothes): <strong>7:00–9:30 PM</strong>";
+
+        // Labels that name the current hostel / group
+        $("bag-room-label").textContent = "Your room number (" + state.hostel + ")";
+        $("search-label").textContent = "Found items in " + state.hostel;
+        $("open-reports-heading").textContent = "Open reports in " + state.hostel;
+        $("op-reports-heading").textContent = "Student reports — " + state.hostel;
+        $("flag-room-label").textContent = "Room number (" + state.hostel + ")";
+        $("announce-heading").textContent = "Post an announcement — Group " + state.groupId;
+
+        // ---- Student ----
+        $("student-announcements").innerHTML = announcementHtml(anns);
+
+        var bagResult = $("bag-result");
+        if (state.checkedRoom === null) {
+          bagResult.className = "bag-result";
+          bagResult.textContent = "";
+        } else {
+          var myFlag = null;
+          flags.forEach(function (f) {
+            if (f.status === "active" && norm(f.room) === norm(state.checkedRoom)) myFlag = f;
+          });
+          if (myFlag) {
+            bagResult.className = "bag-result warn show";
+            bagResult.textContent = "Your bag (room " + myFlag.room + ") is flagged uncollected" +
+              (myFlag.note ? " — " + myFlag.note : "") + ". Please collect it from the distribution place.";
+          } else {
+            bagResult.className = "bag-result good show";
+            bagResult.textContent = "No uncollected-bag flag for room " +
+              (state.checkedRoom || "—") + " in " + state.hostel + ".";
+          }
+        }
+
+        var search = norm($("found-search").value);
+        var visibleFound = found.filter(function (f) {
+          return f.status !== "resolved" &&
+            (norm(f.itemType).indexOf(search) !== -1 || norm(f.colour).indexOf(search) !== -1);
+        });
+        $("student-found").innerHTML = visibleFound.length ? visibleFound.map(function (f) {
+          var status = f.status === "claimed"
+            ? badge("warn", "Claim being verified") : badge("good", "Waiting for owner");
+          var html = '<div class="card"><div class="item-row">' +
+            thumb(f, "Photo of found " + f.colour + " " + f.itemType) +
+            '<div class="grow"><div><span class="item-title">' + esc(f.colour) + " " +
+            esc(f.itemType) + "</span>" + sampleBadge(f) + " " + status + "</div>" +
+            '<p class="item-meta">Found by the operator in another student\'s bag · ' +
+            esc(fmtDate(f.createdAt)) + "</p>";
+          if (f.status === "open" && state.claimFor !== f.id) {
+            html += '<button type="button" class="small-btn mt2" data-claim="' + f.id + '">This is mine — claim it</button>';
+          }
+          html += "</div></div>";
+          if (state.claimFor === f.id) {
+            html += '<form class="form-grid mt3" data-claim-form="' + f.id + '" novalidate>' +
+              '<label class="field"><span>Hidden detail only you know (a mark, stripe, tag…)</span>' +
+              '<input class="input" id="claim-detail" aria-label="Hidden detail only you know" placeholder="e.g. blue stripe on the edge" autocomplete="off" /></label>' +
+              '<label class="field"><span>Your room number (operator only)</span>' +
+              '<input class="input" id="claim-room" aria-label="Your room number for the claim, operator only" placeholder="e.g. 214" autocomplete="off" /></label>' +
+              '<p class="form-error" id="claim-error" role="alert"></p>' +
+              '<div class="claim-actions"><button type="submit" class="primary">Send claim</button>' +
+              '<button type="button" class="small-btn" data-claim-cancel="1">Cancel</button></div></form>';
+          }
+          return html + "</div>";
+        }).join("") : '<p class="empty">No found items match. Report your cloth above and the operator will match it when it turns up.</p>';
+
+        var openReports = reports.filter(function (r) { return r.status === "open"; });
+        $("student-reports").innerHTML = openReports.length ? openReports.map(function (r) {
+          var matched = found.some(function (f) { return f.status !== "resolved" && isMatch(r, f); });
+          return '<div class="card"><div class="item-row">' +
+            thumb(r, "Photo of reported " + r.colour + " " + r.itemType) +
+            '<div class="grow"><div><span class="item-title">' + esc(r.colour) + " " + esc(r.itemType) +
+            "</span>" + sampleBadge(r) + " " +
+            (matched ? badge("good", "Possible match found — claim it above") : badge("plain", "Waiting for a match")) +
+            '</div><p class="item-meta">Given for washing on ' + esc(fmtDate(r.dateGiven)) + "</p></div></div></div>";
+        }).join("") : '<p class="empty">No open reports here.</p>';
+
+        // ---- Operator ----
+        var matches = [];
+        reports.filter(function (r) { return r.status === "open"; }).forEach(function (r) {
+          found.filter(function (f) { return f.status !== "resolved" && isMatch(r, f); })
+            .forEach(function (f) { matches.push({ r: r, f: f }); });
+        });
+        $("op-matches").innerHTML = matches.length ? matches.map(function (m) {
+          var r = m.r, f = m.f;
+          var photos = "";
+          if (r.photo || f.photo) {
+            photos = '<div class="thumb-pair">' +
+              (r.photo ? '<figure><img class="thumb" src="' + esc(r.photo) + '" alt="Photo from the student report" /><figcaption>Student report</figcaption></figure>' : "") +
+              (f.photo ? '<figure><img class="thumb" src="' + esc(f.photo) + '" alt="Photo of the found item" /><figcaption>Found item</figcaption></figure>' : "") +
+              "</div>";
+          }
+          return '<div class="card"><p class="item-title" style="margin:0">' + esc(r.colour) + " " +
+            esc(r.itemType) + " " + badge("good", "Possible match") +
+            ((r.isSample || f.isSample) ? " " + badge("plain", "Sample") : "") + "</p>" +
+            '<p class="item-meta">Reported by room ' + esc(r.room) + " (given " + esc(fmtDate(r.dateGiven)) +
+            ") · Found in bag of room " + esc(f.foundRoom) + " · Hidden detail: “" + esc(f.hiddenDetail) + "”" +
+            (f.status === "claimed" ? " · Claim from room " + esc(f.claimRoom) + ": “" + esc(f.claimDetail) + "”" : "") +
+            "</p>" + photos +
+            '<p class="item-meta">Align both students, verify the hidden detail, exchange the item back, then close.</p>' +
+            '<button type="button" class="small-btn mt2" data-close-match="' + r.id + ":" + f.id +
+            '">Exchange done — close both</button></div>';
+        }).join("") : '<p class="empty">No possible matches in ' + esc(state.hostel) + " right now.</p>";
+
+        $("op-reports").innerHTML = reports.length ? reports.map(function (r) {
+          return '<div class="card"><div class="item-row">' +
+            thumb(r, "Photo of reported " + r.colour + " " + r.itemType) +
+            '<div class="grow"><div><span class="item-title">' + esc(r.colour) + " " + esc(r.itemType) +
+            "</span>" + sampleBadge(r) + " " +
+            (r.status === "resolved" ? badge("good", "Resolved") : badge("warn", "Open")) + "</div>" +
+            '<p class="item-meta">Room ' + esc(r.room) + " · given for washing " + esc(fmtDate(r.dateGiven)) + "</p>" +
+            (r.status === "open"
+              ? '<button type="button" class="small-btn mt2" data-resolve-report="' + r.id + '">Close report</button>' : "") +
+            "</div></div></div>";
+        }).join("") : '<p class="empty">No reports here yet.</p>';
+
+        $("op-found").innerHTML = found.map(function (f) {
+          var status = f.status === "resolved" ? badge("good", "Resolved")
+            : f.status === "claimed" ? badge("warn", "Claim to verify") : badge("plain", "Waiting for owner");
+          return '<div class="card"><div class="item-row">' +
+            thumb(f, "Photo of found " + f.colour + " " + f.itemType) +
+            '<div class="grow"><div><span class="item-title">' + esc(f.colour) + " " + esc(f.itemType) +
+            "</span>" + sampleBadge(f) + " " + status + "</div>" +
+            '<p class="item-meta">Found in bag of room ' + esc(f.foundRoom) + " · Hidden detail: “" +
+            esc(f.hiddenDetail) + "”" +
+            (f.claimDetail ? " · Claim from room " + esc(f.claimRoom) + ": “" + esc(f.claimDetail) + "”" : "") +
+            "</p>" +
+            (f.status !== "resolved"
+              ? '<button type="button" class="small-btn mt2" data-resolve-found="' + f.id + '">Verified &amp; exchanged — close</button>' : "") +
+            "</div></div></div>";
+        }).join("");
+
+        $("op-flags").innerHTML = flags.length ? flags.map(function (f) {
+          return '<div class="card"><div><span class="item-title" style="font-family:ui-monospace,Menlo,monospace">Room ' +
+            esc(f.room) + "</span>" + sampleBadge(f) + " " +
+            (f.status === "active" ? badge("warn", "Uncollected") : badge("good", "Collected")) + "</div>" +
+            (f.note ? '<p class="item-meta">' + esc(f.note) + "</p>" : "") +
+            (f.status === "active"
+              ? '<button type="button" class="small-btn mt2" data-collected="' + f.id + '">Mark collected</button>' : "") +
+            "</div>";
+        }).join("") : '<p class="empty">No flagged bags in ' + esc(state.hostel) + ".</p>";
+
+        $("op-announcements").innerHTML = announcementHtml(anns);
+
+        // Schedule
+        $("schedule-grid").innerHTML = GROUPS.map(function (gr) {
+          var current = gr.id === state.groupId;
+          return '<div class="card' + (current ? " is-current" : "") + '"><p class="s-title">Group ' + gr.id +
+            " — " + esc(gr.place) + (current ? " " + badge("good", "Your group") : "") + "</p>" +
+            '<p class="s-hostels">' + esc(gr.hostels.join(", ")) + "</p>" +
+            '<p class="s-dates">Dates: ' + esc(gr.dates) + "</p>" +
+            '<p class="s-times">Distribution 5:30–8:30 PM · Collection 7:00–9:30 PM</p></div>';
+        }).join("");
+      }
+
+      // ---- Photo upload helpers (client-side only) ----
+      function wirePhoto(inputId, previewId, imgId, removeId, setPending) {
+        var input = $(inputId);
+        input.addEventListener("change", function () {
+          var file = input.files && input.files[0];
+          if (!file) { setPending(""); $(previewId).className = "photo-preview"; return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            setPending(String(reader.result || ""));
+            $(imgId).src = String(reader.result || "");
+            $(previewId).className = "photo-preview show";
+          };
+          reader.readAsDataURL(file);
+        });
+        $(removeId).addEventListener("click", function () {
+          input.value = "";
+          setPending("");
+          $(previewId).className = "photo-preview";
+        });
+      }
+      function clearPhoto(inputId, previewId, setPending) {
+        $(inputId).value = "";
+        setPending("");
+        $(previewId).className = "photo-preview";
+      }
+      wirePhoto("report-photo", "report-photo-preview", "report-photo-img", "report-photo-remove",
+        function (v) { pendingReportPhoto = v; });
+      wirePhoto("found-photo", "found-photo-preview", "found-photo-img", "found-photo-remove",
+        function (v) { pendingFoundPhoto = v; });
+
+      // ---- Events ----
+      $("role-student").addEventListener("click", function () { state.role = "student"; render(); });
+      $("role-operator").addEventListener("click", function () { state.role = "operator"; render(); });
+
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var groupBtn = t.closest ? t.closest("[data-group]") : null;
+        if (groupBtn) {
+          state.groupId = Number(groupBtn.getAttribute("data-group"));
+          state.hostel = group().hostels[0];
+          state.claimFor = null;
+          state.checkedRoom = null;
+          render();
+          return;
+        }
+        var hostelBtn = t.closest ? t.closest("[data-hostel]") : null;
+        if (hostelBtn) {
+          state.hostel = hostelBtn.getAttribute("data-hostel");
+          state.claimFor = null;
+          state.checkedRoom = null;
+          render();
+          return;
+        }
+        var claimBtn = t.closest ? t.closest("[data-claim]") : null;
+        if (claimBtn) {
+          state.claimFor = Number(claimBtn.getAttribute("data-claim"));
+          render();
+          var detail = $("claim-detail");
+          if (detail) detail.focus();
+          return;
+        }
+        if (t.closest && t.closest("[data-claim-cancel]")) { state.claimFor = null; render(); return; }
+
+        var closeMatch = t.closest ? t.closest("[data-close-match]") : null;
+        if (closeMatch) {
+          var parts = closeMatch.getAttribute("data-close-match").split(":");
+          state.reports.forEach(function (r) { if (r.id === Number(parts[0])) r.status = "resolved"; });
+          state.foundItems.forEach(function (f) { if (f.id === Number(parts[1])) f.status = "resolved"; });
+          showNotice("Exchange done — report and found item closed.");
+          render();
+          return;
+        }
+        var resolveReport = t.closest ? t.closest("[data-resolve-report]") : null;
+        if (resolveReport) {
+          state.reports.forEach(function (r) {
+            if (r.id === Number(resolveReport.getAttribute("data-resolve-report"))) r.status = "resolved";
+          });
+          showNotice("Report closed.");
+          render();
+          return;
+        }
+        var resolveFound = t.closest ? t.closest("[data-resolve-found]") : null;
+        if (resolveFound) {
+          state.foundItems.forEach(function (f) {
+            if (f.id === Number(resolveFound.getAttribute("data-resolve-found"))) f.status = "resolved";
+          });
+          showNotice("Found item closed.");
+          render();
+          return;
+        }
+        var collected = t.closest ? t.closest("[data-collected]") : null;
+        if (collected) {
+          state.flags.forEach(function (f) {
+            if (f.id === Number(collected.getAttribute("data-collected"))) f.status = "collected";
+          });
+          showNotice("Marked as collected.");
+          render();
+        }
+      });
+
+      document.addEventListener("submit", function (e) {
+        var form = e.target.closest ? e.target.closest("[data-claim-form]") : null;
+        if (!form) return;
+        e.preventDefault();
+        var id = Number(form.getAttribute("data-claim-form"));
+        var detail = $("claim-detail").value.trim();
+        var room = $("claim-room").value.trim();
+        if (!detail || !room) {
+          showError("claim-error", "Enter a hidden detail only you would know, and your room number.");
+          return;
+        }
+        state.foundItems.forEach(function (f) {
+          if (f.id === id && f.status === "open") {
+            f.status = "claimed"; f.claimDetail = detail; f.claimRoom = room;
+          }
+        });
+        state.claimFor = null;
+        showNotice("Claim sent. LaundryLink aligns you with the student whose bag it was found in — the operator verifies your detail, then you exchange the item back and the query is closed.");
+        render();
+      });
+
+      $("bag-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.checkedRoom = $("bag-room").value.trim();
+        render();
+      });
+
+      $("report-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var itemType = $("report-type").value.trim();
+        var colour = $("report-colour").value.trim();
+        var dateGiven = $("report-date").value;
+        var room = $("report-room").value.trim();
+        if (!itemType || !colour || !dateGiven || !room) {
+          showError("report-error", "Please fill item, colour, date given for washing, and your room number.");
+          return;
+        }
+        showError("report-error", "");
+        state.reports.unshift({
+          id: nextId++, groupId: state.groupId, hostel: state.hostel,
+          itemType: itemType, colour: colour, dateGiven: dateGiven, room: room,
+          photo: pendingReportPhoto,
+          status: "open", isSample: false, createdAt: today()
+        });
+        $("report-type").value = ""; $("report-colour").value = ""; $("report-date").value = "";
+        clearPhoto("report-photo", "report-photo-preview", function (v) { pendingReportPhoto = v; });
+        showNotice("Report saved. If a matching found item appears, the portal will align you with the finder to exchange it back.");
+        render();
+      });
+
+      $("found-search").addEventListener("input", render);
+
+      $("found-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var itemType = $("found-type").value.trim();
+        var colour = $("found-colour").value.trim();
+        var foundRoom = $("found-room").value.trim();
+        var hiddenDetail = $("found-hidden").value.trim();
+        if (!itemType || !colour || !foundRoom || !hiddenDetail) {
+          showError("found-error", "Fill item, colour, the room whose bag it was in, and a hidden detail.");
+          return;
+        }
+        showError("found-error", "");
+        state.foundItems.unshift({
+          id: nextId++, groupId: state.groupId, hostel: state.hostel,
+          itemType: itemType, colour: colour, foundRoom: foundRoom, hiddenDetail: hiddenDetail,
+          photo: pendingFoundPhoto,
+          status: "open", claimDetail: "", claimRoom: "", isSample: false, createdAt: today()
+        });
+        $("found-type").value = ""; $("found-colour").value = "";
+        $("found-room").value = ""; $("found-hidden").value = "";
+        clearPhoto("found-photo", "found-photo-preview", function (v) { pendingFoundPhoto = v; });
+        showNotice("Found item logged. Students in this group and hostel can now search and claim it.");
+        render();
+      });
+
+      $("flag-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var room = $("flag-room").value.trim();
+        if (!room) { showError("flag-error", "Enter the room number of the uncollected bag."); return; }
+        showError("flag-error", "");
+        state.flags.unshift({
+          id: nextId++, groupId: state.groupId, hostel: state.hostel, room: room,
+          note: $("flag-note").value.trim(), status: "active", isSample: false
+        });
+        $("flag-room").value = ""; $("flag-note").value = "";
+        showNotice("Bag flagged as uncollected. The student can see this flag when they check their room.");
+        render();
+      });
+
+      $("announce-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var message = $("announce-message").value.trim();
+        if (!message) { showError("announce-error", "Write the announcement first."); return; }
+        showError("announce-error", "");
+        state.announcements.unshift({
+          id: nextId++, groupId: state.groupId, kind: $("announce-kind").value,
+          message: message, isSample: false, createdAt: today()
+        });
+        $("announce-message").value = "";
+        showNotice("Announcement posted for this group.");
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
