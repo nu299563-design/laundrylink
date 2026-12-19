@@ -98,7 +98,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 .x{float:right;border:none;background:#eef3f7;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700}
 .bottomnav{display:none}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2,.frow{grid-template-columns:1fr}.content{padding:14px 14px 86px}.searchbox{min-width:0;flex:1}
-.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:6px}
+.bottomnav{display:flex;position:fixed;overflow-x:auto;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:6px}
 .bottomnav button{flex:1;border:none;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:9px;cursor:pointer}
 .bottomnav button svg{width:19px;height:19px}
 .bottomnav button.active{color:var(--wash);background:#eef6fb}}
@@ -163,6 +163,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <div><b>Handover recorded</b> — both reports close as exchanged</div>
 </div></div>
 <div class="card"><h3>Latest updates</h3><div id="home-updates"></div></div>
+<div class="card mt"><h3>Demo controls</h3><p class="muted">Reset restores the sample reports so the demo can repeat on this phone.</p><button class="btn ghost" data-reset>Reset demo data</button></div>
 <div class="card mt"><h3>Help &amp; guidance</h3>
 <p class="muted"><b>Photo guidance:</b> plain background, whole item visible, good light. <b>Claiming:</b> only claim an item you recognise — the operator verifies cloth tags before handover, and false claims are rejected. <b>Complaints:</b> acknowledgement usually within one laundry cycle; you confirm when resolved. <b>Demo data:</b> sample reports are labelled DEMO and contain no real student information. <b>Contact:</b> laundry operator at your collection point, or Team 4 via the Feedback tab.</p></div>
 </div>
@@ -262,6 +263,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <div id="ann-list-op" style="margin-top:10px"></div></div>
 </div>
 </div>
+<div class="card mt"><h3>Demo controls</h3><button class="btn ghost" data-reset>Reset demo data</button></div>
 <div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"></div></div>
 </section>
 
@@ -313,7 +315,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 <button data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Gallery</button>
 <button data-tab="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Track</button>
 <button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Operator</button>
+<button data-tab="complaints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Complaints</button>
 <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule</button>
+<button data-tab="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>
 </nav>
 
 <div class="modal" id="report-modal"><div class="box">
@@ -364,7 +368,9 @@ var bs=e.target.closest('[data-bag]');if(bs){flags[+bs.dataset.bag].status=bs.da
 var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);toast('Bag marked collected.');render()}
 });
 $('bell').addEventListener('click',function(){goTab('student');notifs.forEach(function(n){n.read=true});save('notifs',notifs);render()});
-$('reset-btn').addEventListener('click',function(){if(confirm('Reset demo data? This restores the sample reports.')){['reports','flags','anns','fbs','defects','notifs','myIds'].forEach(function(k){localStorage.removeItem('llp_'+k)});location.reload()}});
+function doReset(){if(confirm('Reset demo data? This restores the sample reports.')){['reports','flags','anns','fbs','defects','notifs','myIds'].forEach(function(k){localStorage.removeItem('llp_'+k)});location.reload()}}
+$('reset-btn').addEventListener('click',doReset);
+document.addEventListener('click',function(e){if(e.target.closest('[data-reset]'))doReset()});
 function preview(input,img){$(input).addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast('Photo is over 5 MB — choose a smaller image.');return}var r=new FileReader();r.onload=function(){$(img).src=r.result;$(img).style.display='block'};r.readAsDataURL(f)})}
 preview('r-photo','r-preview');preview('d-photo','d-preview');
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;var tb=(b.tag||'').toLowerCase();(a.tag||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10});return s}
