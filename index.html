@@ -79,26 +79,50 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 
 <section id="panel-tutorial" class="panel active">
 <div class="card">
-<h2>What LaundryLink fixes</h2>
-<p>Washed clothes are ready on your laundry day — that works. Three things break: clothes get exchanged between bags despite name tags, bags sit uncollected past their time, and timing changes travel by word of mouth. LaundryLink fixes those three, and nothing else. Finding your bag was never the problem.</p>
-<div class="grid">
-<div class="tile"><b><span class="num">1</span>Report</b>Missing item, or someone else's item in your bag? Report it with a photo and one hidden detail only the owner knows.</div>
-<div class="tile"><b><span class="num">2</span>Match</b>The portal scores lost-vs-found reports on type, colour, hostel group and date, and pairs likely matches automatically.</div>
-<div class="tile"><b><span class="num">3</span>Verify</b>The operator checks the hidden detail. Clothes go to the real owner — not the first person who claims them.</div>
-<div class="tile"><b><span class="num">4</span>Exchange</b>Matched students swap at the laundry point. The report closes. Uncollected bags stay flagged until picked up.</div>
+<h2>Tutorial — how LaundryLink works, stage by stage</h2>
+<p>LaundryLink solves three breaks in the hostel laundry system: clothes exchanged between bags despite name tags, bags left uncollected past their time, and timing changes spreading by word of mouth. Finding your bag was never the problem — bags are sorted by hostel and floor. Here is exactly what happens at each stage, who does it, and what you see on screen.</p>
 </div>
-<h3>Every report moves through four stages</h3>
-<div class="flow">
-<span class="fstep"><span class="fdot done">1</span>Reported</span><span class="fbar"></span>
-<span class="fstep"><span class="fdot now">2</span>Matched</span><span class="fbar"></span>
-<span class="fstep"><span class="fdot">3</span>Verified</span><span class="fbar"></span>
-<span class="fstep"><span class="fdot">4</span>Exchanged</span>
+<div class="card">
+<h2><span class="num">1</span>Stage 1 — Report</h2>
+<p><b>Who:</b> the student. <b>Where:</b> Student tab, "Report a misplaced item".</p>
+<p>Two situations start a report: an item is <b>missing from your bag</b> (lost), or an item in your bag is <b>not yours</b> (found). You pick the item type, colour, your hostel group and the laundry date, add a photo, and write one <b>hidden detail only the owner would know</b> — a small tear, initials on a corner, something in a pocket. That detail is never shown publicly; it exists only so the operator can verify the real owner later.</p>
+<p><b>What you see:</b> a confirmation message, and your report appears on the Reports board with the stage chip <span class="chip s1">Reported</span> and a 4-stage progress bar under it. The whole form takes under a minute.</p>
 </div>
-<p class="muted">Try it now: open the Student tab and report a lost blue shirt — a matching found report is already seeded, so you will see the match happen instantly.</p>
+<div class="card">
+<h2><span class="num">2</span>Stage 2 — Match</h2>
+<p><b>Who:</b> LaundryLink, automatically. <b>Where:</b> the Reports board.</p>
+<p>Every new report is scored against open reports on the opposite side (lost vs found): same item type, matching colour words, same hostel group, and laundry dates within a week. Pairs scoring 55 or more are paired instantly — no human has to read through posts.</p>
+<p><b>What you see:</b> both reports turn <span class="chip s2">Matched</span>, get a green edge, and each shows its suggested match by name. If nothing matches yet, your report simply waits at Reported until a matching one appears.</p>
+</div>
+<div class="card">
+<h2><span class="num">3</span>Stage 3 — Verify</h2>
+<p><b>Who:</b> the laundry operator. <b>Where:</b> Operator tab, "Reports needing action".</p>
+<p>The operator sees the hidden detail from both reports and checks it against the physical item. This is the step the WhatsApp group can never do: clothes are released to the person who described the hidden detail correctly, not to whoever claims first.</p>
+<p><b>What you see:</b> your report moves to <span class="chip s3">Verified</span>. That means: this item is confirmed yours — come and exchange it.</p>
+</div>
+<div class="card">
+<h2><span class="num">4</span>Stage 4 — Exchange</h2>
+<p><b>Who:</b> the two matched students, at the laundry point. <b>Where:</b> your group's distribution point, 5:30–8:30pm.</p>
+<p>The students meet, swap the items, and the operator marks the reports exchanged. The case closes with a record — what was lost, what matched it, who verified it, and that the exchange happened.</p>
+<p><b>What you see:</b> both reports show <span class="chip s4">Exchanged</span> and the Exchanged counter on the board goes up. Nothing is left hanging in a chat thread.</p>
+</div>
+<div class="card">
+<h2>The other two fixes</h2>
+<h3>Uncollected bags</h3>
+<p>When a bag is not collected within its time, the operator flags it in one tap (Operator tab). It appears on the Student tab's Uncollected bags board until the owner picks it up and the operator marks it collected. No bag silently sits for days.</p>
+<h3>Timing announcements</h3>
+<p>When timings change, the operator posts one announcement and it appears at the top of the Student tab for everyone — replacing word of mouth with a single source of truth.</p>
+</div>
+<div class="card">
+<h2>Try the full journey in 30 seconds</h2>
+<p>1. Open the <b>Student</b> tab. Report a <b>lost Shirt</b>, colour <b>navy blue</b>, <b>Group 4</b>, date <b>15 Dec</b> — a matching found report is already seeded, so it will match instantly.<br>
+2. Open the <b>Operator</b> tab. Find the matched pair and tap <b>Verify hidden detail</b>.<br>
+3. Tap <b>Mark exchanged</b>. Watch both reports close and the counters update.<br>
+That is the complete LaundryLink loop: report, match, verify, exchange.</p>
 </div>
 <div class="card">
 <h2>Why not the WhatsApp group?</h2>
-<p>The Lost and Found group mixes all hostels, buries messages within hours, cannot verify ownership, and the operator is not in it. LaundryLink keeps reports grouped by hostel, searchable, verified, and open until resolved.</p>
+<p>The Lost and Found group mixes all hostels, buries messages within hours, cannot verify ownership, and the operator is not in it. LaundryLink keeps reports grouped by hostel, searchable, verified, and open until resolved — each stage visible, each exchange on record.</p>
 </div>
 </section>
 
