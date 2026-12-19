@@ -62,12 +62,13 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <section id="panel-tutorial" class="panel active">
 <div class="card">
 <h2>How it works</h2>
-<p>LaundryLink does four things:</p>
+<p>LaundryLink does five things:</p>
 <div class="steps">
 <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>Report misplaced clothes</b><p>Item missing from your bag, or someone else's item in yours</p></div>
 <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Look for your misplaced cloth</b><p>Search reports and get matched automatically</p></div>
 <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a2e" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b>Report uncollected bags</b><p>Operator flags bags still waiting at the point</p></div>
 <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Report timing changes</b><p>Operator posts new delivery/collection times</p></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#7d3c98" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><b>Report defects in clothes</b><p>Stain, tear, burn, shrinkage — complain on the portal</p></div>
 </div>
 <p>How an exchange works: report → LaundryLink matches lost with found → the operator verifies both bags' cloth tags (hostel + room, same batch) and the photo → the two students swap at the laundry point.</p>
 <p><b>Try it:</b> report a lost navy blue shirt, Group 4, 15 Dec — it matches a seeded found report. Then verify and exchange it from the Operator tab.</p>
@@ -108,6 +109,28 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <div id="report-list"></div>
 </div>
 <div class="card">
+<h2>Report defects in clothes</h2>
+<p class="muted">Clothes returned with a stain, tear, burn mark, shrinkage or fading? Report it here — the operator sees it and responds.</p>
+<form id="defect-form">
+<label>Item</label>
+<select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
+<label>Defect</label>
+<select id="d-kind"><option>Stain</option><option>Tear / hole</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Other damage</option></select>
+<label>Cloth tag on the bag (hostel + room)</label>
+<input id="d-tag" placeholder="e.g. Shastri-9, Room 214" required>
+<label>Laundry date</label>
+<input id="d-date" type="date" required>
+<label>Your name and room</label>
+<input id="d-name" placeholder="e.g. Aarav, H9 Room 201A" required>
+<label>Photo of the defect</label>
+<input id="d-photo" type="file" accept="image/*">
+<img id="d-preview" style="max-width:160px;border-radius:8px;display:none;margin-top:8px" alt="Preview">
+<button class="btn" type="submit">Submit complaint</button>
+<p class="muted" id="d-msg"></p>
+</form>
+<div id="defect-list-student"></div>
+</div>
+<div class="card">
 <h2>Bags not yet collected</h2>
 <div id="flag-list-student"></div>
 </div>
@@ -137,6 +160,11 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <button class="btn" type="submit">Post</button>
 </form>
 <div id="ann-list-op"></div>
+</div>
+<div class="card">
+<h2>Defect complaints</h2>
+<p class="muted">Check the item against the photo and cloth tag, then mark resolved once settled with the student.</p>
+<div id="defect-list-op"></div>
 </div>
 <div class="card">
 <h2>Feedback received</h2>
@@ -186,13 +214,15 @@ if(!reports){reports=[{id:1,kind:'found',type:'Shirt',colour:'navy blue',tag:'Bo
 var flags=load('flags',[{who:'Shastri-9, Room 214',date:'2026-12-15'}]);
 var anns=load('anns',[{text:'Welcome to LaundryLink. Report misplaced items on the Student tab.'}]);
 var fbs=load('fbs',[]);
+var defects=load('defects',[]);
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});$('panel-'+b.dataset.tab).classList.add('active');window.scrollTo(0,0)})});
+$('d-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('d-preview').src=r.result;$('d-preview').style.display='block'};r.readAsDataURL(f)});
 $('r-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('r-preview').src=r.result;$('r-preview').style.display='block'};r.readAsDataURL(f)});
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;var tb=(b.tag||'').toLowerCase();(a.tag||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10});return s}
 function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified')return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;if(best.status==='Reported'){best.status='Matched';best.matchId=r.id}}});save('reports',reports)}
 $('report-form').addEventListener('submit',function(e){e.preventDefault();var r={id:Date.now(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),tag:$('r-tag').value.trim(),date:$('r-date').value,name:$('r-name').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null};reports.unshift(r);rematch();render();$('r-msg').textContent=r.status==='Matched'?'Report submitted — a match was found. The operator will verify the cloth-tag chain.':'Report submitted. It will match automatically when a matching report appears.';e.target.reset();$('r-preview').style.display='none'});
 function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var cls=r.status==='Exchanged'?'done':r.status==='Matched'?'matched':r.status==='Verified'?'matched':'open';var h='<div class="item"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+cls+'">'+r.status+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+' · '+esc(r.name)+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';if(m)h+='<p><b>Match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' (cloth tag: '+esc(m.tag)+', '+esc(m.name)+')</p>';if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
-document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){var t=$(j.dataset.jump);t.scrollIntoView({behavior:'smooth'});if(t.tagName==='INPUT')t.focus()}var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
+document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){var t=$(j.dataset.jump);t.scrollIntoView({behavior:'smooth'});if(t.tagName==='INPUT')t.focus()}var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var rs=e.target.closest('[data-resolve]');if(rs){defects[+rs.dataset.resolve].resolved=true;save('defects',defects);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
 function render(){
 var q=$('f-search').value.toLowerCase();
 $('report-list').innerHTML=reports.filter(function(r){return!q||(r.type+' '+r.colour+' '+r.tag).toLowerCase().indexOf(q)>-1}).map(function(r){return itemHTML(r,false)}).join('')||'<p class="muted">No reports yet.</p>';
@@ -201,8 +231,12 @@ var fl=flags.map(function(f,i){return '<div class="item"><span class="tag flag">
 $('flag-list-student').innerHTML=fl;$('flag-list-op').innerHTML=fl;
 var an=anns.map(function(a){return '<div class="ann"><b>Operator:</b> '+esc(a.text)+'</div>'}).join('');
 $('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
+var df=defects.map(function(d,i){return '<div class="item"><span class="tag '+(d.resolved?'done':'open')+'">'+(d.resolved?'Resolved':'Open')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
+$('defect-list-student').innerHTML=df;
+$('defect-list-op').innerHTML=defects.map(function(d,i){return '<div class="item"><span class="tag '+(d.resolved?'done':'open')+'">'+(d.resolved?'Resolved':'Open')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(d.resolved?'':'<br><button class="btn small" data-resolve="'+i+'">Mark resolved</button>')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
 $('fb-list-op').innerHTML=fbs.map(function(f){return '<div class="item"><span class="tag">'+esc(f.group)+'</span> <span class="tag">'+esc(f.rate)+'</span><p>'+esc(f.text)+'</p></div>'}).join('')||'<p class="muted">No feedback yet.</p>';
 }
+$('defect-form').addEventListener('submit',function(e){e.preventDefault();defects.unshift({type:$('d-type').value,kind:$('d-kind').value,tag:$('d-tag').value.trim(),date:$('d-date').value,name:$('d-name').value.trim(),photo:$('d-preview').style.display==='block'?$('d-preview').src:'',resolved:false});save('defects',defects);render();$('d-msg').textContent='Complaint submitted. The operator will check it against your cloth tag and photo.';e.target.reset();$('d-preview').style.display='none'});
 $('flag-form').addEventListener('submit',function(e){e.preventDefault();flags.unshift({who:$('fl-who').value.trim(),date:$('fl-date').value});save('flags',flags);render();e.target.reset()});
 $('ann-form').addEventListener('submit',function(e){e.preventDefault();anns.unshift({text:$('an-text').value.trim()});save('anns',anns);render();e.target.reset()});
 $('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshift({group:$('fb-group').value,rate:$('fb-rate').value,text:$('fb-text').value.trim()});save('fbs',fbs);render();$('fb-msg').textContent='Feedback sent. Thank you.';e.target.reset()});
