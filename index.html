@@ -151,9 +151,9 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="rolebar" role="tablist" aria-label="Mode">
 <button id="role-student" class="on">Student</button>
 <button id="role-operator">Operator</button>
-<div id="pin-box" style="display:none;margin:10px 4px;max-width:100%"><label>Operator PIN (demo: 2468)</label><input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box"><button class="btn small" id="pin-go" style="margin-top:6px">Unlock operator mode</button><p class="muted" style="font-size:12px">The campus version authenticates operators on the server.</p></div>
-<p class="muted" id="nav-role-note" style="font-size:12px;margin:10px 4px 0;clear:both;line-height:1.5;overflow-wrap:break-word">Student tools: report, track, schedule.</p>
 </div>
+<div id="pin-box" style="display:none;margin:10px 4px;max-width:100%"><label>Operator PIN (demo: 2468)</label><input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box"><button class="btn small" id="pin-go" style="margin-top:6px">Unlock operator mode</button><p class="muted" style="font-size:12px">The campus version authenticates operators on the server.</p></div>
+<p class="muted" id="nav-role-note" style="font-size:12px;margin:10px 4px 0;line-height:1.5;display:block;width:100%;box-sizing:border-box">Student tools: report, track, schedule.</p>
 <nav id="sidenav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
 <button data-tab="student" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student Dashboard</button>
@@ -428,8 +428,9 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <label>Photo <span class="muted">(strongly recommended, max 5 MB — reports without a photo go to manual operator review)</span></label><input id="r-photo" type="file" accept="image/*"><p class="err" id="e-photo"></p>
 <img id="r-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Item photo preview">
 <button class="btn" type="submit" style="margin-top:14px">Submit report</button><p class="muted">* Required. Your personal information is intended for authorised operator use. Public listings do not display your name or room number. In this local prototype, records are stored on this device and are not restricted from other users of the same device; access restrictions apply only in the future authenticated campus deployment.</p>
-<div id="r-confirm" style="display:none"></div><p id="r-msg"></p>
+<p id="r-msg"></p>
 </form>
+<div id="r-confirm" style="display:none"></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
