@@ -71,7 +71,7 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#7d3c98" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><b>Report defects in clothes</b><p>Stain, tear, burn, shrinkage — complain on the portal</p></div>
 </div>
 <p>How an exchange works: report → LaundryLink matches lost with found → the operator verifies both bags' cloth tags (hostel + room, same batch) and the photo → the two students swap at the laundry point.</p>
-<p><b>Try it:</b> report a lost navy blue shirt, Group 4, 15 Dec — it matches a seeded found report. Then verify and exchange it from the Operator tab.</p>
+<p><b>Try it:</b> report a lost navy blue shirt — cloth tag "Shastri-9, Room 214", laundry date 15 Dec 2026 — it matches the sample found report. Then verify the cloth-tag chain and mark it exchanged from the Operator tab. Before each demo run, tap <b>Reset demo data</b> on the Operator tab so the sample match is fresh.</p>
 </div>
 </section>
 
@@ -170,6 +170,11 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <h2>Feedback received</h2>
 <div id="fb-list-op"></div>
 </div>
+<div class="card">
+<h2>Demo controls</h2>
+<p class="muted">Clears this phone's demo data and restores the sample reports. Use before each demo or test run so the sample match can repeat.</p>
+<button class="btn ghost" id="reset-demo" type="button">Reset demo data</button>
+</div>
 </section>
 
 <section id="panel-schedule" class="panel">
@@ -219,16 +224,17 @@ document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('
 $('d-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('d-preview').src=r.result;$('d-preview').style.display='block'};r.readAsDataURL(f)});
 $('r-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('r-preview').src=r.result;$('r-preview').style.display='block'};r.readAsDataURL(f)});
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;var tb=(b.tag||'').toLowerCase();(a.tag||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10});return s}
-function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified')return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;if(best.status==='Reported'){best.status='Matched';best.matchId=r.id}}});save('reports',reports)}
+function colourOverlap(a,b){var cb=b.colour.toLowerCase(),n=0;a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)n++});return n}
+function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status!=='Reported')return;if(colourOverlap(r,o)===0)return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;best.status='Matched';best.matchId=r.id}});save('reports',reports)}
 $('report-form').addEventListener('submit',function(e){e.preventDefault();var r={id:Date.now(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),tag:$('r-tag').value.trim(),date:$('r-date').value,name:$('r-name').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null};reports.unshift(r);rematch();render();$('r-msg').textContent=r.status==='Matched'?'Report submitted — a match was found. The operator will verify the cloth-tag chain.':'Report submitted. It will match automatically when a matching report appears.';e.target.reset();$('r-preview').style.display='none'});
-function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var cls=r.status==='Exchanged'?'done':r.status==='Matched'?'matched':r.status==='Verified'?'matched':'open';var h='<div class="item"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+cls+'">'+r.status+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+' · '+esc(r.name)+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';if(m)h+='<p><b>Match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' (cloth tag: '+esc(m.tag)+', '+esc(m.name)+')</p>';if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
+function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var cls=r.status==='Exchanged'?'done':r.status==='Matched'?'matched':r.status==='Verified'?'matched':'open';var h='<div class="item"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+cls+'">'+r.status+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+(op?' · '+esc(r.name):'')+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';if(m)h+='<p><b>Match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' (cloth tag: '+esc(m.tag)+(op?', '+esc(m.name):'')+')</p>';if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
 document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){var t=$(j.dataset.jump);t.scrollIntoView({behavior:'smooth'});if(t.tagName==='INPUT')t.focus()}var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var rs=e.target.closest('[data-resolve]');if(rs){defects[+rs.dataset.resolve].resolved=true;save('defects',defects);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
 function render(){
 var q=$('f-search').value.toLowerCase();
 $('report-list').innerHTML=reports.filter(function(r){return!q||(r.type+' '+r.colour+' '+r.tag).toLowerCase().indexOf(q)>-1}).map(function(r){return itemHTML(r,false)}).join('')||'<p class="muted">No reports yet.</p>';
 $('op-list').innerHTML=reports.filter(function(r){return r.status!=='Exchanged'}).map(function(r){return itemHTML(r,true)}).join('')||'<p class="muted">No open reports.</p>';
-var fl=flags.map(function(f,i){return '<div class="item"><span class="tag flag">Uncollected</span> <b>'+esc(f.who)+'</b> <span class="muted">· '+esc(f.date)+'</span><br><button class="btn small ghost" data-unflag="'+i+'">Mark collected</button></div>'}).join('')||'<p class="muted">No uncollected bags.</p>';
-$('flag-list-student').innerHTML=fl;$('flag-list-op').innerHTML=fl;
+function flagHTML(withBtn){return flags.map(function(f,i){return '<div class="item"><span class="tag flag">Uncollected</span> <b>'+esc(f.who)+'</b> <span class="muted">· '+esc(f.date)+'</span>'+(withBtn?'<br><button class="btn small ghost" data-unflag="'+i+'">Mark collected</button>':'')+'</div>'}).join('')||'<p class="muted">No uncollected bags.</p>'}
+$('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=flagHTML(true);
 var an=anns.map(function(a){return '<div class="ann"><b>Operator:</b> '+esc(a.text)+'</div>'}).join('');
 $('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
 var df=defects.map(function(d,i){return '<div class="item"><span class="tag '+(d.resolved?'done':'open')+'">'+(d.resolved?'Resolved':'Open')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
@@ -241,6 +247,7 @@ $('flag-form').addEventListener('submit',function(e){e.preventDefault();flags.un
 $('ann-form').addEventListener('submit',function(e){e.preventDefault();anns.unshift({text:$('an-text').value.trim()});save('anns',anns);render();e.target.reset()});
 $('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshift({group:$('fb-group').value,rate:$('fb-rate').value,text:$('fb-text').value.trim()});save('fbs',fbs);render();$('fb-msg').textContent='Feedback sent. Thank you.';e.target.reset()});
 $('f-search').addEventListener('input',render);
+$('reset-demo').addEventListener('click',function(){['reports','flags','anns','fbs','defects'].forEach(function(k){try{localStorage.removeItem('lls_'+k)}catch(e){}});location.reload()});
 rematch();render();
 </script>
 </body>
