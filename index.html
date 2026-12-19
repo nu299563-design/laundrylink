@@ -215,7 +215,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div>
 <p class="muted">Alongside: uncollected bags are flagged, timing changes are posted, and defect complaints are tracked to resolution.</p>
 </div>
-<div class="card"><h3>Latest updates</h3><div id="home-updates"></div></div>
+<div class="card"><h3>Latest updates</h3><div id="home-updates"><p class="muted">No new announcements at the moment. Important laundry timing changes will appear here.</p></div></div>
 </div>
 <div class="card mt"><h3>What makes LaundryLink different?</h3>
 <p class="muted">The innovation is integration: structured missing-and-found reporting, potential-match identification, operator-assisted verification, traceable complaint management, uncollected-bag monitoring, unified schedule communication (centralised synchronisation proposed for campus deployment) and aggregated service feedback — one coordinated system instead of fragmented WhatsApp messages and memory. Operationally: students submit reports and complaints; laundry operators review and process them; potential matches are checked before handover; complaints are assigned and tracked; administrators monitor service performance; feedback informs operational improvements.</p>
@@ -230,7 +230,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 
 <!-- STUDENT -->
 <section id="panel-student" class="panel">
-<div class="card" style="border-left:5px solid var(--wash)"><h3>Your active cases</h3><div id="active-cases"></div></div>
+<div class="card" style="border-left:5px solid var(--wash)"><h3>Your active cases</h3><div id="active-cases"><p class="muted">You have no active cases. Reports you submit will appear here with their reference IDs and current statuses.</p></div></div>
 <div class="grid g4 mt" id="stu-kpis"></div>
 <div class="grid g2 mt">
 <div class="card"><h3>Your next steps</h3>
@@ -242,10 +242,10 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div>
 <p class="muted" style="margin-top:10px">New reports start from Home. Everything you submit appears below with its ID and status.</p>
 </div>
-<div class="card"><h3>My notifications</h3><div id="stu-notifs"></div></div>
+<div class="card"><h3>My notifications</h3><div id="stu-notifs"><p class="muted">No notifications yet. Updates about your reports and complaints will appear here.</p></div></div>
 </div>
-<div class="card mt"><h3>My laundry activity</h3><div id="my-activity"></div></div>
-<div class="card mt"><h3>Complaint history</h3><div id="my-complaints"></div></div>
+<div class="card mt"><h3>My laundry activity</h3><div id="my-activity"><p class="muted">Your recent laundry activity will appear here once you submit a report or complaint.</p></div></div>
+<div class="card mt"><h3>Complaint history</h3><div id="my-complaints"><p class="muted">No complaints submitted yet. Your complaint records will appear here.</p></div></div>
 </section>
 
 <!-- GALLERY -->
@@ -297,9 +297,9 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <label>Description of the issue</label><textarea id="d-desc" placeholder="What happened, and when did you notice it?"></textarea>
 <div class="frow"><div><label>Cloth tag (hostel + room) <span class="muted">— traces the batch that handled the item</span></label><input id="d-tag" placeholder="Example: Shastri-9, Room 214" required></div>
 <div><label>Laundry date</label><input id="d-date" type="date" required></div></div>
-<label>Your name and room</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required>
+<label>Your name and room</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0">Your contact details help the operator follow up on your complaint and communicate its resolution.</p>
 <label>Preferred resolution <span class="muted">— tells the operator what outcome you are asking for</span></label><select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
-<label>Photograph of the defect <span class="muted">(required for visible damage where a photograph can reasonably be provided)</span></label><input id="d-photo" type="file" accept="image/*">
+<label>Photograph of the defect <span class="muted">(required for visible damage where a photograph can reasonably be provided; optional for complaints without visible damage)</span></label><input id="d-photo" type="file" accept="image/*">
 <img id="d-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Defect photo preview">
 <button class="btn" type="submit" style="margin-top:14px">Submit complaint</button>
 <p id="d-msg"></p>
@@ -338,7 +338,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="card mt"><h3>Security &amp; deployment</h3><p class="muted">This prototype demonstrates a PIN-gated operator interface and a local audit-trail workflow. These features demonstrate the proposed administrative process, not production-grade security: a client-side PIN gate is not real access control, and a hash chain stored on one device is not a tamper-resistant server-side audit log. The campus deployment requires backend authentication, role-based permissions enforced on every operator action, server-side validation, secure photograph storage and centrally maintained audit logs. Sensitive student information will only be accessible to authorised personnel; public listings display item information without personal identification details.</p></div>
 <div class="card mt"><h3>Audit trail</h3><p class="muted">The demonstration audit trail records case-status changes and timestamps. A locally maintained hash chain can help identify accidental or casual alterations, but it does not prevent deliberate tampering. The proposed campus deployment will use centrally maintained, access-controlled audit records.</p><div id="audit-log"></div></div>
 <div class="card mt"><h3>Demo / admin</h3><p class="muted">For demonstrations only. Reset restores the sample reports so the demo can repeat on this phone. In the campus version this sits behind operator login.</p><button class="btn ghost" data-reset>Reset demonstration data</button></div>
-<div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"></div></div>
+<div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"><p class="muted">No feedback has been received yet. Student feedback will appear here once submitted and processed.</p></div></div>
 </section>
 
 <!-- SCHEDULE -->
@@ -348,7 +348,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <label>Show my group</label><select id="sch-group"><option value="">All groups</option><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option></select>
 </div>
 <div class="card mt"><h3>Laundry Schedule — December 2026 to January 2027</h3>
-<p class="muted">On each scheduled laundry date, students may collect previously washed clothes between <b>5:30 PM and 8:30 PM</b> and submit clothes for the next laundry cycle between <b>7:00 PM and 9:30 PM</b>, subject to designated collection-point arrangements. January dates show the year. Emergency timing changes appear below flagged as schedule changes, separate from this regular schedule. Schedule source: hostel laundry notice for December 2026 issued by the hostel administration (copy held by Team 4 as presentation evidence); January 2027 dates are shown with the year. The collection and submission windows overlap by design: at the same collection point, students collect washed clothes (5:30–8:30 PM) while others submit the next cycle (7:00–9:30 PM); the operator handles both at the counter.</p>
+<p class="muted">On each scheduled laundry date, students may collect previously washed clothes between <b>5:30 PM and 8:30 PM</b> and submit clothes for the next laundry cycle between <b>7:00 PM and 9:30 PM</b>, subject to designated collection-point arrangements. January dates show the year. Emergency timing changes appear below flagged as schedule changes, separate from this regular schedule. Schedule source: "Hostel Laundry Schedule — December 2026" notice issued by the hostel administration (copy held by Team 4 as presentation evidence). Schedule updates are the responsibility of Laundry Operations; January 2027 dates are shown with the year. The collection and submission windows overlap by design: at the same collection point, students collect washed clothes (5:30–8:30 PM) while others submit the next cycle (7:00–9:30 PM); the operator handles both at the counter.</p>
 <div style="overflow-x:auto"><table>
 <tr><th>Group</th><th>Hostels</th><th>Laundry dates</th><th>Activity</th><th>Collection point</th><th>Timing</th></tr>
 <tr><td><span class="pill matched">Group 1</span></td><td>Bhaskar Boys (H3), Gargi (H6)</td><td>4, 10, 16, 22, 28 Dec · 3 January 2027</td><td>Give + collect</td><td>Patel Block-1</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
@@ -356,7 +356,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <tr><td><span class="pill matched">Group 3</span></td><td>Atri (B4), Aryabhatta (H2), Ashoka (H4), Bhaskar Girls</td><td>1, 7, 13, 19, 25, 31 Dec</td><td>Give + collect</td><td>Aryabhatta Hostel-2</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
 <tr><td><span class="pill matched">Group 4</span></td><td>Saing (H7), Bose (H8), Shastri-9</td><td>3, 9, 15, 21, 27 Dec · 2 January 2027</td><td>Give + collect</td><td>Tilak Block-2</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
 </table></div></div>
-<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"></div></div>
+<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"><p class="muted">No timing announcements yet. Schedule changes posted by the operator will appear here.</p></div></div>
 </section>
 
 <!-- FEEDBACK -->
@@ -379,7 +379,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </section>
 
 </div>
-<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya. Privacy: public listings display item information without student names or room numbers. Personal information is intended for authorised operator use. The local prototype does not enforce production-grade access control. Local prototype: photographs are stored on the device and are not protected by production-grade access controls. Campus deployment: photographs will be restricted to the reporting student and authorised operators. Prototype data is stored locally on this device; the campus version uses accounts and a central database. Retention (campus policy): resolved reports and photographs — one semester, then deleted; unresolved reports are reviewed at the end of each semester, and their retention or deletion is determined according to the approved campus data-retention policy; complaint evidence — until resolution plus one semester; audit logs — retained for accountability per campus policy. Correction and deletion requests go through the operator. Photographs are accessible only to the reporting student and authorised operators.</footer>
+<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya. Privacy: public listings display item information without student names or room numbers. Personal information is intended for authorised operator use. The local prototype does not enforce production-grade access control. Local prototype: photographs are stored on the device and are not protected by production-grade access controls. Campus deployment: photographs will be restricted to the reporting student and authorised operators. Prototype data is stored locally on this device; the campus version uses accounts and a central database. Retention (campus policy): resolved reports and photographs — one semester, then deleted; unresolved reports are reviewed at the end of each semester, and their retention or deletion is determined according to the approved campus data-retention policy; complaint evidence — until resolution plus one semester; audit logs — retained for accountability per campus policy. Correction and deletion requests go through the operator. Under the proposed campus deployment, photographs will be accessible only to the reporting student and authorised operators.</footer>
 </div>
 </div>
 
