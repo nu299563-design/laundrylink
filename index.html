@@ -276,8 +276,8 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="tl">
 <div><b>Submitted</b> — we have your report. Next: the system looks for a possible match.</div>
 <div><b>Under Review</b> — the operator has opened your case. Next: a possible match or verification.</div>
-<div><b>Possible match</b> — a report that may pair with yours was found. Next: confirm it looks familiar.</div>
-<div><b>Awaiting Confirmation</b> — a potential match needs your confirmation.</div>
+<div><b>Possible Match</b> — the system has identified a potential matching report.</div>
+<div><b>Awaiting Confirmation</b> — the potential match has been presented to you and your response is pending. Next: confirm it looks familiar, or say it is not yours.</div>
 <div><b>Awaiting Verification</b> — the operator is completing ownership checks.</div>
 <div><b>Ready for Collection</b> — verification complete. Next: exchange at the laundry point.</div>
 <div><b>Resolved</b> — handover recorded, or complaint settled and confirmed by you.</div>
@@ -294,10 +294,10 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <form id="defect-form">
 <label>Item</label><select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
 <label>Defect category</label><select id="d-kind"><option>Stain</option><option>Torn or damaged clothing</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Missing items from returned bag</option><option>Incorrect delivery</option><option>Other service-related issue</option></select>
-<label>Description of the issue</label><textarea id="d-desc" placeholder="What happened, and when did you notice it?"></textarea>
-<div class="frow"><div><label>Cloth tag (hostel + room) <span class="muted">— traces the batch that handled the item</span></label><input id="d-tag" placeholder="Example: Shastri-9, Room 214" required></div>
-<div><label>Laundry date</label><input id="d-date" type="date" required></div></div>
-<label>Your name and room</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0">Your contact details help the operator follow up on your complaint and communicate its resolution.</p>
+<label>Description of the issue *</label><textarea id="d-desc" required placeholder="What happened, and when did you notice it?"></textarea>
+<div class="frow"><div><label>Cloth tag (hostel + room) * <span class="muted">— traces the batch that handled the item</span></label><input id="d-tag" placeholder="Example: Shastri-9, Room 214" required></div>
+<div><label>Laundry date *</label><input id="d-date" type="date" required></div></div>
+<label>Your name and room *</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0">Your contact details help the operator follow up on your complaint and communicate its resolution.</p>
 <label>Preferred resolution <span class="muted">— tells the operator what outcome you are asking for</span></label><select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
 <label>Photograph of the defect <span class="muted">(required for visible damage where a photograph can reasonably be provided; optional for complaints without visible damage)</span></label><input id="d-photo" type="file" accept="image/*">
 <img id="d-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Defect photo preview">
@@ -325,7 +325,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="card"><h3>Defect complaints</h3><div id="defect-list-op"></div></div>
 <div>
 <div class="card"><h3>Report bags which have not been collected</h3>
-<form id="flag-form"><div class="frow"><div><label>Cloth tag (hostel + room) <span class="muted">— traces the batch that handled the item</span></label><input id="fl-who" placeholder="Example: Shastri-9, Room 214" required></div>
+<form id="flag-form"><div class="frow"><div><label>Cloth tag (hostel + room) * <span class="muted">— traces the batch that handled the item</span></label><input id="fl-who" placeholder="Example: Shastri-9, Room 214" required></div>
 <div><label>Laundry date</label><input id="fl-date" type="date" required></div></div><label>Storage location</label><input id="fl-loc" placeholder="e.g. Tilak Block-2, shelf 3">
 <button class="btn" type="submit" style="margin-top:12px">Register uncollected bag</button></form>
 <div id="flag-list-op" style="margin-top:10px"></div></div>
@@ -452,7 +452,7 @@ function preview(input,img){$(input).addEventListener('change',function(e){var f
 preview('r-photo','r-preview');preview('d-photo','d-preview');
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;var tb=(b.tag||'').toLowerCase();(a.tag||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10});return s}
 function colourOverlap(a,b){var bw=b.colour.toLowerCase().split(/\s+/);return a.colour.toLowerCase().split(/\s+/).some(function(w){return w.length>2&&bw.indexOf(w)>-1})}
-function rematch(){reports.forEach(function(r){if(r.status!=='Reported'&&r.status!=='Under Review')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified'||!colourOverlap(r,o))return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;(r.hist=r.hist||[]).push({s:'Possible match',t:new Date().toISOString()});if(best.status==='Reported'||best.status==='Under Review'){best.status='Matched';best.matchId=r.id;(best.hist=best.hist||[]).push({s:'Possible match',t:new Date().toISOString()})}}});save('reports',reports)}
+function rematch(){reports.forEach(function(r){if(r.status!=='Reported'&&r.status!=='Under Review')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified'||!colourOverlap(r,o))return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;notify('A potential match was identified for '+r.rid+'. It is now awaiting your confirmation in Lost & Found.');(r.hist=r.hist||[]).push({s:'Possible match',t:new Date().toISOString()});if(best.status==='Reported'||best.status==='Under Review'){best.status='Matched';best.matchId=r.id;(best.hist=best.hist||[]).push({s:'Possible match',t:new Date().toISOString()})}}});save('reports',reports)}
 $('report-form').addEventListener('submit',function(e){e.preventDefault();
 var ok=true;function chk(id,eid,msg){var v=$(id).value.trim();$(eid).textContent=v?'':msg;if(!v)ok=false}
 chk('r-colour','e-colour','Enter the colour — matching needs it.');chk('r-tag','e-tag','Enter the cloth tag (hostel + room) — verification needs it.');chk('r-date','e-date','Pick the laundry date.');chk('r-name','e-name','Enter your name, hostel and room so the operator can contact you as the reporter.');
