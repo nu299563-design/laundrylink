@@ -108,7 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <div class="stage s1"><div class="stage-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#9a6a14" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
 <div class="who">Stage 1 · Student · Student tab</div>
 <h2>Report the item</h2>
-<p>Missing from your bag, or someone else's item inside it? One form: item type, colour, hostel group, laundry date, a photo — and one <b>hidden detail only the owner would know</b> (a tear, initials, something in a pocket). The detail stays private; it exists only for verification.</p>
+<p>Missing from your bag, or someone else's item inside it? One form: item type, colour, hostel group, laundry date, a photo.</p>
 <div class="see"><b>What you see:</b> your report on the board with the <span class="chip s1">Reported</span> chip and a 4-stage progress bar.</div>
 </div>
 <div class="stage s2"><div class="stage-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1f546e" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
@@ -120,9 +120,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <div class="stage s3"><div class="stage-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
 <div class="who">Stage 3 · Operator · Operator tab</div>
 <h2>The operator verifies ownership</h2>
-<p>The operator compares the hidden detail with the physical item. Clothes go to the person who described the detail correctly — not the first claimant. This is the step a WhatsApp group can never perform.</p>
-<p><b>Verification is anchored on the operator's cloth tags.</b> Every bag already carries a small cloth tag tied to it, with the hostel and room number written on it by the laundry operator — no chips, no scanning, just ink on cloth. When an item is exchanged between bags, both bags are tagged — so the operator can trace the chain: this item was found in the bag whose cloth tag says H9-214, and the student missing it is H9-216, whose bag was sorted right beside it. The tag chain is evidence nobody can fake, because the operator wrote those cloth tags himself and knows his own handwriting and batch.</p>
-<p><b>Three layers, any two agreeing verifies:</b> (1) the <b>cloth-tag chain</b> — the handwritten hostel/room cloth tags of both bags, same distribution batch; (2) the <b>hidden detail</b>, when the item has one; (3) the <b>combination check</b> — type, colour, group and date all agreeing, plus the photo against the item in hand. If nothing agrees, the item stays with the operator and the claim is rejected.</p>
+<p><b>Verification is anchored on the operator's cloth tags.</b> Every bag already carries a small cloth tag tied to it, with the hostel and room number written on it by the laundry operator — no chips, no scanning, just ink on cloth. When an item is exchanged between bags, both bags are tagged, so the operator can trace the chain: this item was found in the bag whose cloth tag says H9-214, and the student missing it is H9-216, whose bag was sorted right beside it in the same batch. Nobody can fake that chain — the operator wrote those cloth tags himself and knows his own handwriting and batches.</p>
+<p><b>Two checks, both must agree:</b> (1) the <b>cloth-tag chain</b> — the handwritten hostel/room cloth tags of both bags, same distribution batch; (2) the <b>combination + photo check</b> — type, colour, group and date agreeing, with the report photo compared against the item in hand. If they don't agree, the item stays with the operator and the claim is rejected.</p>
 <div class="see"><b>What you see:</b> your report moves to <span class="chip s3">Verified</span> — confirmed yours, ready to exchange.</div>
 </div>
 <div class="stage s4"><div class="stage-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1e5c38" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
@@ -139,7 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <h2>Try the full journey in 30 seconds</h2>
 <ol>
 <li>Open the <b>Student</b> tab. Report a <b>lost Shirt</b>, colour <b>navy blue</b>, <b>Group 4</b>, date <b>15 Dec</b> — a matching found report is seeded, so it matches instantly.</li>
-<li>Open the <b>Operator</b> tab. Tap <b>Verify hidden detail</b> on the matched pair.</li>
+<li>Open the <b>Operator</b> tab. Tap <b>Verify cloth-tag chain</b> on the matched pair.</li>
 <li>Tap <b>Mark exchanged</b>. Watch both reports close and the counters update.</li>
 </ol>
 <p>That is the whole loop: report → match → verify → exchange.</p>
@@ -154,7 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <div id="ann-box"></div>
 <div class="card">
 <h2>Report a misplaced item</h2>
-<p>One form, under a minute. The hidden detail stays private — the operator uses it to verify the real owner.</p>
+<p>One form, under a minute. The cloth-tag chain stays private — the operator uses it to verify the real owner.</p>
 <form id="report-form">
 <div class="row">
 <div><label>I am reporting</label><select id="r-kind"><option value="lost">Item missing from my bag (lost)</option><option value="found">Item in my bag that is not mine (found)</option></select></div>
@@ -173,8 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <label>Photo of the item</label>
 <input id="r-photo" type="file" accept="image/*">
 <img id="r-preview" style="max-width:180px;border-radius:8px;display:none;margin-top:8px" alt="Preview">
-<label>Hidden detail only the owner would know (private)</label>
-<input id="r-secret" placeholder="e.g. small tear near left cuff">
+
 <button class="btn" type="submit">Submit report</button>
 <div class="toast" id="r-toast"></div>
 </form>
@@ -204,7 +202,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px}
 <section id="panel-operator" class="panel">
 <div class="card">
 <h2>Operator console</h2>
-<p>Three jobs: verify matches against the hidden detail, flag uncollected bags, post timing updates.</p>
+<p>Three jobs: verify matches against the cloth-tag chain, flag uncollected bags, post timing updates.</p>
 <h3>Reports needing action</h3>
 <div id="op-list"></div>
 </div>
@@ -273,8 +271,8 @@ var $=function(id){return document.getElementById(id)};
 function load(k,d){try{var v=localStorage.getItem('ll3_'+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem('ll3_'+k,JSON.stringify(v))}catch(e){}}
 var seedReports=[
-{id:1,kind:'found',type:'Shirt',colour:'navy blue',group:'Group 4',date:'2026-12-15',name:'Demo student, H8 Room 112',tag:'Bose-8, Room 112',secret:'small tear near left cuff',photo:'',status:'Reported',matchId:null},
-{id:2,kind:'found',type:'Towel',colour:'maroon',group:'Group 2',date:'2026-12-17',name:'Demo student, B2 Room 305',tag:'Tilak-2, Room 305',secret:'initials written on corner',photo:'',status:'Reported',matchId:null}
+{id:1,kind:'found',type:'Shirt',colour:'navy blue',group:'Group 4',date:'2026-12-15',name:'Demo student, H8 Room 112',tag:'Bose-8, Room 112',secret:'',photo:'',status:'Reported',matchId:null},
+{id:2,kind:'found',type:'Towel',colour:'maroon',group:'Group 2',date:'2026-12-17',name:'Demo student, B2 Room 305',tag:'Tilak-2, Room 305',secret:'',photo:'',status:'Reported',matchId:null}
 ];
 var reports=load('reports',null);if(!reports){reports=seedReports;save('reports',reports)}
 var flags=load('flags',[{who:'Demo — H9 Room 214 (tag: Rohan)',date:'2026-12-15'}]);
@@ -285,10 +283,10 @@ document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('
 $('r-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('r-preview').src=r.result;$('r-preview').style.display='block'};r.readAsDataURL(f)});
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.group===b.group)s+=20;if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;if(a.tag&&b.tag){var ta=a.tag.toLowerCase(),tb=b.tag.toLowerCase();ta.split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10})}return s}
 function rematch(){var changed=true;while(changed){changed=false;reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified')return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;if(best.status==='Reported'){best.status='Matched';best.matchId=r.id}changed=true}})}save('reports',reports)}
-$('report-form').addEventListener('submit',function(e){e.preventDefault();var r={id:Date.now(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),group:$('r-group').value,date:$('r-date').value,name:$('r-name').value.trim(),tag:$('r-tag').value.trim(),secret:$('r-secret').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null};reports.unshift(r);rematch();render();var t=$('r-toast');t.style.display='block';t.textContent=r.status==='Matched'?'Report submitted — a likely match was found. The operator will verify the hidden detail before exchange.':'Report submitted. It will be matched automatically when a matching report appears.';e.target.reset();$('r-preview').style.display='none';$('r-preview').src=''});
+$('report-form').addEventListener('submit',function(e){e.preventDefault();var r={id:Date.now(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),group:$('r-group').value,date:$('r-date').value,name:$('r-name').value.trim(),tag:$('r-tag').value.trim(),secret:'',photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null};reports.unshift(r);rematch();render();var t=$('r-toast');t.style.display='block';t.textContent=r.status==='Matched'?'Report submitted — a likely match was found. The operator will verify the cloth-tag chain before exchange.':'Report submitted. It will be matched automatically when a matching report appears.';e.target.reset();$('r-preview').style.display='none';$('r-preview').src=''});
 function stageChip(s){var n={Reported:'s1',Matched:'s2',Verified:'s3',Exchanged:'s4'}[s];return '<span class="chip '+n+'">'+s+'</span>'}
 function flowHTML(r){var stages=['Reported','Matched','Verified','Exchanged'];var idx=stages.indexOf(r.status);var h='<div class="flow">';stages.forEach(function(s,i){h+='<span class="fstep"><span class="fdot '+(i<idx?'done':i===idx?'now':'')+'">'+(i+1)+'</span>'+s+'</span>';if(i<3)h+='<span class="fbar"></span>'});return h+'</div>'}
-function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var h='<div class="item'+(r.status==='Matched'?' match':'')+'"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' '+stageChip(r.status)+'<br><span class="muted">'+esc(r.group)+' · '+esc(r.date||'—')+' · reported by '+esc(r.name)+(r.tag?' · bag tag: '+esc(r.tag):'')+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';h+=flowHTML(r);if(m)h+='<p><b>Suggested match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' ('+esc(m.name)+')</p>';if(op){h+='<p class="muted">Hidden detail on file: '+(r.secret?'"'+esc(r.secret)+'"':'none given')+'</p>';if(m)h+='<p class="muted">Match detail: '+(m.secret?'"'+esc(m.secret)+'"':'none given')+' · Combination: '+esc(r.type)+'/'+esc(m.type)+' · '+esc(r.colour)+'/'+esc(m.colour)+' · '+esc(r.group)+'/'+esc(m.group)+' · '+esc(r.date)+'/'+esc(m.date)+'</p><p class="muted">Verify when any two agree: cloth-tag chain (handwritten hostel/room cloth tags of both bags) · hidden detail · combination + photo check.</p>';if(r.status==='Matched')h+='<button class="btn sm" data-adv="'+r.id+'" data-st="Verified">Verify hidden detail</button>';if(r.status==='Verified')h+='<button class="btn sm" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
+function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var h='<div class="item'+(r.status==='Matched'?' match':'')+'"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' '+stageChip(r.status)+'<br><span class="muted">'+esc(r.group)+' · '+esc(r.date||'—')+' · reported by '+esc(r.name)+(r.tag?' · bag tag: '+esc(r.tag):'')+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';h+=flowHTML(r);if(m)h+='<p><b>Suggested match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' ('+esc(m.name)+')</p>';if(op){if(m)h+='<p class="muted">Cloth-tag chain: '+esc(r.tag||'—')+' ↔ '+esc(m.tag||'—')+' · Combination: '+esc(r.type)+'/'+esc(m.type)+' · '+esc(r.colour)+'/'+esc(m.colour)+' · '+esc(r.group)+'/'+esc(m.group)+' · '+esc(r.date)+'/'+esc(m.date)+'</p><p class="muted">Verify when both agree: cloth-tag chain (same batch) · combination + photo check against the item in hand.</p>';if(r.status==='Matched')h+='<button class="btn sm" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button>';if(r.status==='Verified')h+='<button class="btn sm" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;reports.forEach(function(r){if(r.id===id)r.status=st});var r=reports.filter(function(x){return x.id===id})[0];if(r)reports.forEach(function(x){if(x.id===r.matchId)x.status=st});save('reports',reports);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
 function render(){
 var q=$('f-search').value.toLowerCase(),k=$('f-kind').value,s=$('f-status').value;
