@@ -3,309 +3,407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LaundryLink — Hostel Laundry, IIM Bodh Gaya</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<title>LaundryLink — Campus Laundry Operations Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:'Source Sans 3',sans-serif;background:#f5f7f9;color:#24313d}
-header{background:#fff;border-bottom:1px solid #dbe4ec;padding:14px 16px;position:sticky;top:0}
-.wrap{max-width:760px;margin:0 auto}
-h1{margin:0;font-size:22px}h1 span{color:#2e6f8e}
-p.sub{margin:2px 0 12px;color:#5c6d7a;font-size:14px}
-nav{display:flex;gap:6px}
-nav button{flex:1;padding:10px 4px;border:1px solid #dbe4ec;background:#eef3f7;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
-nav button.active{background:#2e6f8e;color:#fff;border-color:#2e6f8e}
-main{padding:16px}
+:root{--ink:#0f2a43;--ink2:#173d5f;--wash:#1d6fa5;--aqua:#2ba8a0;--paper:#f4f8fb;--card:#ffffff;--line:#dbe7f0;--mut:#5f7488;--amber:#b9770e;--red:#b03a2e;--green:#2e7d46;--violet:#7d3c98;--radius:14px;--shadow:0 1px 2px rgba(15,42,67,.06),0 8px 24px rgba(15,42,67,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:#1c2f42}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;color:var(--ink);margin:0}
+a{color:var(--wash)}
+/* layout */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--ink),var(--ink2));color:#dcebf7;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--aqua);display:grid;place-items:center}
+.logo b{font-family:Sora;font-size:19px;color:#fff}
+.logo small{display:block;color:#9fc3dd;font-size:11px;font-weight:600}
+.side nav{margin-top:22px;display:flex;flex-direction:column;gap:4px}
+.side nav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:none;background:transparent;color:#cfe2f2;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.side nav button svg{width:18px;height:18px;flex:none}
+.side nav button.active{background:rgba(43,168,160,.18);color:#fff;box-shadow:inset 2px 0 0 var(--aqua)}
+.side .foot{margin-top:auto;font-size:12px;color:#8fb2cd;line-height:1.5}
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(244,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:12px;align-items:center}
+.topbar h2{font-size:19px}
+.topbar .spacer{flex:1}
+.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:230px}
+.searchbox input{border:none;outline:none;font:inherit;width:100%}
+.bell{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer}
+.bell .dot{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:1px 5px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--wash);color:#fff;display:grid;place-items:center;font-weight:700}
+.content{padding:22px;max-width:1180px;margin:0 auto}
 .panel{display:none}.panel.active{display:block}
-.card{background:#fff;border:1px solid #dbe4ec;border-radius:10px;padding:16px;margin-bottom:12px}
-h2{margin:0 0 8px;font-size:17px}
-p{line-height:1.55;margin:6px 0}
-label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #dbe4ec;border-radius:8px;font:inherit;box-sizing:border-box}
-.btn{padding:11px 18px;border:none;border-radius:8px;background:#2e6f8e;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
-.btn.small{padding:7px 12px;font-size:14px;margin-top:6px}
-.btn.ghost{background:#eef3f7;color:#24313d;border:1px solid #dbe4ec}
-.item{border:1px solid #dbe4ec;border-radius:9px;padding:12px;margin:10px 0}
-.item img{max-width:150px;border-radius:8px;display:block;margin-top:8px}
-.tag{display:inline-block;border-radius:14px;padding:2px 9px;font-size:12px;font-weight:700;background:#eef3f7;border:1px solid #dbe4ec}
-.tag.open{background:#fdf3e0}.tag.matched{background:#e7f2fa}.tag.done{background:#e8f4ec}.tag.flag{background:#fbeae8}
-.muted{color:#5c6d7a;font-size:14px}
-.ann{border-left:4px solid #2e6f8e;padding:8px 12px;background:#fbfcfd;margin:8px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid #dbe4ec;padding:8px;text-align:left}
-th{background:#eef3f7}
-ol{line-height:1.7;padding-left:20px}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
-.step{border:1px solid #dbe4ec;border-radius:10px;padding:14px;text-align:center;background:#fbfcfd}
-.step svg{width:34px;height:34px}
-.step b{display:block;margin:6px 0 3px}
-.step p{margin:0;font-size:13px;color:#5c6d7a}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button svg{width:18px;height:18px}
-.bagico{display:flex;align-items:center;gap:8px}
-.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.counts div{border:1px solid #dbe4ec;border-radius:9px;padding:10px;text-align:center;background:#fbfcfd}.counts b{display:block;font-size:20px}.counts span{font-size:12px;color:#5c6d7a}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
-.bar-row span{width:150px;color:#5c6d7a}
-.bar{flex:1;height:12px;background:#eef3f7;border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:#2e6f8e;border-radius:6px}
-.entry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.entry button{padding:16px 10px;border:1px solid #dbe4ec;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
-.entry button.primary{background:#2e6f8e;color:#fff;border-color:#2e6f8e}
-footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
+/* hero */
+.hero{background:linear-gradient(120deg,var(--ink) 0%,var(--ink2) 55%,var(--wash) 130%);border-radius:18px;color:#eaf4fc;padding:26px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:27px;max-width:560px;line-height:1.2}
+.hero p{max-width:560px;color:#c9dff1;line-height:1.6}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:11px 18px;border:none;border-radius:10px;background:var(--wash);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.aqua{background:var(--aqua)}.btn.ghost{background:#eef3f7;color:var(--ink);border:1px solid var(--line)}
+.btn.light{background:#fff;color:var(--ink)}.btn.small{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero .bubbles{position:absolute;right:-30px;top:-30px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(43,168,160,.5),rgba(43,168,160,0) 70%)}
+/* grids & cards */
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;margin-bottom:10px}
+.kpi b{font-family:Sora;font-size:28px;color:var(--ink);display:block}
+.kpi span{color:var(--mut);font-size:13px;font-weight:600}
+.kpi .trend{font-size:12px;font-weight:700;margin-top:4px}
+.up{color:var(--green)}.warn{color:var(--amber)}
+.mt{margin-top:14px}.muted{color:var(--mut);font-size:13.5px;line-height:1.55}
+.fn{display:flex;gap:12px;align-items:flex-start}
+.fn .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
+.fn .ic svg{width:21px;height:21px}
+.fn b{display:block;color:var(--ink)}
+.fn p{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #eef3f7;vertical-align:top}
+tr:hover td{background:#f7fbfe}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#eef3f7;white-space:nowrap}
+.pill.open{background:#fdf3e0;color:#8a5a08}.pill.matched{background:#e7f2fa;color:#175a86}.pill.done{background:#e8f4ec;color:#1e6b3c}.pill.flag{background:#fbeae8;color:#93302a}.pill.id{background:#fff;color:var(--mut)}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.item img{max-width:170px;border-radius:9px;display:block;margin-top:8px}
+.ann{border-left:4px solid var(--aqua);background:#f2faf9;padding:10px 12px;border-radius:0 9px 9px 0;margin:8px 0;font-size:14px}
+/* forms */
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px;color:var(--ink)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-offset:1px;border-color:transparent}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--red);font-size:13px;font-weight:600}
+.ok{color:var(--green);font-size:13.5px;font-weight:600}
+/* bars + donut */
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.bar-row span{width:170px;color:var(--mut);font-weight:600}
+.bar{flex:1;height:12px;background:#e8f0f6;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wash),var(--aqua));border-radius:6px}
+.donut-wrap{display:flex;gap:16px;align-items:center}
+.legend div{display:flex;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.sw{width:11px;height:11px;border-radius:3px}
+/* timeline */
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:18px}
+.tl div{position:relative;padding:6px 0;font-size:13.5px}
+.tl div::before{content:'';position:absolute;left:-24px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--aqua);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+/* toast + modal */
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(15,42,67,.3);opacity:0;transform:translateY(8px);transition:.25s;z-index:60;max-width:340px;font-size:14px}
+.toast.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(15,42,67,.45);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.modal .box h3{font-size:17px}
+.x{float:right;border:none;background:#eef3f7;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700}
+.bottomnav{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2,.frow{grid-template-columns:1fr}.content{padding:14px 14px 86px}.searchbox{min-width:0;flex:1}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:6px}
+.bottomnav button{flex:1;border:none;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:9px;cursor:pointer}
+.bottomnav button svg{width:19px;height:19px}
+.bottomnav button.active{color:var(--wash);background:#eef6fb}}
+@media(max-width:520px){.g4,.g3{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Laundry<span>Link</span></h1>
-<p class="sub">Your Laundry. Your Campus. One Connected Platform.</p><p class="muted" id="notif-line"></p><div id="notif-box"></div>
-<nav>
-<button data-tab="tutorial" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Tutorial</button>
-<button data-tab="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student</button>
-<button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Operator</button>
-<button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule</button>
+<div class="shell">
+<aside class="side">
+<div class="logo"><div class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><b>LaundryLink</b><small>IIM BODH GAYA</small></div></div>
+<nav id="sidenav">
+<button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+<button data-tab="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student Dashboard</button>
+<button data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Lost &amp; Found</button>
+<button data-tab="complaints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Complaints</button>
+<button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Operator Console</button>
+<button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Laundry Schedule</button>
 <button data-tab="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>
 </nav>
-</div></header>
-<main><div class="wrap">
+<div class="foot">Team 4 · Creativity &amp; Innovation<br>Prototype — data saves on this device. Campus version syncs centrally.<br><button class="btn small ghost" id="reset-btn" style="margin-top:8px">Reset demo data</button></div>
+</aside>
+<div class="main">
+<div class="topbar">
+<h2 id="page-title">Home</h2>
+<div class="spacer"></div>
+<div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5f7488" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="global-search" placeholder="Search reports by ID, item, colour..."></div>
+<button class="bell" id="bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a43" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="bell-dot" style="display:none">0</span></button>
+<div class="avatar" title="Signed in as demo student">S</div>
+</div>
+<div class="content">
 
-<section id="panel-tutorial" class="panel active">
-<div class="card">
-<h2>How it works</h2>
-<div class="entry">
-<button class="primary" data-goto="student">Student Dashboard</button>
-<button data-goto="operator">Operator Dashboard</button>
+<!-- HOME -->
+<section id="panel-home" class="panel active">
+<div class="hero"><div class="bubbles"></div>
+<h1>Your laundry. Your campus. One connected platform.</h1>
+<p>Report misplaced clothes, get matched with the student holding them, and exchange under operator verification — plus uncollected-bag tracking, timing updates and defect complaints, all in one place.</p>
+<div class="cta">
+<button class="btn aqua" data-open-report="lost">Report Missing Clothes</button>
+<button class="btn light" data-goto="gallery">Look for My Cloth</button>
+<button class="btn light" data-goto="operator">Operator Console</button>
 </div>
-<button class="btn" data-goto="student" style="width:100%;margin-bottom:12px">Report Missing Clothes</button>
-<p>LaundryLink does five things:</p>
-<div class="steps">
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>Report misplaced clothes</b><p>Item missing from your bag, or someone else's item in yours</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Look for your misplaced cloth</b><p>Search reports and get matched automatically</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a2e" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b>Report uncollected bags</b><p>Operator flags bags still waiting at the point</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Report timing changes</b><p>Operator posts new delivery/collection times</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#7d3c98" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><b>Report defects in clothes</b><p>Stain, tear, burn, shrinkage — complain on the portal</p></div>
 </div>
-<p>How an exchange works: report → LaundryLink matches lost with found → the operator verifies both bags' cloth tags (hostel + room, same batch) and the photo → the two students swap at the laundry point.</p>
-<p><b>Try it:</b> report a lost navy blue shirt — cloth tag "Shastri-9, Room 214", laundry date 15 Dec 2026 — it matches the sample found report. Then verify the cloth-tag chain and mark it exchanged from the Operator tab. Before each demo run, tap <b>Reset demo data</b> on the Operator tab so the sample match is fresh.</p>
+<div class="grid g4 mt" id="home-kpis"></div>
+<div class="card mt"><h3>What LaundryLink does</h3>
+<div class="grid g2">
+<div class="fn"><div class="ic" style="background:#fdf3e0"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div><div><b>Report misplaced clothes</b><p>Missing from your bag, or someone else's item in yours — with photo and cloth tag.</p></div></div>
+<div class="fn"><div class="ic" style="background:#e7f2fa"><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fa5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div><b>Look for your misplaced cloth</b><p>Searchable lost-and-found gallery with explained match suggestions.</p></div></div>
+<div class="fn"><div class="ic" style="background:#fbeae8"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a2e" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><b>Uncollected bags, flagged</b><p>The operator flags waiting bags; days waiting are tracked.</p></div></div>
+<div class="fn"><div class="ic" style="background:#e8f4ec"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Timing changes, posted</b><p>Delivery and collection changes reach every student, not just word of mouth.</p></div></div>
+<div class="fn"><div class="ic" style="background:#f3e8fa"><svg viewBox="0 0 24 24" fill="none" stroke="#7d3c98" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div><b>Defect complaints</b><p>Stains, tears, burns, shrinkage — tracked from submission to confirmed resolution.</p></div></div>
+<div class="fn"><div class="ic" style="background:#e7f2fa"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Verified exchange</b><p>The operator checks both bags' handwritten cloth tags and the photo before any handover.</p></div></div>
+</div></div>
+<div class="grid g2 mt">
+<div class="card"><h3>How an exchange works</h3><div class="tl">
+<div><b>Report</b> — missing or found, with photo and cloth tag</div>
+<div><b>Suggested match</b> — system explains why two reports may pair</div>
+<div><b>Student confirms</b> — "this looks like mine" requests verification</div>
+<div><b>Operator verifies</b> — cloth-tag chain + photo against the item</div>
+<div><b>Handover recorded</b> — both reports close as exchanged</div>
+</div></div>
+<div class="card"><h3>Latest updates</h3><div id="home-updates"></div></div>
 </div>
 </section>
 
+<!-- STUDENT -->
 <section id="panel-student" class="panel">
-<div id="ann-box"></div>
-<div class="card">
-<h2>Student dashboard</h2>
-<div id="stu-counts"></div>
-<h2 style="margin-top:14px">My laundry activity</h2>
-<div id="my-activity"></div>
+<div class="grid g4" id="stu-kpis"></div>
+<div class="grid g2 mt">
+<div class="card"><h3>Quick actions</h3>
+<div class="grid g2">
+<button class="btn" data-open-report="lost">Report Missing Clothes</button>
+<button class="btn aqua" data-open-report="found">Report Found Clothes</button>
+<button class="btn ghost" data-goto="complaints">Submit a Complaint</button>
+<button class="btn ghost" data-goto="schedule">View Schedule</button>
 </div>
-<div class="steps">
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>Report misplaced clothes</b><p>Missing from your bag, or not yours</p><button class="btn small" data-jump="report-form">Report now</button></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Look for your misplaced cloth</b><p>Search the reports below</p><button class="btn small" data-jump="f-search">Search</button></div>
+<p class="muted" style="margin-top:10px">Every submission gets an ID. Track it below until it is resolved.</p>
 </div>
-<div class="card">
-<h2>Report misplaced clothes</h2>
-<form id="report-form">
-<label>I am reporting</label>
-<select id="r-kind"><option value="lost">Item missing from my bag</option><option value="found">Item in my bag that is not mine</option></select>
-<label>Item</label>
-<select id="r-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
-<label>Colour</label>
-<input id="r-colour" placeholder="e.g. navy blue" required>
-<label>Cloth tag on the bag (hostel + room)</label>
-<input id="r-tag" placeholder="e.g. Shastri-9, Room 214" required>
-<label>Laundry date</label>
-<input id="r-date" type="date" required>
-<label>Your name and room</label>
-<input id="r-name" placeholder="e.g. Aarav, H9 Room 201A" required>
-<label>Brand and size (optional)</label>
-<input id="r-brand" placeholder="e.g. Puma, size L">
-<label>Distinguishing features (optional)</label>
-<input id="r-feat" placeholder="e.g. logo on chest, striped collar">
-<label>Photo</label>
-<input id="r-photo" type="file" accept="image/*">
-<img id="r-preview" style="max-width:160px;border-radius:8px;display:none;margin-top:8px" alt="Preview">
-<button class="btn" type="submit">Submit report</button>
-<p class="muted" id="r-msg"></p>
-</form>
+<div class="card"><h3>My notifications</h3><div id="stu-notifs"></div></div>
 </div>
-<div class="card">
-<h2>Look for your misplaced cloth</h2>
-<input id="f-search" placeholder="Search your item or colour...">
-<div style="display:flex;gap:6px;margin-top:8px">
+<div class="card mt"><h3>My laundry activity</h3><div id="my-activity"></div></div>
+</section>
+
+<!-- GALLERY -->
+<section id="panel-gallery" class="panel">
+<div class="card"><h3>Lost &amp; found gallery</h3>
+<p class="muted">Found items waiting for their owners, and missing items being searched for. Names and rooms stay private — only item details are public. Spotted yours? Open the match and tap "This looks like mine".</p>
+<div class="frow" style="margin-top:8px">
 <select id="f-kind"><option value="">All reports</option><option value="found">Found items</option><option value="lost">Missing items</option></select>
 <select id="f-status"><option value="">Any status</option><option>Reported</option><option>Matched</option><option>Verified</option><option>Exchanged</option></select>
 </div>
 <div id="report-list"></div>
 </div>
-<div class="card">
-<h2>Report defects in clothes</h2>
-<p class="muted">Clothes returned with a stain, tear, burn mark, shrinkage or fading? Report it here — the operator sees it and responds.</p>
+<div class="card mt"><h3>Bags not yet collected</h3><div id="flag-list-student"></div></div>
+</section>
+
+<!-- COMPLAINTS -->
+<section id="panel-complaints" class="panel">
+<div class="grid g2">
+<div class="card"><h3>Report defects in clothes</h3>
+<p class="muted">Clothes returned with a stain, tear, burn mark, shrinkage or fading? Report it here. You get a complaint ID and can track it to resolution.</p>
 <form id="defect-form">
-<label>Item</label>
-<select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
-<label>Defect</label>
-<select id="d-kind"><option>Stain</option><option>Tear / hole</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Other damage</option></select>
-<label>Cloth tag on the bag (hostel + room)</label>
-<input id="d-tag" placeholder="e.g. Shastri-9, Room 214" required>
-<label>Laundry date</label>
-<input id="d-date" type="date" required>
-<label>Your name and room</label>
-<input id="d-name" placeholder="e.g. Aarav, H9 Room 201A" required>
-<label>Preferred resolution</label>
-<select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
-<label>Photo of the defect</label>
-<input id="d-photo" type="file" accept="image/*">
-<img id="d-preview" style="max-width:160px;border-radius:8px;display:none;margin-top:8px" alt="Preview">
-<button class="btn" type="submit">Submit complaint</button>
-<p class="muted" id="d-msg"></p>
-</form>
-<div id="defect-list-student"></div>
-</div>
-<div class="card">
-<h2>Bags not yet collected</h2>
-<div id="flag-list-student"></div>
+<label>Item</label><select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
+<label>Defect</label><select id="d-kind"><option>Stain</option><option>Tear / hole</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Other damage</option></select>
+<div class="frow"><div><label>Cloth tag (hostel + room)</label><input id="d-tag" placeholder="Shastri-9, Room 214" required></div>
+<div><label>Laundry date</label><input id="d-date" type="date" required></div></div>
+<label>Your name and room</label><input id="d-name" placeholder="Aarav, H9 Room 201A" required>
+<label>Preferred resolution</label><select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
+<label>Photo of the defect</label><input id="d-photo" type="file" accept="image/*">
+<img id="d-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Defect photo preview">
+<button class="btn" type="submit" style="margin-top:14px">Submit complaint</button>
+<p id="d-msg"></p>
+</form></div>
+<div class="card"><h3>My complaints</h3><div id="defect-list-student"></div></div>
 </div>
 </section>
 
+<!-- OPERATOR -->
 <section id="panel-operator" class="panel">
-<div class="card">
-<h2>Operator dashboard</h2>
-<div id="op-counts"></div>
-<h2 style="margin-top:14px">Service snapshot</h2>
-<div id="op-bars"></div>
-<p class="muted">Live counts from this device's prototype data. The campus version reports weekly/monthly from the central database.</p>
+<div class="grid g4" id="op-kpis"></div>
+<div class="grid g2 mt">
+<div class="card"><h3>Service snapshot</h3><div id="op-bars"></div></div>
+<div class="card"><h3>Case mix</h3><div class="donut-wrap"><svg id="donut" width="130" height="130" viewBox="0 0 42 42"></svg><div class="legend" id="donut-legend"></div></div></div>
 </div>
-<div class="card">
-<h2>Reports needing action</h2>
-<p class="muted">Verify = cloth-tag chain of both bags agrees (same batch) and the photo matches the item. Then mark exchanged after the swap.</p>
-<div id="op-list"></div>
+<div class="card mt"><h3>Verification queue</h3>
+<p class="muted">Verify = both bags' cloth-tag chain agrees (same batch) and the photo matches the item in hand. Reject returns both reports to the pool. Every action is recorded.</p>
+<div id="op-list"></div></div>
+<div class="grid g2 mt">
+<div class="card"><h3>Defect complaints</h3><div id="defect-list-op"></div></div>
+<div>
+<div class="card"><h3>Report bags which have not been collected</h3>
+<form id="flag-form"><div class="frow"><div><label>Cloth tag (hostel + room)</label><input id="fl-who" placeholder="Shastri-9, Room 214" required></div>
+<div><label>Laundry date</label><input id="fl-date" type="date" required></div></div>
+<button class="btn" type="submit" style="margin-top:12px">Flag bag</button></form>
+<div id="flag-list-op" style="margin-top:10px"></div></div>
+<div class="card mt"><h3>Report changes in laundry delivery timings</h3>
+<form id="ann-form"><textarea id="an-text" placeholder="e.g. Group 4 distribution starts at 6:00pm today." required></textarea>
+<button class="btn" type="submit" style="margin-top:12px">Post announcement</button></form>
+<div id="ann-list-op" style="margin-top:10px"></div></div>
 </div>
-<div class="card">
-<h2>Report bags which have not been collected</h2>
-<form id="flag-form">
-<label>Cloth tag (hostel + room)</label>
-<input id="fl-who" placeholder="e.g. Shastri-9, Room 214" required>
-<label>Laundry date</label>
-<input id="fl-date" type="date" required>
-<button class="btn" type="submit">Flag bag</button>
-</form>
-<div id="flag-list-op"></div>
 </div>
-<div class="card">
-<h2>Report changes in laundry delivery timings</h2>
-<form id="ann-form">
-<textarea id="an-text" placeholder="e.g. Group 4 distribution starts at 6:00pm today." required></textarea>
-<button class="btn" type="submit">Post</button>
-</form>
-<div id="ann-list-op"></div>
-</div>
-<div class="card">
-<h2>Defect complaints</h2>
-<p class="muted">Check the item against the photo and cloth tag, then mark resolved once settled with the student.</p>
-<div id="defect-list-op"></div>
-</div>
-<div class="card">
-<h2>Feedback received</h2>
-<div id="fb-list-op"></div>
-</div>
-<div class="card">
-<h2>Demo controls</h2>
-<p class="muted">Clears this phone's demo data and restores the sample reports. Use before each demo or test run so the sample match can repeat.</p>
-<button class="btn ghost" id="reset-demo" type="button">Reset demo data</button>
-</div>
+<div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"></div></div>
 </section>
 
+<!-- SCHEDULE -->
 <section id="panel-schedule" class="panel">
-<div class="card">
-<h2>Laundry schedule — December 2026</h2>
-<p>Collect washed clothes: <b>5:30–8:30pm</b> · Give clothes: <b>7:00–9:30pm</b></p>
-<table>
-<tr><th>Group</th><th>Hostels</th><th>Dates</th><th>Point</th></tr>
-<tr><td>1</td><td>Bhaskar Boys (H3), Gargi (H6)</td><td>4, 10, 16, 22, 28 Dec · 3 Jan</td><td>Patel Block-1</td></tr>
-<tr><td>2</td><td>Patel (B1), Tilak (B2), Azad (B3)</td><td>6, 11, 17, 23, 29 Dec · 4 Jan</td><td>Azad Block-3</td></tr>
-<tr><td>3</td><td>Atri (B4), Aryabhatta (H2), Ashoka (H4), Bhaskar Girls</td><td>1, 7, 13, 19, 25, 31 Dec</td><td>Aryabhatta Hostel-2</td></tr>
-<tr><td>4</td><td>Saing (H7), Bose (H8), Shastri-9</td><td>3, 9, 15, 21, 27 Dec · 2 Jan</td><td>Tilak Block-2</td></tr>
-</table>
-</div>
+<div class="card"><h3>Laundry schedule — December 2026</h3>
+<p class="muted">Collect washed clothes <b>5:30–8:30pm</b> · Give clothes <b>7:00–9:30pm</b>. Next Group 4 day: <b>Monday 21 Dec, Tilak Block-2</b>.</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Group</th><th>Hostels</th><th>Dates</th><th>Collection point</th></tr>
+<tr><td><span class="pill matched">Group 1</span></td><td>Bhaskar Boys (H3), Gargi (H6)</td><td>4, 10, 16, 22, 28 Dec · 3 Jan</td><td>Patel Block-1</td></tr>
+<tr><td><span class="pill matched">Group 2</span></td><td>Patel (B1), Tilak (B2), Azad (B3)</td><td>6, 11, 17, 23, 29 Dec · 4 Jan</td><td>Azad Block-3</td></tr>
+<tr><td><span class="pill matched">Group 3</span></td><td>Atri (B4), Aryabhatta (H2), Ashoka (H4), Bhaskar Girls</td><td>1, 7, 13, 19, 25, 31 Dec</td><td>Aryabhatta Hostel-2</td></tr>
+<tr><td><span class="pill matched">Group 4</span></td><td>Saing (H7), Bose (H8), Shastri-9</td><td>3, 9, 15, 21, 27 Dec · 2 Jan</td><td>Tilak Block-2</td></tr>
+</table></div></div>
+<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"></div></div>
 </section>
 
+<!-- FEEDBACK -->
 <section id="panel-feedback" class="panel">
-<div class="card">
-<h2>Feedback for the operator</h2>
+<div class="grid g2">
+<div class="card"><h3>Feedback for the operator</h3>
 <form id="fb-form">
-<label>Hostel group</label>
-<select id="fb-group"><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option></select>
-<label>Overall rating (1–5)</label>
-<select id="fb-rate"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-<label>Timeliness (1–5)</label>
-<select id="fb-time"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-<label>Clothing care (1–5)</label>
-<select id="fb-care"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-<label>Feedback</label>
-<textarea id="fb-text" required></textarea>
-<button class="btn" type="submit">Send</button>
-<p class="muted" id="fb-msg"></p>
-</form>
+<label>Hostel group</label><select id="fb-group"><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option></select>
+<div class="frow"><div><label>Overall (1–5)</label><select id="fb-rate"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+<div><label>Timeliness (1–5)</label><select id="fb-time"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
+<label>Clothing care (1–5)</label><select id="fb-care"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<label>Comments</label><textarea id="fb-text" required></textarea>
+<button class="btn" type="submit" style="margin-top:14px">Send feedback</button>
+<p id="fb-msg"></p>
+</form></div>
+<div class="card"><h3>How feedback is used</h3>
+<p class="muted">Ratings are aggregated for the operator — averages for overall service, timeliness and clothing care — so recurring problems (a group that always runs late, a batch with repeated stains) become visible and fixable. Individual feedback is not displayed publicly with your identity.</p>
+<div id="fb-summary"></div></div>
 </div>
 </section>
 
-</div></main>
-<footer>LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya.<br>Privacy: names and rooms are visible only to the operator. Public listings show item details only. Prototype data is saved on this device; the live version syncs across devices.</footer>
+</div>
+<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya. Privacy: names and rooms are visible only to the operator; public listings show item details only. Prototype data is saved on this device; the campus version uses accounts and a central database.</footer>
+</div>
+</div>
+
+<nav class="bottomnav" id="bottomnav">
+<button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+<button data-tab="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student</button>
+<button data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Gallery</button>
+<button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Operator</button>
+<button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule</button>
+</nav>
+
+<div class="modal" id="report-modal"><div class="box">
+<button class="x" data-close>Close</button>
+<h3 id="report-title">Report clothes</h3>
+<form id="report-form">
+<label>I am reporting</label><select id="r-kind"><option value="lost">Item missing from my bag</option><option value="found">Item in my bag that is not mine</option></select>
+<div class="frow"><div><label>Item</label><select id="r-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select></div>
+<div><label>Colour</label><input id="r-colour" placeholder="e.g. navy blue" required></div></div>
+<div class="frow"><div><label>Cloth tag on the bag (hostel + room)</label><input id="r-tag" placeholder="Shastri-9, Room 214" required></div>
+<div><label>Laundry date</label><input id="r-date" type="date" required></div></div>
+<label>Your name and room</label><input id="r-name" placeholder="Aarav, H9 Room 201A" required>
+<div class="frow"><div><label>Brand and size (optional)</label><input id="r-brand" placeholder="Puma, size L"></div>
+<div><label>Distinguishing features (optional)</label><input id="r-feat" placeholder="logo on chest"></div></div>
+<label>Photo</label><input id="r-photo" type="file" accept="image/*">
+<img id="r-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Item photo preview">
+<button class="btn" type="submit" style="margin-top:14px">Submit report</button>
+<p id="r-msg"></p>
+</form>
+</div></div>
+<div class="toast" id="toast"></div>
+
 <script>
 var $=function(id){return document.getElementById(id)};
-function load(k,d){try{var v=localStorage.getItem('lls_'+k);return v?JSON.parse(v):d}catch(e){return d}}
-function save(k,v){try{localStorage.setItem('lls_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem('llp_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem('llp_'+k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-var reports=load('reports',null);
-if(!reports){reports=[{id:1,rid:'LL-DEMO1',kind:'found',type:'Shirt',colour:'navy blue',tag:'Bose-8, Room 112',date:'2026-12-15',name:'Demo student, H8 Room 112',photo:'',status:'Reported',matchId:null},{id:2,rid:'LL-DEMO2',kind:'found',type:'Towel',colour:'maroon',tag:'Tilak-2, Room 305',date:'2026-12-17',name:'Demo student, B2 Room 305',photo:'',status:'Reported',matchId:null}];save('reports',reports)}
-var flags=load('flags',[{who:'Shastri-9, Room 214',date:'2026-12-15'}]);
-var anns=load('anns',[{text:'Welcome to LaundryLink. Report misplaced items on the Student tab.'}]);
-var fbs=load('fbs',[]);
-var defects=load('defects',[]);
-var notifs=load('notifs',[]);
-var myIds=load('myIds',[]);
 function nid(){return 'LL-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+var reports=load('reports',null);
+if(!reports){reports=[{id:1,rid:'LL-DEMO1',kind:'found',type:'Shirt',colour:'navy blue',tag:'Bose-8, Room 112',date:'2026-12-15',name:'Demo student, H8 Room 112',brand:'',feat:'',photo:'',status:'Reported',matchId:null,claim:false},{id:2,rid:'LL-DEMO2',kind:'found',type:'Towel',colour:'maroon',tag:'Tilak-2, Room 305',date:'2026-12-17',name:'Demo student, B2 Room 305',brand:'',feat:'',photo:'',status:'Reported',matchId:null,claim:false}];save('reports',reports)}
+var flags=load('flags',[{who:'Shastri-9, Room 214',date:'2026-12-15',status:'Awaiting Collection'}]);
+var anns=load('anns',[{text:'Welcome to LaundryLink. Report misplaced items from the Home page.'}]);
+var fbs=load('fbs',[]);var defects=load('defects',[]);var notifs=load('notifs',[]);var myIds=load('myIds',[]);
 function notify(t){notifs.unshift({t:t,read:false});save('notifs',notifs)}
-document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});$('panel-'+b.dataset.tab).classList.add('active');window.scrollTo(0,0)})});
-$('d-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('d-preview').src=r.result;$('d-preview').style.display='block'};r.readAsDataURL(f)});
-$('r-photo').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('r-preview').src=r.result;$('r-preview').style.display='block'};r.readAsDataURL(f)});
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},3200)}
+var titles={home:'Home',student:'Student Dashboard',gallery:'Lost & Found',complaints:'Complaints',operator:'Operator Console',schedule:'Laundry Schedule',feedback:'Feedback'};
+function goTab(tab){document.querySelectorAll('#sidenav button,#bottomnav button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab)});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});$('panel-'+tab).classList.add('active');$('page-title').textContent=titles[tab]||tab;window.scrollTo(0,0)}
+document.querySelectorAll('#sidenav button,#bottomnav button').forEach(function(b){b.addEventListener('click',function(){goTab(b.dataset.tab)})});
+document.addEventListener('click',function(e){
+var gt=e.target.closest('[data-goto]');if(gt)goTab(gt.dataset.goto);
+var orp=e.target.closest('[data-open-report]');if(orp){$('r-kind').value=orp.dataset.openReport;$('report-title').textContent=orp.dataset.openReport==='lost'?'Report missing clothes':'Report found clothes';$('report-modal').classList.add('open')}
+if(e.target.closest('[data-close]'))$('report-modal').classList.remove('open');
+var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);notify('Report '+(r?r.rid:'')+' is now '+st+'.');toast('Marked '+st+'.');render()}
+var cl=e.target.closest('[data-claim]');if(cl){var cr=reports.filter(function(x){return x.id===+cl.dataset.claim})[0];if(cr){cr.claim=true;notify('You marked '+cr.rid+' as familiar. Operator verification requested.');save('reports',reports);toast('Verification requested. The operator will check the cloth tags.');render()}}
+var rj=e.target.closest('[data-reject]');if(rj){var rr=reports.filter(function(x){return x.id===+rj.dataset.reject})[0];reports.forEach(function(x){if(x.id===rr.id||x.id===rr.matchId){x.status='Reported';x.matchId=null;x.claim=false}});save('reports',reports);toast('Match rejected. Both reports are back in the pool.');render()}
+var cs=e.target.closest('[data-cstatus]');if(cs){var dd=defects[+cs.dataset.cstatus];dd.status=cs.dataset.next;if(cs.dataset.next==='Resolved')dd.resolved=true;notify('Complaint '+dd.cid+' is now '+dd.status+'.');save('defects',defects);toast('Complaint '+dd.cid+': '+dd.status);render()}
+var bs=e.target.closest('[data-bag]');if(bs){flags[+bs.dataset.bag].status=bs.dataset.next;save('flags',flags);render()}
+var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);toast('Bag marked collected.');render()}
+});
+$('bell').addEventListener('click',function(){goTab('student');notifs.forEach(function(n){n.read=true});save('notifs',notifs);render()});
+$('reset-btn').addEventListener('click',function(){if(confirm('Reset demo data? This restores the sample reports.')){['reports','flags','anns','fbs','defects','notifs','myIds'].forEach(function(k){localStorage.removeItem('llp_'+k)});location.reload()}});
+function preview(input,img){$(input).addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast('Photo is over 5 MB — choose a smaller image.');return}var r=new FileReader();r.onload=function(){$(img).src=r.result;$(img).style.display='block'};r.readAsDataURL(f)})}
+preview('r-photo','r-preview');preview('d-photo','d-preview');
 function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase();a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)s+=15});if(a.date&&b.date&&Math.abs(new Date(a.date)-new Date(b.date))<=7*86400000)s+=15;var tb=(b.tag||'').toLowerCase();(a.tag||'').toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>1&&tb.indexOf(w)>-1)s+=10});return s}
-function colourOverlap(a,b){var cb=b.colour.toLowerCase(),n=0;a.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&cb.indexOf(w)>-1)n++});return n}
-function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status!=='Reported')return;if(colourOverlap(r,o)===0)return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;best.status='Matched';best.matchId=r.id}});save('reports',reports)}
-$('report-form').addEventListener('submit',function(e){e.preventDefault();var dup=reports.some(function(x){return x.kind===$('r-kind').value&&x.type===$('r-type').value&&x.colour===$('r-colour').value.trim()&&x.tag===$('r-tag').value.trim()&&x.date===$('r-date').value&&x.status!=='Exchanged'});if(dup){$('r-msg').textContent='This looks like a duplicate of an active report — check the list below.';return}var r={id:Date.now(),rid:nid(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),tag:$('r-tag').value.trim(),date:$('r-date').value,name:$('r-name').value.trim(),brand:$('r-brand').value.trim(),feat:$('r-feat').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null,claim:false};reports.unshift(r);myIds.push(r.rid);save('myIds',myIds);rematch();render();notify('Report '+r.rid+' submitted.'+(r.status==='Matched'?' A possible match was found.':''));$('r-msg').textContent='Report '+r.rid+' submitted. '+(r.status==='Matched'?'A possible match was found — check below and tell us if it looks familiar. The operator verifies before any exchange.':'We will suggest a match when a matching report appears. Keep your report ID: '+r.rid);e.target.reset();$('r-preview').style.display='none'});
-function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var cls=r.status==='Exchanged'?'done':r.status==='Matched'?'matched':r.status==='Verified'?'matched':'open';var h='<div class="item"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+cls+'">'+r.status+'</span> <span class="tag">'+esc(r.rid||'')+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+(r.brand?' · '+esc(r.brand):'')+(r.feat?' · '+esc(r.feat):'')+(op?' · '+esc(r.name):'')+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';if(m){var attrs=[];if(r.type===m.type)attrs.push('same item type');var mw=m.colour.toLowerCase().split(/\s+/);if(r.colour.toLowerCase().split(/\s+/).some(function(w){return w.length>2&&mw.indexOf(w)>-1}))attrs.push('colour overlap');if(r.date&&m.date&&Math.abs(new Date(r.date)-new Date(m.date))<=7*86400000)attrs.push('same laundry week');var mt=(m.tag||'').toLowerCase();if((r.tag||'').toLowerCase().split(/[^a-z0-9]+/).some(function(w){return w.length>1&&mt.indexOf(w)>-1}))attrs.push('cloth-tag overlap');h+='<p><b>Suggested match</b> ('+esc(m.rid||'')+'): '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+'<br><span class="muted">Why suggested: '+attrs.join(' · ')+'. A suggestion is not proof of ownership — the operator verifies the cloth tags and photo.</span></p>';if(!op&&r.status==='Matched')h+=r.claim?'<p class="muted">You marked this as familiar. The operator will verify.</p>':'<button class="btn small" data-claim="'+r.id+'">This looks like mine</button>'}if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button> <button class="btn small ghost" data-reject="'+r.id+'">Reject match</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
-document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){var t=$(j.dataset.jump);t.scrollIntoView({behavior:'smooth'});if(t.tagName==='INPUT')t.focus()}var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var gt=e.target.closest('[data-goto]');if(gt){document.querySelector('nav button[data-tab="'+gt.dataset.goto+'"]').click()}var cl=e.target.closest('[data-claim]');if(cl){var cr=reports.filter(function(x){return x.id===+cl.dataset.claim})[0];if(cr){cr.claim=true;notify('You marked report '+cr.rid+' as familiar. Operator verification requested.');save('reports',reports);render()}}var rj=e.target.closest('[data-reject]');if(rj){var rr=reports.filter(function(x){return x.id===+rj.dataset.reject})[0];reports.forEach(function(x){if(x.id===rr.id||x.id===rr.matchId){x.status='Reported';x.matchId=null;x.claim=false}});save('reports',reports);render()}var cs=e.target.closest('[data-cstatus]');if(cs){var dd=defects[+cs.dataset.cstatus];dd.status=cs.dataset.next;if(cs.dataset.next==='Resolved')dd.resolved=true;notify('Complaint '+dd.cid+' is now '+dd.status+'.');save('defects',defects);render()}var bs=e.target.closest('[data-bag]');if(bs){flags[+bs.dataset.bag].status=bs.dataset.next;save('flags',flags);render()}var rs=e.target.closest('[data-resolve]');if(rs){defects[+rs.dataset.resolve].resolved=true;save('defects',defects);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
+function colourOverlap(a,b){var bw=b.colour.toLowerCase().split(/\s+/);return a.colour.toLowerCase().split(/\s+/).some(function(w){return w.length>2&&bw.indexOf(w)>-1})}
+function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified'||!colourOverlap(r,o))return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;if(best.status==='Reported'){best.status='Matched';best.matchId=r.id}}});save('reports',reports)}
+$('report-form').addEventListener('submit',function(e){e.preventDefault();
+var dup=reports.some(function(x){return x.kind===$('r-kind').value&&x.type===$('r-type').value&&x.colour===$('r-colour').value.trim()&&x.tag===$('r-tag').value.trim()&&x.date===$('r-date').value&&x.status!=='Exchanged'});
+if(dup){$('r-msg').innerHTML='<span class="err">This looks like a duplicate of an active report — check the gallery first.</span>';return}
+var r={id:Date.now(),rid:nid(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),tag:$('r-tag').value.trim(),date:$('r-date').value,name:$('r-name').value.trim(),brand:$('r-brand').value.trim(),feat:$('r-feat').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null,claim:false};
+reports.unshift(r);myIds.push(r.rid);save('myIds',myIds);rematch();notify('Report '+r.rid+' submitted.'+(r.status==='Matched'?' A possible match was found.':''));
+$('r-msg').innerHTML='<span class="ok">Report '+r.rid+' submitted.</span> '+(r.status==='Matched'?'A possible match was found — open Lost &amp; Found and tap "This looks like mine" if it looks familiar.':'We will suggest a match when a matching report appears. Track it on your dashboard.');
+toast('Report '+r.rid+' submitted.');render();e.target.reset();$('r-preview').style.display='none'});
+function pillCls(st){return st==='Exchanged'||st==='Resolved'?'done':st==='Matched'||st==='Verified'?'matched':'open'}
+function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});
+var h='<div class="item"><b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="pill '+pillCls(r.status)+'">'+r.status+'</span> <span class="pill id">'+esc(r.rid||'')+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+(r.brand?' · '+esc(r.brand):'')+(r.feat?' · '+esc(r.feat):'')+(op?' · '+esc(r.name):'')+'</span>';
+if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';
+if(m){var attrs=[];if(r.type===m.type)attrs.push('same item type');if(colourOverlap(r,m))attrs.push('colour overlap');if(r.date&&m.date&&Math.abs(new Date(r.date)-new Date(m.date))<=7*86400000)attrs.push('same laundry week');var mt=(m.tag||'').toLowerCase();if((r.tag||'').toLowerCase().split(/[^a-z0-9]+/).some(function(w){return w.length>1&&mt.indexOf(w)>-1}))attrs.push('cloth-tag overlap');
+h+='<p style="margin:8px 0 4px"><b>Suggested match</b> ('+esc(m.rid||'')+'): '+(m.kind==='lost'?'Missing':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+'<br><span class="muted">Why suggested: '+attrs.join(' · ')+'. A suggestion is not proof of ownership — the operator verifies the cloth tags and photo.</span></p>';
+if(!op&&r.status==='Matched')h+=r.claim?'<p class="muted">You marked this as familiar. The operator will verify.</p>':'<button class="btn small" data-claim="'+r.id+'">This looks like mine</button>'}
+if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button> <button class="btn small ghost" data-reject="'+r.id+'">Reject match</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Record handover</button>'}
+return h+'</div>'}
+function kpi(b,s,extra){return '<div class="card kpi"><b>'+b+'</b><span>'+s+'</span>'+(extra||'')+'</div>'}
+function barRow(label,val,max){return '<div class="bar-row"><span>'+label+'</span><div class="bar"><i style="width:'+(max?Math.round(val/max*100):0)+'%"></i></div><b>'+val+'</b></div>'}
 function render(){
-var q=$('f-search').value.toLowerCase();var fk=$('f-kind').value,fs2=$('f-status').value;
-$('report-list').innerHTML=reports.filter(function(r){return(!q||(r.type+' '+r.colour+' '+r.tag+' '+(r.rid||'')).toLowerCase().indexOf(q)>-1)&&(!fk||r.kind===fk)&&(!fs2||r.status===fs2)}).map(function(r){return itemHTML(r,false)}).join('')||'<p class="muted">Nothing matches. Try a different search, or report your item above.</p>';
+var q=$('global-search').value.toLowerCase();var fk=$('f-kind').value,fs2=$('f-status').value;
+$('report-list').innerHTML=reports.filter(function(r){return(!q||(r.type+' '+r.colour+' '+r.tag+' '+(r.rid||'')).toLowerCase().indexOf(q)>-1)&&(!fk||r.kind===fk)&&(!fs2||r.status===fs2)}).map(function(r){return itemHTML(r,false)}).join('')||'<p class="muted">Nothing matches. Try a different search, or report your item from Home.</p>';
+$('op-list').innerHTML=reports.filter(function(r){return r.status!=='Exchanged'}).map(function(r){return itemHTML(r,true)}).join('')||'<p class="muted">No open reports. The queue is clear.</p>';
+function flagHTML(withBtn){return flags.map(function(f,i){var days=Math.max(0,Math.round((Date.now()-new Date(f.date))/86400000));var st=f.status||'Awaiting Collection';return '<div class="item"><span class="pill flag">'+st+'</span> <b>'+esc(f.who)+'</b> <span class="muted">· since '+esc(f.date)+' ('+days+' day'+(days===1?'':'s')+' waiting)</span>'+(withBtn?'<br>'+(st==='Awaiting Collection'?'<button class="btn small ghost" data-bag="'+i+'" data-next="Reminder Sent">Mark reminder sent</button> ':'')+'<button class="btn small ghost" data-unflag="'+i+'">Mark collected</button>':'')+'</div>'}).join('')||'<p class="muted">No uncollected bags. All clear.</p>'}
+$('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=flagHTML(true);
+var an=anns.map(function(a){return '<div class="ann"><b>Operator:</b> '+esc(a.text)+'</div>'}).join('')||'<p class="muted">No announcements.</p>';
+$('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
+$('home-updates').innerHTML=an+notifs.slice(0,2).map(function(n){return '<div class="ann">'+esc(n.t)+'</div>'}).join('');
+var df=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');return '<div class="item"><span class="pill '+pillCls(st)+'">'+st+'</span> <span class="pill id">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(st==='Resolution Proposed'?'<br><button class="btn small" data-cstatus="'+i+'" data-next="Resolved">Confirm resolved</button>':'')+'</div>'}).join('')||'<p class="muted">No complaints yet. If clothes come back damaged, report it on the left.</p>';
+$('defect-list-student').innerHTML=df;
+$('defect-list-op').innerHTML=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');var nxt={'Submitted':'Acknowledged','Acknowledged':'Under Investigation','Under Investigation':'Resolution Proposed'}[st];return '<div class="item"><span class="pill '+pillCls(st)+'">'+st+'</span> <span class="pill id">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(nxt?'<br><button class="btn small" data-cstatus="'+i+'" data-next="'+nxt+'">Move to '+nxt+'</button>':'')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
+$('fb-list-op').innerHTML=fbs.map(function(f){return '<div class="item"><span class="pill">'+esc(f.group)+'</span> <span class="pill matched">'+esc(f.rate)+'</span><p style="margin:6px 0">'+esc(f.text)+'</p></div>'}).join('')||'<p class="muted">No feedback yet.</p>';
+function avg(k){if(!fbs.length)return '—';var s=0,n=0;fbs.forEach(function(f){var v=parseFloat(f[k]);if(!isNaN(v)){s+=v;n++}});return n?(s/n).toFixed(1):'—'}
+$('fb-summary').innerHTML='<div class="grid g3" style="margin-top:10px">'+kpi(avg('rateNum'),'overall avg')+kpi(avg('timeNum'),'timeliness avg')+kpi(avg('careNum'),'care avg')+'</div>';
 var openC=defects.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).length;
-$('op-counts').innerHTML='<div class="counts"><div><b>'+reports.filter(function(r){return r.kind==='lost'&&r.status!=='Exchanged'}).length+'</b><span>missing reports</span></div><div><b>'+reports.filter(function(r){return r.kind==='found'&&r.status!=='Exchanged'}).length+'</b><span>found reports</span></div><div><b>'+reports.filter(function(r){return r.status==='Matched'}).length+'</b><span>awaiting verification</span></div><div><b>'+openC+'</b><span>open complaints</span></div><div><b>'+flags.length+'</b><span>uncollected bags</span></div><div><b>'+reports.filter(function(r){return r.status==='Exchanged'}).length+'</b><span>exchanges done</span></div></div>';
+var exch=reports.filter(function(r){return r.status==='Exchanged'}).length;
+var matched=reports.filter(function(r){return r.status==='Matched'}).length;
+$('home-kpis').innerHTML=kpi(reports.length,'clothes reports')+kpi(matched,'awaiting verification','<div class="trend warn">operator action needed</div>')+kpi(exch,'exchanges completed','<div class="trend up">verified handovers</div>')+kpi(flags.length,'bags uncollected');
+$('op-kpis').innerHTML=kpi(reports.filter(function(r){return r.kind==='lost'&&r.status!=='Exchanged'}).length,'missing reports')+kpi(reports.filter(function(r){return r.kind==='found'&&r.status!=='Exchanged'}).length,'found reports')+kpi(openC,'open complaints')+kpi(flags.length,'uncollected bags');
+var totR=reports.length,mat=reports.filter(function(r){return r.status==='Matched'||r.status==='Verified'||r.status==='Exchanged'}).length;
+var resRate=totR?Math.round(exch/totR*100):0;
+$('op-bars').innerHTML=barRow('Reports matched',mat,Math.max(totR,1))+barRow('Exchanges completed',exch,Math.max(totR,1))+barRow('Complaints resolved',defects.filter(function(d){return(d.status||'')==='Resolved'}).length,Math.max(defects.length,1))+barRow('Bags awaiting collection',flags.length,Math.max(flags.length,1))+'<p class="muted">Resolution rate: <b>'+resRate+'%</b> of reports exchanged. Prototype sample — campus reporting runs weekly/monthly.</p>';
+var mix=[['Missing',reports.filter(function(r){return r.kind==='lost'}).length,'#1d6fa5'],['Found',reports.filter(function(r){return r.kind==='found'}).length,'#2ba8a0'],['Complaints',defects.length,'#7d3c98'],['Uncollected',flags.length,'#b03a2e']];
+var tot=mix.reduce(function(s,m){return s+m[1]},0)||1;var off=25;var circles=mix.map(function(m){var pct=m[1]/tot*100;var c='<circle r="15.9" cx="21" cy="21" fill="none" stroke="'+m[2]+'" stroke-width="6" stroke-dasharray="'+pct+' '+(100-pct)+'" stroke-dashoffset="'+off+'"/>';off-=pct;return c}).join('');
+$('donut').innerHTML='<circle r="15.9" cx="21" cy="21" fill="none" stroke="#e8f0f6" stroke-width="6"/>'+circles+'<text x="21" y="23" text-anchor="middle" font-size="7" font-weight="700" fill="#0f2a43">'+tot+'</text>';
+$('donut-legend').innerHTML=mix.map(function(m){return '<div><span class="sw" style="background:'+m[2]+'"></span>'+m[0]+' — <b>'+m[1]+'</b></div>'}).join('');
 var mine=reports.filter(function(r){return myIds.indexOf(r.rid)>-1});
 var myC=defects.filter(function(d){return myIds.indexOf(d.cid)>-1});
-$('stu-counts').innerHTML='<div class="counts"><div><b>'+mine.filter(function(r){return r.status!=='Exchanged'}).length+'</b><span>my active reports</span></div><div><b>'+mine.filter(function(r){return r.status==='Matched'}).length+'</b><span>possible matches</span></div><div><b>'+myC.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).length+'</b><span>open complaints</span></div><div><b>'+(mine.filter(function(r){return r.status==='Exchanged'}).length+myC.filter(function(d){return(d.status||'')==='Resolved'}).length)+'</b><span>resolved</span></div></div>';
-var act=mine.map(function(r){return '<div class="item"><span class="tag">'+esc(r.rid)+'</span> <b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+(r.status==='Exchanged'?'done':'open')+'">'+r.status+'</span><br><span class="muted">'+esc(r.date)+' · cloth tag '+esc(r.tag)+'</span></div>'}).join('')+myC.map(function(d){var st=d.status||'Submitted';return '<div class="item"><span class="tag">'+esc(d.cid)+'</span> <b>Complaint: '+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="tag '+(st==='Resolved'?'done':'open')+'">'+st+'</span><br><span class="muted">'+esc(d.date)+'</span></div>'}).join('');
-$('my-activity').innerHTML=act||'<p class="muted">No activity yet. Report a missing or found item below and it will appear here with its ID and status.</p>';
-function barRow(label,val,max){return '<div class="bar-row"><span>'+label+'</span><div class="bar"><i style="width:'+(max?Math.round(val/max*100):0)+'%"></i></div><b>'+val+'</b></div>'}
-var totR=reports.length,exch=reports.filter(function(r){return r.status==='Exchanged'}).length,mat=reports.filter(function(r){return r.status==='Matched'||r.status==='Verified'||r.status==='Exchanged'}).length;
-var resRate=totR?Math.round(exch/totR*100):0;
-$('op-bars').innerHTML=barRow('Reports matched',mat,Math.max(totR,1))+barRow('Exchanges completed',exch,Math.max(totR,1))+barRow('Complaints resolved',defects.filter(function(d){return(d.status||'')==='Resolved'}).length,Math.max(defects.length,1))+barRow('Bags awaiting collection',flags.length,Math.max(flags.length,1))+'<p class="muted">Resolution rate so far: <b>'+resRate+'%</b> of reports exchanged. Small prototype sample — not yet evidence of service quality.</p>';
+$('stu-kpis').innerHTML=kpi(mine.filter(function(r){return r.status!=='Exchanged'}).length,'my active reports')+kpi(mine.filter(function(r){return r.status==='Matched'}).length,'possible matches')+kpi(myC.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).length,'open complaints')+kpi(mine.filter(function(r){return r.status==='Exchanged'}).length+myC.filter(function(d){return(d.status||'')==='Resolved'}).length,'resolved');
+var act=mine.map(function(r){return '<div class="item"><span class="pill id">'+esc(r.rid)+'</span> <b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="pill '+pillCls(r.status)+'">'+r.status+'</span><br><span class="muted">'+esc(r.date)+' · cloth tag '+esc(r.tag)+'</span></div>'}).join('')+myC.map(function(d){var st=d.status||'Submitted';return '<div class="item"><span class="pill id">'+esc(d.cid)+'</span> <b>Complaint: '+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="pill '+pillCls(st)+'">'+st+'</span><br><span class="muted">'+esc(d.date)+'</span></div>'}).join('');
+$('my-activity').innerHTML=act||'<p class="muted">No activity yet. Report a missing or found item and it will appear here with its ID and status.</p>';
 var unread=notifs.filter(function(n){return!n.read}).length;
-$('notif-line').innerHTML=unread?'<b>'+unread+' update'+(unread>1?'s':'')+'</b> — see below. <a href="#" id="notif-clear">Mark read</a>':'No new updates.';
-$('notif-box').innerHTML=notifs.slice(0,3).map(function(n){return '<div class="ann">'+esc(n.t)+'</div>'}).join('');
-var nc=$('notif-clear');if(nc)nc.addEventListener('click',function(e){e.preventDefault();notifs.forEach(function(n){n.read=true});save('notifs',notifs);render()});
-$('op-list').innerHTML=reports.filter(function(r){return r.status!=='Exchanged'}).map(function(r){return itemHTML(r,true)}).join('')||'<p class="muted">No open reports.</p>';
-function flagHTML(withBtn){return flags.map(function(f,i){var days=Math.max(0,Math.round((Date.now()-new Date(f.date))/86400000));var st=f.status||'Awaiting Collection';return '<div class="item"><span class="tag flag">'+st+'</span> <b>'+esc(f.who)+'</b> <span class="muted">· since '+esc(f.date)+' ('+days+' day'+(days===1?'':'s')+' waiting)</span>'+(withBtn?'<br>'+(st==='Awaiting Collection'?'<button class="btn small ghost" data-bag="'+i+'" data-next="Reminder Sent">Mark reminder sent</button> ':'')+'<button class="btn small ghost" data-unflag="'+i+'">Mark collected</button>':'')+'</div>'}).join('')||'<p class="muted">No uncollected bags. All clear.</p>'}
-$('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=flagHTML(true);
-var an=anns.map(function(a){return '<div class="ann"><b>Operator:</b> '+esc(a.text)+'</div>'}).join('');
-$('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
-var df=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');return '<div class="item"><span class="tag '+(st==='Resolved'?'done':'open')+'">'+st+'</span> <span class="tag">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(st==='Resolution Proposed'?'<br><button class="btn small" data-cstatus="'+i+'" data-next="Resolved">Confirm resolved</button>':'')+'</div>'}).join('')||'<p class="muted">No defect complaints yet. If clothes come back damaged, report it above.</p>';
-$('defect-list-student').innerHTML=df;
-$('defect-list-op').innerHTML=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');var nxt={'Submitted':'Acknowledged','Acknowledged':'Under Investigation','Under Investigation':'Resolution Proposed'}[st];return '<div class="item"><span class="tag '+(st==='Resolved'?'done':'open')+'">'+st+'</span> <span class="tag">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(nxt?'<br><button class="btn small" data-cstatus="'+i+'" data-next="'+nxt+'">Move to '+nxt+'</button>':'')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
-$('fb-list-op').innerHTML=fbs.map(function(f){return '<div class="item"><span class="tag">'+esc(f.group)+'</span> <span class="tag">'+esc(f.rate)+'</span><p>'+esc(f.text)+'</p></div>'}).join('')||'<p class="muted">No feedback yet.</p>';
+$('bell-dot').style.display=unread?'block':'none';$('bell-dot').textContent=unread;
+$('stu-notifs').innerHTML=notifs.slice(0,5).map(function(n){return '<div class="ann">'+esc(n.t)+'</div>'}).join('')||'<p class="muted">No notifications yet. Updates on your reports and complaints land here.</p>';
 }
-$('defect-form').addEventListener('submit',function(e){e.preventDefault();var dc={cid:nid(),type:$('d-type').value,kind:$('d-kind').value,res:$('d-res').value,tag:$('d-tag').value.trim(),date:$('d-date').value,name:$('d-name').value.trim(),photo:$('d-preview').style.display==='block'?$('d-preview').src:'',status:'Submitted',resolved:false};defects.unshift(dc);myIds.push(dc.cid);save('myIds',myIds);notify('Complaint '+dc.cid+' submitted.');save('defects',defects);render();$('d-msg').textContent='Complaint '+dc.cid+' submitted. Track its status below — the operator will check it against your cloth tag and photo.';e.target.reset();$('d-preview').style.display='none'});
-$('flag-form').addEventListener('submit',function(e){e.preventDefault();flags.unshift({who:$('fl-who').value.trim(),date:$('fl-date').value,status:'Awaiting Collection'});notify('Bag flagged uncollected: '+$('fl-who').value.trim());save('flags',flags);render();e.target.reset()});
-$('ann-form').addEventListener('submit',function(e){e.preventDefault();anns.unshift({text:$('an-text').value.trim()});save('anns',anns);render();e.target.reset()});
-$('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshift({group:$('fb-group').value,rate:$('fb-rate').value+'★ overall',text:$('fb-text').value.trim()+' (timeliness '+$('fb-time').value+'/5, care '+$('fb-care').value+'/5)'});save('fbs',fbs);render();$('fb-msg').textContent='Feedback sent. Thank you.';e.target.reset()});
-$('f-search').addEventListener('input',render);$('f-kind').addEventListener('change',render);$('f-status').addEventListener('change',render);
-$('reset-demo').addEventListener('click',function(){['reports','flags','anns','fbs','defects'].forEach(function(k){try{localStorage.removeItem('lls_'+k)}catch(e){}});location.reload()});
+$('defect-form').addEventListener('submit',function(e){e.preventDefault();var dc={cid:nid(),type:$('d-type').value,kind:$('d-kind').value,res:$('d-res').value,tag:$('d-tag').value.trim(),date:$('d-date').value,name:$('d-name').value.trim(),photo:$('d-preview').style.display==='block'?$('d-preview').src:'',status:'Submitted',resolved:false};defects.unshift(dc);myIds.push(dc.cid);save('myIds',myIds);notify('Complaint '+dc.cid+' submitted.');save('defects',defects);$('d-msg').innerHTML='<span class="ok">Complaint '+dc.cid+' submitted.</span> Track its status on the right.';toast('Complaint '+dc.cid+' submitted.');render();e.target.reset();$('d-preview').style.display='none'});
+$('flag-form').addEventListener('submit',function(e){e.preventDefault();flags.unshift({who:$('fl-who').value.trim(),date:$('fl-date').value,status:'Awaiting Collection'});notify('Bag flagged uncollected: '+$('fl-who').value.trim());save('flags',flags);toast('Bag flagged.');render();e.target.reset()});
+$('ann-form').addEventListener('submit',function(e){e.preventDefault();anns.unshift({text:$('an-text').value.trim()});save('anns',anns);notify('New timing announcement posted.');toast('Announcement posted.');render();e.target.reset()});
+$('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshift({group:$('fb-group').value,rate:$('fb-rate').value+'★ overall',rateNum:+$('fb-rate').value,timeNum:+$('fb-time').value,careNum:+$('fb-care').value,text:$('fb-text').value.trim()+' (timeliness '+$('fb-time').value+'/5, care '+$('fb-care').value+'/5)'});save('fbs',fbs);$('fb-msg').innerHTML='<span class="ok">Feedback sent. Thank you.</span>';toast('Feedback sent.');render();e.target.reset()});
+$('global-search').addEventListener('input',function(){goTab('gallery');render()});
+$('f-kind').addEventListener('change',render);$('f-status').addEventListener('change',render);
 rematch();render();
 </script>
 </body>
