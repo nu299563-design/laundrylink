@@ -62,22 +62,26 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <section id="panel-tutorial" class="panel active">
 <div class="card">
 <h2>How it works</h2>
-<p>Washed clothes are ready on your laundry day. LaundryLink fixes what breaks after that: clothes exchanged between bags, bags left uncollected, and timing changes spreading by word of mouth.</p>
+<p>LaundryLink does four things:</p>
 <div class="steps">
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>1 · Report</b><p>Lost or found item + photo + cloth tag</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>2 · Match</b><p>Paired by type, colour, group, date, tag</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><b>3 · Verify</b><p>Operator checks both cloth tags + photo</p></div>
-<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg><b>4 · Exchange</b><p>Students swap at the laundry point</p></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>Report misplaced clothes</b><p>Item missing from your bag, or someone else's item in yours</p></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Look for your misplaced cloth</b><p>Search reports and get matched automatically</p></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a2e" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b>Report uncollected bags</b><p>Operator flags bags still waiting at the point</p></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Report timing changes</b><p>Operator posts new delivery/collection times</p></div>
 </div>
-<p>Uncollected bags are flagged by the operator and shown on the Student tab. Timing changes are posted there too.</p>
+<p>How an exchange works: report → LaundryLink matches lost with found → the operator verifies both bags' cloth tags (hostel + room, same batch) and the photo → the two students swap at the laundry point.</p>
 <p><b>Try it:</b> report a lost navy blue shirt, Group 4, 15 Dec — it matches a seeded found report. Then verify and exchange it from the Operator tab.</p>
 </div>
 </section>
 
 <section id="panel-student" class="panel">
 <div id="ann-box"></div>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><b>Report misplaced clothes</b><p>Missing from your bag, or not yours</p><button class="btn small" data-jump="report-form">Report now</button></div>
+<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#2e6f8e" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Look for your misplaced cloth</b><p>Search the reports below</p><button class="btn small" data-jump="f-search">Search</button></div>
+</div>
 <div class="card">
-<h2>Report a misplaced item</h2>
+<h2>Report misplaced clothes</h2>
 <form id="report-form">
 <label>I am reporting</label>
 <select id="r-kind"><option value="lost">Item missing from my bag</option><option value="found">Item in my bag that is not mine</option></select>
@@ -99,12 +103,12 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 </form>
 </div>
 <div class="card">
-<h2>Reports</h2>
-<input id="f-search" placeholder="Search item or colour...">
+<h2>Look for your misplaced cloth</h2>
+<input id="f-search" placeholder="Search your item or colour...">
 <div id="report-list"></div>
 </div>
 <div class="card">
-<h2>Uncollected bags</h2>
+<h2>Bags not yet collected</h2>
 <div id="flag-list-student"></div>
 </div>
 </section>
@@ -116,7 +120,7 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <div id="op-list"></div>
 </div>
 <div class="card">
-<h2>Flag an uncollected bag</h2>
+<h2>Report bags which have not been collected</h2>
 <form id="flag-form">
 <label>Cloth tag (hostel + room)</label>
 <input id="fl-who" placeholder="e.g. Shastri-9, Room 214" required>
@@ -127,7 +131,7 @@ footer{text-align:center;color:#5c6d7a;font-size:13px;padding:18px}
 <div id="flag-list-op"></div>
 </div>
 <div class="card">
-<h2>Post a timing announcement</h2>
+<h2>Report changes in laundry delivery timings</h2>
 <form id="ann-form">
 <textarea id="an-text" placeholder="e.g. Group 4 distribution starts at 6:00pm today." required></textarea>
 <button class="btn" type="submit">Post</button>
@@ -188,7 +192,7 @@ function score(a,b){var s=0;if(a.type===b.type)s+=40;var cb=b.colour.toLowerCase
 function rematch(){reports.forEach(function(r){if(r.status!=='Reported')return;var best=null,bs=0;reports.forEach(function(o){if(o.id===r.id||o.kind===r.kind||o.status==='Exchanged'||o.status==='Verified')return;var s=score(r,o);if(s>bs){bs=s;best=o}});if(best&&bs>=55){r.status='Matched';r.matchId=best.id;if(best.status==='Reported'){best.status='Matched';best.matchId=r.id}}});save('reports',reports)}
 $('report-form').addEventListener('submit',function(e){e.preventDefault();var r={id:Date.now(),kind:$('r-kind').value,type:$('r-type').value,colour:$('r-colour').value.trim(),tag:$('r-tag').value.trim(),date:$('r-date').value,name:$('r-name').value.trim(),photo:$('r-preview').style.display==='block'?$('r-preview').src:'',status:'Reported',matchId:null};reports.unshift(r);rematch();render();$('r-msg').textContent=r.status==='Matched'?'Report submitted — a match was found. The operator will verify the cloth-tag chain.':'Report submitted. It will match automatically when a matching report appears.';e.target.reset();$('r-preview').style.display='none'});
 function itemHTML(r,op){var m=null;reports.forEach(function(x){if(x.id===r.matchId)m=x});var cls=r.status==='Exchanged'?'done':r.status==='Matched'?'matched':r.status==='Verified'?'matched':'open';var h='<div class="item"><b>'+(r.kind==='lost'?'Lost':'Found')+': '+esc(r.type)+'</b> — '+esc(r.colour)+' <span class="tag '+cls+'">'+r.status+'</span><br><span class="muted">Cloth tag: '+esc(r.tag)+' · '+esc(r.date)+' · '+esc(r.name)+'</span>';if(r.photo)h+='<img src="'+r.photo+'" alt="Item photo">';if(m)h+='<p><b>Match:</b> '+(m.kind==='lost'?'Lost':'Found')+' '+esc(m.type)+' — '+esc(m.colour)+' (cloth tag: '+esc(m.tag)+', '+esc(m.name)+')</p>';if(op){if(r.status==='Matched')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Verified">Verify cloth-tag chain</button>';if(r.status==='Verified')h+='<button class="btn small" data-adv="'+r.id+'" data-st="Exchanged">Mark exchanged</button>'}return h+'</div>'}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
+document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j){var t=$(j.dataset.jump);t.scrollIntoView({behavior:'smooth'});if(t.tagName==='INPUT')t.focus()}var b=e.target.closest('[data-adv]');if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId))x.status=st});save('reports',reports);render()}var u=e.target.closest('[data-unflag]');if(u){flags.splice(+u.dataset.unflag,1);save('flags',flags);render()}});
 function render(){
 var q=$('f-search').value.toLowerCase();
 $('report-list').innerHTML=reports.filter(function(r){return!q||(r.type+' '+r.colour+' '+r.tag).toLowerCase().indexOf(q)>-1}).map(function(r){return itemHTML(r,false)}).join('')||'<p class="muted">No reports yet.</p>';
