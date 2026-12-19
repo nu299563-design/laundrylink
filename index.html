@@ -103,6 +103,25 @@ tr.mine td{background:#eef6fb;font-weight:600}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--wash);color:#fff;border-color:var(--wash)}
+.bigacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.bigact{border:none;border-radius:14px;padding:18px 14px;text-align:left;cursor:pointer;font:inherit;color:#fff;box-shadow:0 8px 20px rgba(15,42,67,.18)}
+.bigact svg{width:26px;height:26px;margin-bottom:8px}
+.bigact b{display:block;font-size:16px}
+.bigact span{font-size:12.5px;opacity:.88}
+.bigact.a1{background:linear-gradient(135deg,#b9770e,#d99a2b)}
+.bigact.a2{background:linear-gradient(135deg,#2ba8a0,#1d8f87)}
+.bigact.a3{background:linear-gradient(135deg,#1d6fa5,#155a88)}
+.rolebar{display:flex;gap:6px;background:#e8f0f6;border-radius:11px;padding:4px;margin:16px 0 4px}
+.rolebar button{flex:1;border:none;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+.rolebar button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,42,67,.12)}
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 0}
+.flow .node{flex:1;min-width:118px;text-align:center;padding:12px 8px}
+.flow .node .cir{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;border:2px solid var(--line);background:#fff}
+.flow .node .cir svg{width:24px;height:24px}
+.flow .node b{display:block;font-size:13px;color:var(--ink)}
+.flow .node p{margin:3px 0 0;font-size:11.5px;color:var(--mut);line-height:1.4}
+.flow .arr{display:flex;align-items:center;color:var(--aqua);font-size:20px;font-weight:700;padding:0 2px}
+@media(max-width:900px){.bigacts{grid-template-columns:1fr}}
 .toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(15,42,67,.3);opacity:0;transform:translateY(8px);transition:.25s;z-index:60;max-width:340px;font-size:14px}
 .toast.show{opacity:1;transform:none}
 .modal{position:fixed;inset:0;background:rgba(15,42,67,.45);display:none;place-items:center;z-index:50;padding:16px}
@@ -125,13 +144,17 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="shell">
 <aside class="side">
 <div class="logo"><div class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><b>LaundryLink</b><small>IIM BODH GAYA</small></div></div>
+<div class="rolebar" role="tablist" aria-label="Mode">
+<button id="role-student" class="on">Student</button>
+<button id="role-operator">Operator</button>
+</div>
 <nav id="sidenav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-<button data-tab="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student Dashboard</button>
+<button data-tab="student" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student Dashboard</button>
 <button data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Lost &amp; Found</button>
 <button data-tab="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Track</button>
 <button data-tab="complaints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Complaints</button>
-<button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Operator Console</button>
+<button data-tab="operator" data-role="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Operator Console</button>
 <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Laundry Schedule</button>
 <button data-tab="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>
 </nav>
@@ -152,10 +175,10 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="hero"><div class="bubbles"></div>
 <h1>Your laundry. Your campus. One connected platform.</h1>
 <p>Report misplaced clothes, get matched with the student holding them, and exchange under operator verification — plus uncollected-bag tracking, timing updates and defect complaints, all in one place.</p>
-<div class="cta">
-<button class="btn aqua" data-open-report="lost">Report Missing Item</button>
-<button class="btn light" data-open-report="found">Report Found Item</button>
-<button class="btn light" data-goto="gallery">Look for My Cloth</button>
+<div class="bigacts">
+<button class="bigact a1" data-open-report="lost"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Report Missing Item</b><span>Something is missing from my bag</span></button>
+<button class="bigact a2" data-open-report="found"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><b>Report Found Item</b><span>I found someone else's clothes</span></button>
+<button class="bigact a3" data-goto="track"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b>Track My Case</b><span>Check status with my reference ID</span></button>
 </div>
 </div>
 <div class="grid g4 mt" id="home-kpis"></div>
@@ -173,13 +196,20 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div><button class="btn ghost small" id="more-fns-btn" style="margin-top:12px">See all features</button></div>
 <div class="sect">How it works</div>
 <div class="grid g2">
-<div class="card"><h3>How an exchange works</h3><div class="tl">
-<div><b>Report</b> — missing or found, with photo and cloth tag</div>
-<div><b>Suggested match</b> — system explains why two reports may pair</div>
-<div><b>Student confirms</b> — "this looks like mine" requests verification</div>
-<div><b>Operator verifies</b> — cloth-tag chain + photo against the item</div>
-<div><b>Handover recorded</b> — both reports close as exchanged</div>
-</div></div>
+<div class="card"><h3>How LaundryLink works</h3>
+<div class="flow">
+<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div><b>1 · Report</b><p>Missing or found, with photo + cloth tag</p></div>
+<div class="arr">→</div>
+<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fa5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><b>2 · Match</b><p>System suggests a pair and explains why</p></div>
+<div class="arr">→</div>
+<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2ba8a0" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><b>3 · Confirm</b><p>Student: "this looks like mine"</p></div>
+<div class="arr">→</div>
+<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><b>4 · Verify</b><p>Operator checks cloth tags + photo</p></div>
+<div class="arr">→</div>
+<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div><b>5 · Exchange</b><p>Handover recorded, case resolved</p></div>
+</div>
+<p class="muted">Alongside: uncollected bags are flagged, timing changes are posted, and defect complaints are tracked to resolution.</p>
+</div>
 <div class="card"><h3>Latest updates</h3><div id="home-updates"></div></div>
 <div class="card mt"><h3>Help &amp; guidance</h3>
 <p class="muted"><b>Photo guidance:</b> plain background, whole item visible, good light. <b>Claiming:</b> only claim an item you recognise — the operator verifies cloth tags before handover, and false claims are rejected. <b>Complaints:</b> acknowledgement usually within one laundry cycle; you confirm when resolved. <b>Demo data:</b> sample reports are labelled DEMO and contain no real student information. <b>Contact:</b> laundry operator at your collection point, or Team 4 via the Feedback tab.</p></div>
@@ -333,10 +363,10 @@ tr.mine td{background:#eef6fb;font-weight:600}
 
 <nav class="bottomnav" id="bottomnav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-<button data-tab="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student</button>
+<button data-tab="student" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student</button>
 <button data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Gallery</button>
 <button data-tab="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Track</button>
-<button data-tab="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Operator</button>
+<button data-tab="operator" data-role="operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Operator</button>
 <button data-tab="complaints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Complaints</button>
 <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule</button>
 <button data-tab="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>
@@ -466,6 +496,10 @@ $('flag-form').addEventListener('submit',function(e){e.preventDefault();flags.un
 $('ann-form').addEventListener('submit',function(e){e.preventDefault();anns.unshift({text:$('an-text').value.trim(),change:true});save('anns',anns);notify('New timing announcement posted.');toast('Announcement posted.');render();e.target.reset()});
 $('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshift({group:$('fb-group').value,rate:$('fb-rate').value+'★ overall',rateNum:+$('fb-rate').value,timeNum:+$('fb-time').value,careNum:+$('fb-care').value,text:$('fb-text').value.trim()+' (timeliness '+$('fb-time').value+'/5, care '+$('fb-care').value+'/5)'});save('fbs',fbs);$('fb-msg').innerHTML='<span class="ok">Feedback sent. Thank you.</span>';toast('Feedback sent.');render();e.target.reset()});
 $('global-search').addEventListener('input',function(){goTab('gallery');render()});
+function setRole(r){save('role',r);$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});document.querySelector('.side').style.background=r==='operator'?'linear-gradient(180deg,#123324,#1d5c3f)':'';if(r==='operator')goTab('operator');else goTab('student');toast(r==='operator'?'Operator mode — verification and operations tools.':'Student mode — reporting and tracking.')}
+$('role-student').addEventListener('click',function(){setRole('student')});
+$('role-operator').addEventListener('click',function(){setRole('operator')});
+(function(){var r=load('role','student');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');if(r==='operator')document.querySelector('.side').style.background='linear-gradient(180deg,#123324,#1d5c3f)'})();
 $('more-fns-btn').addEventListener('click',function(){var m=$('more-fns');var open=m.style.display!=='none';m.style.display=open?'none':'block';this.textContent=open?'See all features':'Show fewer features'});
 $('op-search').addEventListener('input',render);
 $('f-kind').addEventListener('change',render);$('f-status').addEventListener('change',render);$('f-cat').addEventListener('change',render);$('f-date').addEventListener('change',render);
