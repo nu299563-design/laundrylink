@@ -182,7 +182,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <section id="panel-home" class="panel active">
 <div class="hero"><div class="bubbles"></div>
 <h1>One platform. Better visibility over your campus laundry.</h1>
-<p>Report missing or misplaced clothes, identify potential matches, and complete exchanges after operator verification. You can also track uncollected laundry, receive schedule updates and submit complaints about damaged or improperly washed clothes.</p>
+
 <div class="bigacts">
 <button class="bigact a1" data-open-report="lost"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Report Missing Item</b><span>Something is missing from my bag</span></button>
 <button class="bigact a2" data-open-report="found"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><b>Report Found Item</b><span>I found someone else's clothes</span></button>
@@ -192,46 +192,13 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div>
 <div class="card mt" style="border-left:5px solid var(--aqua);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="muted" style="letter-spacing:.08em;font-size:12px">NEXT LAUNDRY COLLECTION</span><br><b id="home-next-day" style="font-size:20px"></b><br><span class="muted" id="home-next-sub"></span><br><span class="muted">Collection 5:30 PM – 8:30 PM · Submission 7:00 PM – 9:30 PM</span></div></div>
 <div id="home-announce"></div>
-<div class="sect">How it works &amp; features</div>
-<button class="btn ghost small" id="how-toggle">Show how it works</button>
-<div id="how-wrap" style="display:none">
-<div class="card"><h3 style="display:none"></h3>
-<div class="grid g2">
-<div class="fn"><div class="ic" style="background:#fdf3e0"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div><div><b>Report missing or incorrectly returned clothes</b><p>Missing from your bag, or someone else's item in yours — with identifying details and a photograph where available.</p></div></div>
-<div class="fn"><div class="ic" style="background:#e7f2fa"><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fa5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div><b>Search missing and found clothing reports</b><p>Browse reports and identify potential matches, with the reasons shown.</p></div></div>
-<div class="fn"><div class="ic" style="background:#fbeae8"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a2e" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><b>Identify and monitor uncollected laundry bags</b><p>The operator flags waiting bags; waiting time and status are tracked.</p></div></div>
-<div class="fn"><div class="ic" style="background:#e8f4ec"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Receive laundry schedule and timing updates</b><p>Students can view laundry timing announcements in one place. Campus-wide distribution across devices will be supported through the proposed centralised backend.</p></div></div>
-<div id="more-fns" style="display:none;grid-column:1/-1"><div class="grid g2">
-<div class="fn"><div class="ic" style="background:#f3e8fa"><svg viewBox="0 0 24 24" fill="none" stroke="#7d3c98" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div><b>Report stains, damage and washing-related defects</b><p>Tracked from submission to confirmed resolution.</p></div></div>
-<div class="fn"><div class="ic" style="background:#e7f2fa"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Complete exchanges after operator verification</b><p>The operator compares identifying features, photographs, cloth-tag information and ownership details before handover.</p></div></div>
-</div></div>
-</div><button class="btn ghost small" id="more-fns-btn" style="margin-top:12px">See all features</button></div>
-<div class="sect">How it works</div>
-<div class="grid g2">
-<div class="card"><h3>How LaundryLink works</h3>
-<div class="flow">
-<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#b9770e" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div><b>1 · Report</b><p>Missing or found, with identifying details, cloth-tag information and a photograph where available</p></div>
-<div class="arr">→</div>
-<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fa5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><b>2 · Match</b><p>System suggests a pair and explains why</p></div>
-<div class="arr">→</div>
-<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2ba8a0" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><b>3 · Confirm</b><p>Student: "this looks like mine"</p></div>
-<div class="arr">→</div>
-<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4c8c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><b>4 · Verify</b><p>Operator checks ownership evidence</p></div>
-<div class="arr">→</div>
-<div class="node"><div class="cir"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d46" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div><b>5 · Exchange</b><p>Handover recorded, case resolved</p></div>
-</div>
-<p class="muted">Alongside: uncollected bags are flagged, timing changes are posted, and defect complaints are tracked to resolution.</p>
-</div>
+
+<div>
+
 <div class="card"><h3>Latest updates</h3><div id="home-updates"><p class="muted">No new announcements at the moment. Important laundry timing changes will appear here.</p></div></div>
 </div>
-<div class="card mt"><h3>What makes LaundryLink different?</h3>
-<p class="muted">The innovation is integration: structured missing-and-found reporting, potential-match identification, operator-assisted verification, traceable complaint management, uncollected-bag monitoring, unified schedule communication (centralised synchronisation proposed for campus deployment) and aggregated service feedback — one coordinated system instead of fragmented WhatsApp messages and memory. Operationally: students submit reports and complaints; laundry operators review and process them; potential matches are checked before handover; complaints are assigned and tracked; administrators monitor service performance; feedback informs operational improvements.</p>
-<div style="overflow-x:auto"><table><tr><th>Category</th><th>What it covers here</th></tr>
-<tr><td><span class="pill done">Implemented</span></td><td>Reporting, suggested matching with reasons, claim/verify/handover flow, tracking, complaint pipeline, bag flags, local announcement creation and display, dashboards — demonstrable in this prototype.</td></tr>
-<tr><td><span class="pill open">Simulated</span></td><td>Sample reports, on-device data, PIN-gated operator mode, local audit trail, notifications. Announcement distribution to all students across devices requires the proposed centralised backend.</td></tr>
-<tr><td><span class="pill matched">Proposed</span></td><td>Backend authentication and role permissions, central database sync, secure photo storage, server-side audit logs, email/WhatsApp notifications.</td></tr></table></div></div>
-<div class="card mt"><h3>Help &amp; guidance</h3>
-<p class="muted"><b>Photo guidance:</b> plain background, whole item visible, good light. <b>Claiming an item:</b> only submit a claim when you have a reasonable basis for identifying the item as yours. The operator will review the available photographs, identifying details and cloth-tag information before approving a handover. Unverified claims will not be approved. <b>Complaints:</b> the operator provides an acknowledgement and an estimated resolution timeline based on the nature of the issue; you confirm when resolved. <b>Demo data:</b> sample reports are labelled DEMO and contain no real student information. <b>Contact:</b> laundry operator at your collection point, or Team 4 via the Feedback tab.</p></div>
+
+
 </div>
 </section>
 
@@ -247,7 +214,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <button class="btn ghost" data-goto="complaints">Report a defect</button>
 <button class="btn ghost" data-goto="schedule">Next laundry day</button>
 </div>
-<div id="pending-actions" style="margin-top:10px"><p class="muted">You currently have no pending actions. When a report, potential match or complaint requires your attention, it will appear here.</p></div>
+<div id="pending-actions" style="margin-top:10px"><p class="muted">No pending actions.</p></div>
 </div>
 <div class="card"><h3>My notifications</h3><div id="stu-notifs"><p class="muted">No notifications yet. Updates about your reports and complaints will appear here.</p></div></div>
 </div>
@@ -258,7 +225,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <!-- GALLERY -->
 <section id="panel-gallery" class="panel">
 <div class="card"><h3>Find your missing clothes</h3>
-<p class="muted">Browse missing and found clothing reports. For privacy, student names, room numbers and sensitive identification details are not displayed publicly. All ownership claims are subject to operator verification. The system identifies potential matches based on available item characteristics and laundry information, explaining the factors behind each suggestion. Students review potential matches before the operator conducts ownership verification. To find your own case, use Track with your reference ID; operators search all records in the console.</p>
+
 <div class="chiprow" id="colour-chips"></div>
 <div class="frow" style="margin-top:8px">
 <select id="f-kind"><option value="">All reports</option><option value="found">Found items</option><option value="lost">Missing items</option></select>
@@ -269,36 +236,25 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div>
 <p class="muted" id="search-count" style="margin-top:10px"></p><div id="report-list"></div>
 </div>
-<div class="card mt"><h3>Bags not yet collected</h3><p class="muted">Uncollected bags follow a structured escalation process: newly flagged, awaiting collection, reminder sent, escalated to the operator and collected and closed. The prototype demonstrates an escalation after five days. The actual campus escalation period will be determined in consultation with the laundry operator. Future campus deployment: QR-based collection confirmation backed by authenticated operator records.</p><div id="flag-list-student"></div></div>
+<div class="card mt"><h3>Bags not yet collected</h3><div id="flag-list-student"></div></div>
 </section>
 
 <!-- TRACK -->
 </div>
 <section id="panel-track" class="panel">
 <div class="card"><h3>Track your case</h3>
-<p class="muted">Enter the reference ID from your report or complaint (for example LL-AB12). You will see the current status, what it means, and the next step.</p>
+
 <div class="frow"><input id="track-id" placeholder="LL-XXXX"><button class="btn" id="track-btn">Track my report</button></div>
 <div id="track-result" style="margin-top:12px"></div>
 </div>
-<div class="card mt"><h3>What the statuses mean</h3>
-<div class="tl">
-<div><b>Submitted</b> — we have your report. Next: the system looks for a possible match.</div>
-<div><b>Under Review</b> — the operator has opened your case. Next: a possible match or verification.</div>
-<div><b>Possible Match</b> — the system has identified a potential matching report.</div>
-<div><b>Awaiting Confirmation</b> — the potential match has been presented to you and your response is pending. Next: confirm it looks familiar, or say it is not yours.</div>
-<div><b>Awaiting Verification</b> — the operator is completing ownership checks.</div>
-<div><b>Ready for Collection</b> — verification complete. Next: exchange at the laundry point.</div>
-<div><b>Resolved</b> — handover recorded, or complaint settled and confirmed by you.</div>
-<div><b>Rejected</b> — an ownership claim was not approved, with a reason given.</div>
-<div><b>Closed – No Match</b> — no suitable matching item was identified. You may submit additional identifying information and request a review of a closed case. Reopening is subject to operator approval.</div>
-</div></div>
+
 </section>
 
 <!-- COMPLAINTS -->
 <section id="panel-complaints" class="panel">
 <div class="grid g2">
 <div class="card"><h3>Report defects in clothes</h3>
-<p class="muted">Clothes returned with a stain, tear, burn mark, shrinkage or fading? Report it here. You get a complaint ID and can track it to resolution. Complaints are reviewed by the operator, who provides an acknowledgement and an estimated resolution timeline based on the nature of the issue.</p>
+
 <form id="defect-form" novalidate>
 <label>Item</label><select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
 <label>Defect category</label><select id="d-kind"><option>Stain</option><option>Torn or damaged clothing</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Missing items from returned bag</option><option>Incorrect delivery</option><option>Other service-related issue</option></select>
@@ -335,7 +291,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <input id="op-search" placeholder="Search queue by ID, item, colour, tag or status..." style="margin-bottom:10px">
 <div class="frow"><select id="op-pri"><option value="">All priorities</option><option value="overdue">Overdue only</option><option value="Matched">Awaiting verification</option><option value="Reported">New reports</option></select>
 <select id="op-sort"><option value="priority">Sort: priority</option><option value="waiting">Sort: waiting duration</option><option value="submitted">Sort: submission date</option><option value="status">Sort: status</option></select></div>
-<p class="muted">Priority (separate from case status): <b>HIGH</b> = urgent complaints or time-sensitive cases, including verified exchanges awaiting handover · <b>MEDIUM</b> = potential matches and complaints awaiting action · <b>NORMAL</b> = routine newly submitted reports. <b>Verification:</b> compare the item's identifying features, available photographs, cloth-tag information and supporting ownership details. A matching laundry batch alone is not sufficient to establish ownership. Every action is recorded in the audit trail.</p>
+
 <div id="op-list"></div></div>
 <div class="grid g2 mt">
 <div class="card"><h3>Defect complaints</h3><div id="defect-list-op"></div></div>
@@ -351,9 +307,9 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div id="ann-list-op" style="margin-top:10px"></div></div>
 </div>
 </div>
-<div class="card mt"><h3>Security &amp; deployment</h3><p class="muted">This prototype demonstrates a PIN-gated operator interface and a local audit-trail workflow. These features demonstrate the proposed administrative process, not production-grade security: a client-side PIN gate is not real access control, and a hash chain stored on one device is not a tamper-resistant server-side audit log. The campus deployment requires backend authentication, role-based permissions enforced on every operator action, server-side validation, secure photograph storage and centrally maintained audit logs. Sensitive student information will only be accessible to authorised personnel; public listings display item information without personal identification details.</p></div>
-<div class="card mt"><h3>Audit trail</h3><p class="muted">The demonstration audit trail records case-status changes and timestamps. A locally maintained hash chain can help identify accidental or casual alterations, but it does not prevent deliberate tampering. The proposed campus deployment will use centrally maintained, access-controlled audit records.</p><div id="audit-log"></div></div>
-<div class="card mt"><h3>Demo / admin</h3><p class="muted">For demonstrations only. Reset restores the sample reports so the demo can repeat on this phone. In the campus version this sits behind operator login.</p><button class="btn ghost" data-reset>Reset demonstration data</button></div>
+
+<div class="card mt"><h3>Audit trail</h3><div id="audit-log"></div></div>
+<div class="card mt"><h3>Demo / admin</h3><button class="btn ghost" data-reset>Reset demonstration data</button></div>
 <div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"><p class="muted">No feedback has been received yet. Student feedback will appear here once submitted and processed.</p></div></div>
 </section>
 
@@ -364,7 +320,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <label>Show my group</label><select id="sch-group"><option value="">All groups</option><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option></select>
 </div>
 <div class="card mt"><h3>Laundry Schedule — December 2026 to January 2027</h3>
-<p class="muted">On each scheduled laundry date, students may collect previously washed clothes between <b>5:30 PM and 8:30 PM</b> and submit clothes for the next laundry cycle between <b>7:00 PM and 9:30 PM</b>, subject to designated collection-point arrangements. January dates show the year. Group 3 has no January date on the December 2026 notice (its cycle ends 31 December 2026); further dates will be confirmed in the next notice — none are invented here. Emergency timing changes appear below flagged as schedule changes, separate from this regular schedule. Schedule source: "Hostel Laundry Schedule — December 2026" notice issued by the hostel administration (copy held by Team 4 as presentation evidence). Schedule updates are the responsibility of Laundry Operations; January 2027 dates are shown with the year. The collection and submission windows overlap by design: at the same collection point, students collect washed clothes (5:30–8:30 PM) while others submit the next cycle (7:00–9:30 PM); the operator handles both at the counter.</p>
+
 <div style="overflow-x:auto"><table>
 <tr><th>Group</th><th>Hostels</th><th>Laundry dates</th><th>Activity</th><th>Collection point</th><th>Timing</th></tr>
 <tr><td><span class="pill matched">Group 1</span></td><td>Bhaskar Boys (H3), Gargi (H6)</td><td>4, 10, 16, 22, 28 Dec · 3 January 2027</td><td>Give + collect</td><td>Patel Block-1</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
@@ -388,14 +344,14 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <button class="btn" type="submit" style="margin-top:14px">Submit feedback</button>
 <p id="fb-msg"></p>
 </form></div>
-<div class="card"><h3>How feedback is used</h3>
-<p class="muted">Feedback is aggregated across overall service quality, timeliness and clothing care. These insights help identify recurring operational issues, monitor service performance and support improvements in laundry operations. Individual feedback is not publicly displayed with student identities.</p>
+<div class="card"><h3>Feedback summary</h3>
+
 <div id="fb-summary"></div></div>
 </div>
 </section>
 
 </div>
-<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya. Privacy: public listings display item information without student names or room numbers. Personal information is intended for authorised operator use. The local prototype does not enforce production-grade access control. Local prototype: photographs are stored on the device and are not protected by production-grade access controls. Campus deployment: photographs will be restricted to the reporting student and authorised operators. Prototype data is stored locally on this device; the campus version uses accounts and a central database. Retention (campus policy): resolved reports and photographs — one semester, then deleted; unresolved reports are reviewed at the end of each semester, and their retention or deletion is determined according to the approved campus data-retention policy; complaint evidence — until resolution plus one semester; audit logs — retained for accountability per campus policy. Correction and deletion requests go through the operator.</footer>
+<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya.</footer>
 </div>
 </div>
 
@@ -427,7 +383,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div><label>Distinguishing features <span class="muted">(optional)</span></label><input id="r-feat" placeholder="logo on chest"></div></div>
 <label>Photo <span class="muted">(strongly recommended, max 5 MB — reports without a photo go to manual operator review)</span></label><input id="r-photo" type="file" accept="image/*"><p class="err" id="e-photo"></p>
 <img id="r-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Item photo preview">
-<button class="btn" type="submit" style="margin-top:14px">Submit report</button><p class="muted">* Required. Your personal information is intended for authorised operator use. Public listings do not display your name or room number. In this local prototype, records are stored on this device and are not restricted from other users of the same device; access restrictions apply only in the future authenticated campus deployment.</p>
+<button class="btn" type="submit" style="margin-top:14px">Submit report</button><p class="muted">* Required.</p>
 <p id="r-msg"></p>
 </form>
 <div id="r-confirm" style="display:none"></div>
@@ -544,7 +500,7 @@ var pend=[];
 mine.filter(function(r){return r.status==='Matched'&&!r.claim}).forEach(function(r){pend.push('<div class="item"><b>'+esc(r.rid)+'</b> — potential match awaiting your confirmation. <button class="btn small" data-goto="gallery">Review match</button></div>')});
 mine.filter(function(r){return r.status==='Verified'}).forEach(function(r){pend.push('<div class="item"><b>'+esc(r.rid)+'</b> — verified. Collect at the laundry point on your next laundry day.</div>')});
 myC.filter(function(d){return (d.status||'Submitted')==='Resolution Proposed'}).forEach(function(d){pend.push('<div class="item"><b>'+esc(d.cid)+'</b> — resolution proposed. Confirm it in Complaints. <button class="btn small" data-goto="complaints">Open complaints</button></div>')});
-$('pending-actions').innerHTML=pend.length?pend.join(''):'<p class="muted">You currently have no pending actions. When a report, potential match or complaint requires your attention, it will appear here.</p>';
+$('pending-actions').innerHTML=pend.length?pend.join(''):'<p class="muted">No pending actions.</p>';
 $('my-complaints').innerHTML=myC.map(function(d){var st=d.status||'Submitted';var nxt={'Submitted':'Operator acknowledgement','Acknowledged':'Operator review','Under Investigation':'Resolution proposal','Resolution Proposed':'Your confirmation','Resolved':'Closed'}[st];return '<div class="item"><span class="pill id">'+esc(d.cid)+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="pill '+pillCls(st)+'">'+st+'</span><br><span class="muted">Submitted '+esc(d.date)+(d.ackAt?' · Acknowledged '+esc(d.ackAt):'')+' · Next: '+nxt+(d.response?' · Operator: '+esc(d.response):'')+' · wants: '+esc(d.res||'—')+'</span></div>'}).join('')||'<p class="muted">No complaints yet. If clothes come back damaged, report it from the Complaints tab.</p>';
 $('stu-kpis').innerHTML=kpi(mine.filter(function(r){return r.status!=='Exchanged'}).length,'my active reports')+kpi(mine.filter(function(r){return r.status==='Matched'}).length,'possible matches')+kpi(myC.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).length,'open complaints')+kpi(mine.filter(function(r){return r.status==='Exchanged'}).length+myC.filter(function(d){return(d.status||'')==='Resolved'}).length,'resolved');
 var act=mine.map(function(r){return '<div class="item"><span class="pill id">'+esc(r.rid)+'</span> <b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.itemName||r.type)+'</b>'+(r.itemName?'':' — '+esc(r.colour))+' <span class="pill '+pillCls(r.status)+'">'+r.status+'</span><br><span class="muted">'+esc(r.date)+' · cloth tag '+esc(r.tag)+'</span></div>'}).join('')+myC.map(function(d){var st=d.status||'Submitted';return '<div class="item"><span class="pill id">'+esc(d.cid)+'</span> <b>Complaint: '+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="pill '+pillCls(st)+'">'+st+'</span><br><span class="muted">'+esc(d.date)+'</span></div>'}).join('');
@@ -553,7 +509,7 @@ var audit=[];reports.forEach(function(r){(r.hist||[]).forEach(function(hh){audit
 var vc=verifyChain();$('audit-log').innerHTML='<p class="muted">Chain check: '+(vc.ok?'intact ('+vc.n+' log entries verified)':'BROKEN at entry '+vc.at)+' · <button class="btn small ghost" id="verify-chain">Re-verify</button></p>'+audit.slice(0,12).map(function(a){return '<div class="ann"><b>'+esc(a.id)+'</b> → '+esc(a.s)+' <span class="muted">'+new Date(a.t).toLocaleString('en-IN')+(a.h?' · #'+esc(a.h.slice(0,8)):'')+'</span></div>'}).join('')||'<p class="muted">No actions yet.</p>';
 var unread=notifs.filter(function(n){return!n.read}).length;
 $('bell-dot').style.display=unread?'block':'none';$('bell-dot').textContent=unread;
-$('stu-notifs').innerHTML=notifs.slice(0,5).map(function(n){return '<div class="ann'+(n.read?'':' unread')+'">'+(n.read?'':'<span class="pill matched">New</span> ')+esc(n.t)+(n.at?'<span class="when">'+new Date(n.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</span>':'')+'</div>'}).join('')||'<div class="item"><b>No new notifications.</b><p class="muted">Notifications appear when: your report is submitted, a possible match is found, the operator verifies or rejects a match, a complaint changes status, or laundry timings change. Submit a report from Home to see your first one.</p></div>';
+$('stu-notifs').innerHTML=notifs.slice(0,5).map(function(n){return '<div class="ann'+(n.read?'':' unread')+'">'+(n.read?'':'<span class="pill matched">New</span> ')+esc(n.t)+(n.at?'<span class="when">'+new Date(n.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</span>':'')+'</div>'}).join('')||'<div class="item"><b>No new notifications.</b><p class="muted">No notifications yet. or laundry timings change. Submit a report from Home to see your first one.</p></div>';
 if($('track-id')&&$('track-id').value.trim()&&$('track-result').innerHTML)doTrack();
 }
 $('defect-form').addEventListener('submit',function(e){e.preventDefault();var visKinds=['Stain','Torn or damaged clothing','Burn / iron mark','Colour fading / bleeding','Missing button','Stitching undone'];if(visKinds.indexOf($('d-kind').value)>-1&&$('d-preview').style.display!=='block'){$('d-msg').innerHTML='<span class="err">Add a photograph of the defect — it is required for visible damage so the operator can assess it.</span>';toast('Photograph required for visible damage.');return}var dc={cid:nid(),type:$('d-type').value,kind:$('d-kind').value,desc:$('d-desc').value.trim(),res:$('d-res').value,tag:$('d-tag').value.trim(),date:$('d-date').value,name:$('d-name').value.trim(),photo:$('d-preview').style.display==='block'?$('d-preview').src:'',status:'Submitted',resolved:false,mine:true};defects.unshift(dc);auditLog(dc.cid+' complaint submitted ('+dc.kind+')');$('defect-form').reset();$('d-preview').style.display='none';myIds.push(dc.cid);save('myIds',myIds);notify('Complaint '+dc.cid+' submitted.');save('defects',defects);$('d-msg').innerHTML='<span class="ok">Complaint '+dc.cid+' submitted.</span> Track its status on the right.';toast('Complaint '+dc.cid+' submitted.');render();e.target.reset();$('d-preview').style.display='none'});
@@ -567,8 +523,6 @@ function setRole(r){var _op=r==='operator';var rn=document.getElementById('nav-r
 $('role-student').addEventListener('click',function(){setRole('student')});
 $('role-operator').addEventListener('click',function(){setRole('operator')});
 (function(){var r=load('role','student');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');var ms=$('m-role-student'),mo=$('m-role-operator');if(ms){ms.className='btn small'+(r==='student'?'':' ghost')}if(mo){mo.className='btn small'+(r==='operator'?'':' ghost')}if(r==='operator')document.querySelector('.side').style.background='linear-gradient(180deg,#123324,#1d5c3f)'})();
-$('how-toggle').addEventListener('click',function(){var w=$('how-wrap');var open=w.style.display!=='none';w.style.display=open?'none':'block';this.textContent=open?'Show how it works':'Hide how it works'});
-$('more-fns-btn').addEventListener('click',function(){var m=$('more-fns');var open=m.style.display!=='none';m.style.display=open?'none':'block';this.textContent=open?'See all features':'Show fewer features'});
 $('op-search').addEventListener('input',render);$('op-pri').addEventListener('change',render);$('op-sort').addEventListener('change',render);
 $('f-kind').addEventListener('change',render);$('f-status').addEventListener('change',render);$('f-cat').addEventListener('change',render);$('f-hostel').addEventListener('change',render);$('f-date').addEventListener('change',render);
 var SCHED={'Group 1':{dates:['2026-12-04','2026-12-10','2026-12-16','2026-12-22','2026-12-28','2027-01-03'],point:'Patel Block-1',hosts:'Bhaskar Boys (H3), Gargi (H6)'},'Group 2':{dates:['2026-12-06','2026-12-11','2026-12-17','2026-12-23','2026-12-29','2027-01-04'],point:'Azad Block-3',hosts:'Patel (B1), Tilak (B2), Azad (B3)'},'Group 3':{dates:['2026-12-01','2026-12-07','2026-12-13','2026-12-19','2026-12-25','2026-12-31'],point:'Aryabhatta Hostel-2',hosts:'Atri (B4), Aryabhatta (H2), Ashoka (H4), Bhaskar Girls'},'Group 4':{dates:['2026-12-03','2026-12-09','2026-12-15','2026-12-21','2026-12-27','2027-01-02'],point:'Tilak Block-2',hosts:'Saing (H7), Bose (H8), Shastri-9'}};
