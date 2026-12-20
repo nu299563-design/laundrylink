@@ -152,7 +152,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <button id="role-student" class="on">Student</button>
 <button id="role-operator">Operator</button>
 </div>
-<div id="pin-box" style="display:none;margin:10px 4px;max-width:100%"><label>Operator PIN (demo: 2468)</label><input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box"><button class="btn small" id="pin-go" style="margin-top:6px">Unlock operator mode</button><p class="muted" style="font-size:12px">The campus version authenticates operators on the server.</p></div>
+<div id="pin-box" style="display:none;margin:10px 4px;max-width:100%"><label>Operator PIN (demo: 2468)</label><input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box"><button class="btn small" id="pin-go" style="margin-top:6px">Unlock operator mode</button><p class="muted" style="font-size:12px"></p></div>
 <p class="muted" id="nav-role-note" style="font-size:12px;margin:10px 4px 0;line-height:1.5;display:block;width:100%;box-sizing:border-box">Student tools: report, track, schedule.</p>
 <nav id="sidenav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
@@ -164,7 +164,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <button data-tab="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Laundry Schedule</button>
 <button data-tab="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>
 </nav>
-<div class="foot">Team 4 · Creativity &amp; Innovation<br>Prototype — data saves on this device. Campus version syncs centrally.</div>
+<div class="foot">Team 4 · Creativity &amp; Innovation<br>Prototype — data saves on this device.</div>
 </aside>
 <div class="main">
 <div class="topbar">
@@ -174,7 +174,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="spacer"></div>
 <div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5f7488" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="global-search" placeholder="Search public reports by category, colour, brand or features..."></div>
 <button class="bell" id="bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a43" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="bell-dot" style="display:none"></span></button>
-<span class="pill matched" title="Demonstration account — sample data, not a real student record">Demonstration account</span> <span class="muted">You are viewing a demonstration environment with sample data. Submitted records are stored locally on this device.</span>
+<span class="pill matched" title="Demonstration account — sample data, not a real student record">Demonstration account</span> <span class="muted">Prototype — data saves on this device.</span>
 </div>
 <div class="content">
 
@@ -184,18 +184,18 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <h1>One platform. Better visibility over your campus laundry.</h1>
 
 <div class="bigacts">
-<button class="bigact a1" data-open-report="lost"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Report Missing Item</b><span>Something is missing from my bag</span></button>
-<button class="bigact a2" data-open-report="found"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><b>Report Found Item</b><span>I found someone else's clothes</span></button>
-<button class="bigact a3" data-goto="track"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b>Track My Case</b><span>Check status with my reference ID</span></button>
+<button class="bigact a1" data-open-report="lost"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><b>Report Missing Item</b></button>
+<button class="bigact a2" data-open-report="found"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><b>Report Found Item</b></button>
+<button class="bigact a3" data-goto="track"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b>Track My Case</b></button>
 </div>
 <button class="btn light" data-goto="schedule" style="margin-top:12px">View laundry schedule</button>
 </div>
-<div class="card mt" style="border-left:5px solid var(--aqua);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="muted" style="letter-spacing:.08em;font-size:12px">NEXT LAUNDRY COLLECTION</span><br><b id="home-next-day" style="font-size:20px"></b><br><span class="muted" id="home-next-sub"></span><br><span class="muted">Collection 5:30 PM – 8:30 PM · Submission 7:00 PM – 9:30 PM</span></div></div>
+<div class="card mt" style="border-left:5px solid var(--aqua);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="muted" style="letter-spacing:.08em;font-size:12px">NEXT LAUNDRY COLLECTION</span><br><b id="home-next-day" style="font-size:20px"></b><br><span class="muted" id="home-next-sub"></span></div></div>
 <div id="home-announce"></div>
 
 <div>
 
-<div class="card"><h3>Latest updates</h3><div id="home-updates"><p class="muted">No new announcements at the moment. Important laundry timing changes will appear here.</p></div></div>
+<div class="card"><h3>Latest updates</h3><div id="home-updates"><p class="muted">No announcements.</p></div></div>
 </div>
 
 
@@ -204,7 +204,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 
 <!-- STUDENT -->
 <section id="panel-student" class="panel">
-<div class="card" style="border-left:5px solid var(--wash)"><h3>Your active cases</h3><div id="active-cases"><div class="item"><b>No active cases yet</b><p class="muted">Reports you submit will appear here with their reference IDs and current statuses.</p><button class="btn small" data-open-report="lost">Report a missing item</button></div></div></div>
+<div class="card" style="border-left:5px solid var(--wash)"><h3>Your active cases</h3><div id="active-cases"><div class="item"><b>No active cases yet</b><p class="muted">No reports yet.</p><button class="btn small" data-open-report="lost">Report a missing item</button></div></div></div>
 <div class="grid g4 mt" id="stu-kpis"></div>
 <div class="grid g2 mt">
 <div class="card"><h3>Your next steps</h3>
@@ -216,10 +216,10 @@ tr.mine td{background:#eef6fb;font-weight:600}
 </div>
 <div id="pending-actions" style="margin-top:10px"><p class="muted">No pending actions.</p></div>
 </div>
-<div class="card"><h3>My notifications</h3><div id="stu-notifs"><p class="muted">No notifications yet. Updates about your reports and complaints will appear here.</p></div></div>
+<div class="card"><h3>My notifications</h3><div id="stu-notifs"><p class="muted">No notifications yet.</p></div></div>
 </div>
-<div class="card mt"><h3>My laundry activity</h3><div id="my-activity"><p class="muted">Your recent laundry activity will appear here once you submit a report or complaint.</p></div></div>
-<div class="card mt"><h3>Complaint history</h3><div id="my-complaints"><p class="muted">No complaints submitted yet. Your complaint records will appear here.</p></div></div>
+<div class="card mt"><h3>My laundry activity</h3><div id="my-activity"><p class="muted">No activity yet.</p></div></div>
+<div class="card mt"><h3>Complaint history</h3><div id="my-complaints"><p class="muted">No complaints yet.</p></div></div>
 </section>
 
 <!-- GALLERY -->
@@ -259,11 +259,11 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <label>Item</label><select id="d-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
 <label>Defect category</label><select id="d-kind"><option>Stain</option><option>Torn or damaged clothing</option><option>Burn / iron mark</option><option>Shrinkage</option><option>Colour fading / bleeding</option><option>Missing button</option><option>Stitching undone</option><option>Missing items from returned bag</option><option>Incorrect delivery</option><option>Other service-related issue</option></select>
 <label>Description of the issue *</label><textarea id="d-desc" required placeholder="What happened, and when did you notice it?"></textarea>
-<div class="frow"><div><label>Cloth tag (hostel + room) * <span class="muted">— traces the batch that handled the item</span></label><input id="d-tag" placeholder="Example: Shastri-9, Room 214" required></div>
+<div class="frow"><div><label>Cloth tag (hostel + room) * </label><input id="d-tag" placeholder="Example: Shastri-9, Room 214" required></div>
 <div><label>Laundry date *</label><input id="d-date" type="date" required></div></div>
-<label>Your name and room *</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0">Your contact details help the operator follow up on your complaint and communicate its resolution.</p>
-<label>Preferred resolution <span class="muted">— tells the operator what outcome you are asking for</span></label><select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
-<label>Photograph of the defect <span class="muted">(required for visible damage — stains, tears, burns, fading, missing buttons, undone stitching; optional for shrinkage, missing items and service issues)</span></label><input id="d-photo" type="file" accept="image/*">
+<label>Your name and room *</label><input id="d-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0"></p>
+<label>Preferred resolution </label><select id="d-res"><option>Repair / rewash</option><option>Replacement</option><option>Compensation</option><option>Apology / explanation</option></select>
+<label>Photograph of the defect <span class="muted">(required for visible damage)</span></label><input id="d-photo" type="file" accept="image/*">
 <img id="d-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Defect photo preview">
 <button class="btn" type="submit" style="margin-top:14px">Submit complaint</button>
 <p id="d-msg"></p>
@@ -276,7 +276,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <section id="panel-operator" class="panel">
 <div class="card" id="op-locked" style="display:none;max-width:460px;margin:24px auto;text-align:center">
 <h3>Operator Console — locked</h3>
-<p class="muted">Enter the operator PIN to open the verification queue and operations tools. Demo PIN: 2468.</p>
+<p class="muted">Enter the operator PIN. Demo PIN: 2468.</p>
 <label style="text-align:left">Operator PIN</label>
 <input id="op-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box">
 <button class="btn" id="op-pin-go" style="margin-top:10px;width:100%">Unlock Operator Console</button>
@@ -297,7 +297,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="card"><h3>Defect complaints</h3><div id="defect-list-op"></div></div>
 <div>
 <div class="card"><h3>Report bags which have not been collected</h3>
-<form id="flag-form"><div class="frow"><div><label>Cloth tag (hostel + room) * <span class="muted">— traces the batch that handled the item</span></label><input id="fl-who" placeholder="Example: Shastri-9, Room 214" required></div>
+<form id="flag-form"><div class="frow"><div><label>Cloth tag (hostel + room) * </label><input id="fl-who" placeholder="Example: Shastri-9, Room 214" required></div>
 <div><label>Laundry date</label><input id="fl-date" type="date" required></div></div><label>Storage location</label><input id="fl-loc" placeholder="e.g. Tilak Block-2, shelf 3">
 <button class="btn" type="submit" style="margin-top:12px">Register uncollected bag</button></form>
 <div id="flag-list-op" style="margin-top:10px"></div></div>
@@ -310,7 +310,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 
 <div class="card mt"><h3>Audit trail</h3><div id="audit-log"></div></div>
 <div class="card mt"><h3>Demo / admin</h3><button class="btn ghost" data-reset>Reset demonstration data</button></div>
-<div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"><p class="muted">No feedback has been received yet. Student feedback will appear here once submitted and processed.</p></div></div>
+<div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"><p class="muted">No feedback yet.</p></div></div>
 </section>
 
 <!-- SCHEDULE -->
@@ -328,7 +328,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <tr><td><span class="pill matched">Group 3</span></td><td>Atri (B4), Aryabhatta (H2), Ashoka (H4), Bhaskar Girls</td><td>1, 7, 13, 19, 25, 31 Dec</td><td>Give + collect</td><td>Aryabhatta Hostel-2</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
 <tr><td><span class="pill matched">Group 4</span></td><td>Saing (H7), Bose (H8), Shastri-9</td><td>3, 9, 15, 21, 27 Dec · 2 January 2027</td><td>Give + collect</td><td>Tilak Block-2</td><td>Collect 5:30–8:30pm · Give 7:00–9:30pm</td></tr>
 </table></div></div>
-<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"><p class="muted">No timing announcements yet. Schedule changes posted by the operator will appear here.</p></div></div>
+<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"><p class="muted">No timing announcements yet.</p></div></div>
 </section>
 
 <!-- FEEDBACK -->
@@ -375,13 +375,13 @@ tr.mine td{background:#eef6fb;font-weight:600}
 <div class="frow"><div><label>Item</label><select id="r-type"><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select></div>
 <div><label>Colour *</label><input id="r-colour" placeholder="e.g. navy blue" required><p class="err" id="e-colour"></p></div></div>
 <p class="muted" style="margin:12px 0 4px"><b>Step 2 — Details &amp; photo</b></p>
-<div class="frow"><div><label>Cloth tag on the bag (hostel + room) *</label><input id="r-tag" placeholder="Example: Shastri-9, Room 214" required><p class="muted" style="margin:4px 0 0">Enter the cloth-tag information from the laundry bag. This helps the operator trace the laundry batch and processing history. It is supporting evidence only and does not independently establish ownership.</p><p class="err" id="e-tag"></p></div>
+<div class="frow"><div><label>Cloth tag on the bag (hostel + room) *</label><input id="r-tag" placeholder="Example: Shastri-9, Room 214" required><p class="err" id="e-tag"></p></div>
 <div><label>Laundry date *</label><input id="r-date" type="date" required><p class="err" id="e-date"></p></div></div>
 <p class="muted" style="margin:12px 0 4px"><b>Step 3 — Reporter</b></p>
-<label>Reporter name, hostel and room *</label><input id="r-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="muted" style="margin:4px 0 0">This identifies you as the reporter so the operator can contact you. It does not make you the item's owner — for found items, the rightful recipient is determined only after ownership verification. These restrictions are intended for the future authenticated campus deployment; this local demonstration prototype stores data on the device and does not enforce production-grade access control — the deployed campus version enforces access through authenticated accounts and server-side permissions.</p><p class="err" id="e-name"></p>
+<label>Reporter name, hostel and room *</label><input id="r-name" placeholder="Example: Aarav, H9 Room 201A" required><p class="err" id="e-name"></p>
 <div class="frow"><div><label>Brand and size <span class="muted">(optional)</span></label><input id="r-brand" placeholder="Puma, size L"></div>
 <div><label>Distinguishing features <span class="muted">(optional)</span></label><input id="r-feat" placeholder="logo on chest"></div></div>
-<label>Photo <span class="muted">(strongly recommended, max 5 MB — reports without a photo go to manual operator review)</span></label><input id="r-photo" type="file" accept="image/*"><p class="err" id="e-photo"></p>
+<label>Photo <span class="muted">(max 5 MB)</span></label><input id="r-photo" type="file" accept="image/*"><p class="err" id="e-photo"></p>
 <img id="r-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Item photo preview">
 <button class="btn" type="submit" style="margin-top:14px">Submit report</button><p class="muted">* Required.</p>
 <p id="r-msg"></p>
@@ -471,11 +471,11 @@ $('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=fla
 var an=anns.map(function(a){return '<div class="ann">'+(a.change?'<span class="pill flag">Schedule change</span> ':'')+'<b>Operator:</b> '+esc(a.text)+'</div>'}).join('')||'<p class="muted">No timing announcements yet. When the operator posts a schedule change, it will appear here and on the home page.</p>';
 $('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
 var upd=an+notifs.slice(0,2).map(function(n){return '<div class="ann">'+esc(n.t)+'</div>'}).join('');$('home-announce').innerHTML=anns.length?'<div class="card mt" style="border-left:5px solid var(--amber)"><h3>Latest announcement</h3>'+anns.slice(0,2).map(function(a){return '<div class="ann">'+(a.change?'<span class="pill flag">Schedule change</span> ':'')+'<b>Operator:</b> '+esc(a.text)+'</div>'}).join('')+'</div>':'';
-$('home-updates').innerHTML=upd||'<div class="item" style="text-align:center;padding:22px"><b>No new announcements at the moment.</b><p class="muted">Important laundry updates, schedule changes and collection notices will appear here. Next laundry day: <b>'+(nextLaundry()?fmtDay(nextLaundry().dt):'')+'</b>.</p><button class="btn small" data-goto="schedule">View schedule</button></div>';
+$('home-updates').innerHTML=upd||'<div class="item" style="text-align:center;padding:22px"><b>No new announcements at the moment.</b><p class="muted">Next laundry day: <b>'+(nextLaundry()?fmtDay(nextLaundry().dt):'')+'</b>.</p><button class="btn small" data-goto="schedule">View schedule</button></div>';
 var df=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');var cstages=['Submitted','Acknowledged','Under Investigation','Resolution Proposed','Resolved'];var ci=cstages.indexOf(st);var prog='<div class="stepper">'+cstages.map(function(s,j){return '<div class="'+(j<ci?'done':j===ci?'now':'')+'">'+s+'</div>'}).join('')+'</div>';return '<div class="item"><span class="pill '+pillCls(st)+'">'+st+'</span> <span class="pill id">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+prog+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(st==='Resolution Proposed'?'<br><button class="btn small" data-cstatus="'+i+'" data-next="Resolved">Confirm resolved</button>':'')+'</div>'}).join('')||'<p class="muted">No complaints yet</b><p class="muted">If clothes come back damaged, report it and track resolution here.</p><button class="btn small" data-goto="complaints">Report a defect</button></div>';
 $('defect-list-student').innerHTML=df;
 $('defect-list-op').innerHTML=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');var nxt={'Submitted':'Acknowledged','Acknowledged':'Under Investigation','Under Investigation':'Resolution Proposed'}[st];return '<div class="item"><span class="pill '+pillCls(st)+'">'+st+'</span> <span class="pill id">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+((d.kind==='Torn or damaged clothing'||d.kind==='Burn / iron mark')?' <span class="pill flag">HIGH priority</span>':'')+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+' · '+esc(d.name)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(nxt?'<br><button class="btn small" data-cstatus="'+i+'" data-next="'+nxt+'">Move to '+nxt+'</button>':'')+'</div>'}).join('')||'<p class="muted">No defect complaints.</p>';
-$('fb-list-op').innerHTML=fbs.map(function(f){return '<div class="item"><span class="pill">'+esc(f.group)+'</span> <span class="pill matched">'+esc(f.rate)+'</span><p style="margin:6px 0">'+esc(f.text)+'</p></div>'}).join('')||'<p class="muted">No feedback has been received yet. Student feedback will appear here once submitted and processed.</p>';
+$('fb-list-op').innerHTML=fbs.map(function(f){return '<div class="item"><span class="pill">'+esc(f.group)+'</span> <span class="pill matched">'+esc(f.rate)+'</span><p style="margin:6px 0">'+esc(f.text)+'</p></div>'}).join('')||'<p class="muted">No feedback yet.</p>';
 function avg(k){if(!fbs.length)return '—';var s=0,n=0;fbs.forEach(function(f){var v=parseFloat(f[k]);if(!isNaN(v)){s+=v;n++}});return n?(s/n).toFixed(1):'—'}
 $('fb-summary').innerHTML='<div class="grid g3" style="margin-top:10px">'+kpi(avg('rateNum'),'overall avg')+kpi(avg('timeNum'),'timeliness avg')+kpi(avg('careNum'),'care avg')+'</div>';
 var openC=defects.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).length;
@@ -495,7 +495,7 @@ var mine=reports.filter(function(r){return myIds.indexOf(r.rid)>-1});
 var myC=defects.filter(function(d){return d.mine||myIds.indexOf(d.cid)>-1});
 var nextAct={'Reported':'Waiting for a possible match','Under Review':'Operator is reviewing your case','Matched':'Review the suggested match in Lost & Found','Verified':'Exchange at the laundry point on your next laundry day','Exchanged':'Resolved'};
 var active=mine.filter(function(r){return r.status!=='Exchanged'}).map(function(r){var last=(r.hist&&r.hist.length)?new Date(r.hist[r.hist.length-1].t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):r.date;return '<div class="item"><span class="pill id">'+esc(r.rid)+'</span> <b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.itemName||r.type)+'</b>'+(r.itemName?'':' — '+esc(r.colour))+' <span class="pill '+pillCls(r.status)+'">'+(r.status==='Matched'?'Possible match':r.status)+'</span><br><span class="muted">Last updated '+last+' · Next: '+nextAct[r.status]+'</span>'+(r.status==='Matched'?' <button class="btn small" data-goto="gallery">Review match</button>':'')+'</div>'}).join('')+myC.filter(function(d){return(d.status||'Submitted')!=='Resolved'}).map(function(d){return '<div class="item"><span class="pill id">'+esc(d.cid)+'</span> <b>Complaint: '+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="pill open">'+(d.status||'Submitted')+'</span></div>'}).join('');
-$('active-cases').innerHTML=active||'<div class="item"><b>No active cases yet</b><p class="muted">Reports you submit will appear here with their reference IDs and current statuses.</p><button class="btn small" data-open-report="lost">Report a missing item</button></div>';
+$('active-cases').innerHTML=active||'<div class="item"><b>No active cases yet</b><p class="muted">No reports yet.</p><button class="btn small" data-open-report="lost">Report a missing item</button></div>';
 var pend=[];
 mine.filter(function(r){return r.status==='Matched'&&!r.claim}).forEach(function(r){pend.push('<div class="item"><b>'+esc(r.rid)+'</b> — potential match awaiting your confirmation. <button class="btn small" data-goto="gallery">Review match</button></div>')});
 mine.filter(function(r){return r.status==='Verified'}).forEach(function(r){pend.push('<div class="item"><b>'+esc(r.rid)+'</b> — verified. Collect at the laundry point on your next laundry day.</div>')});
