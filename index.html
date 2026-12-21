@@ -228,6 +228,12 @@ h1,h2,h3{letter-spacing:-.01em}
 }
 .ring .rv small{font-size:9px;letter-spacing:.02em;max-width:76px;margin:0 auto}
 
+
+/* Trim round 4 — leaner buttons (21 Dec 2026) */
+.hero .step4{padding:14px 12px}
+.hero .step4 b{font-size:16px}
+.kpicard .n{margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -276,21 +282,21 @@ h1,h2,h3{letter-spacing:-.01em}
 </div>
 <button class="btn light" data-goto="schedule" style="margin-top:12px">View laundry schedule</button>
 <div class="steps4">
-<button class="step4" data-goto="gallery"><small>STEP 1</small><b>Report</b><span>Log a missing or found item with a photo.</span></button>
-<button class="step4" data-goto="gallery"><small>STEP 2</small><b>Match</b><span>The portal suggests likely matches with reasons.</span></button>
-<button class="step4" data-goto="operator"><small>STEP 3</small><b>Verify</b><span>Operator checks features, photo and cloth tags.</span></button>
-<button class="step4" data-goto="track"><small>STEP 4</small><b>Exchange</b><span>Verified handover, tracked to Resolved.</span></button>
+<button class="step4" data-goto="gallery"><small>STEP 1</small><b>Report</b></button>
+<button class="step4" data-goto="gallery"><small>STEP 2</small><b>Match</b></button>
+<button class="step4" data-goto="operator"><small>STEP 3</small><b>Verify</b></button>
+<button class="step4" data-goto="track"><small>STEP 4</small><b>Exchange</b></button>
 </div>
 </div>
 <div class="kpistrip">
-<div class="kpicard"><small>Items in system</small><div class="n" id="kpi-reports">–</div><div class="s">Missing + found reports</div></div>
-<div class="kpicard"><small>Matches suggested</small><div class="n" id="kpi-matches">–</div><div class="s">Awaiting student review</div></div>
-<div class="kpicard dark"><small>Resolved</small><div class="n" id="kpi-resolved">–</div><div class="s">Verified exchanges complete</div></div>
-<div class="kpicard"><small>Bags flagged</small><div class="n" id="kpi-flagged">–</div><div class="s">Uncollected, needs attention</div></div>
+<div class="kpicard"><small>Items in system</small><div class="n" id="kpi-reports">–</div></div>
+<div class="kpicard"><small>Matches suggested</small><div class="n" id="kpi-matches">–</div></div>
+<div class="kpicard dark"><small>Resolved</small><div class="n" id="kpi-resolved">–</div></div>
+<div class="kpicard"><small>Bags flagged</small><div class="n" id="kpi-flagged">–</div></div>
 </div>
 <div class="card mt"><div class="ringwrap">
 <div class="ring"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#e6eef4" stroke-width="11"/><circle id="health-ring" cx="59" cy="59" r="50" fill="none" stroke="url(#hg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs></svg><div class="rv"><div><b id="health-val">–</b><small>SYSTEM HEALTH</small></div></div></div>
-<div style="flex:1;min-width:220px"><h3>Laundry system health</h3><p class="muted" id="health-note" style="margin-top:6px;line-height:1.55">Computed live from open cases, suggested matches and flagged bags.</p><button class="btn small aqua" data-goto="track" style="margin-top:10px">Track a case</button> <button class="btn small ghost" data-goto="gallery">Review matches</button></div>
+<div style="flex:1;min-width:220px"><h3>Laundry system health</h3><button class="btn small aqua" data-goto="track" style="margin-top:10px">Track a case</button> <button class="btn small ghost" data-goto="gallery">Review matches</button></div>
 </div></div>
 <div style="display:none">
 <div class="card mt" style="border-left:5px solid var(--aqua);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="muted" style="letter-spacing:.08em;font-size:12px">NEXT LAUNDRY COLLECTION</span><br><b id="home-next-day" style="font-size:20px"></b><br><span class="muted" id="home-next-sub"></span></div></div>
@@ -416,7 +422,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <!-- SCHEDULE -->
 <section id="panel-schedule" class="panel">
 <div class="card" style="border-left:5px solid var(--aqua)"><h3>Next laundry day</h3>
-<p style="font-size:16px" id="next-day-text"></p><p class="muted" id="sch-updated"></p>
+<p style="font-size:16px" id="next-day-text"></p><p class="muted" id="sch-updated" style="display:none"></p>
 <label>Show my group</label><select id="sch-group"><option value="">All groups</option><option>Group 1</option><option>Group 2</option><option>Group 3</option><option>Group 4</option></select>
 </div>
 <div class="card mt"><h3>Laundry Schedule — December 2026 to January 2027</h3>
@@ -668,7 +674,7 @@ var t=card.textContent||'';
 var pct=/Strong/.test(t)?90:/Good/.test(t)?70:/Possible/.test(t)?45:0;
 if(!pct)return;
 var m=document.createElement('div');m.className='meter';m.innerHTML='<i style="width:'+pct+'%"></i>';
-var lab=document.createElement('div');lab.className='meterlab';lab.textContent='Match confidence '+pct+'% — suggestion only, verification decides';
+var lab=document.createElement('div');lab.className='meterlab';lab.textContent='Match confidence '+pct+'%';
 card.appendChild(m);card.appendChild(lab);
 });}catch(e){}}
 function llTick(){updateHeroKpis();llHealth();llMeters()}
