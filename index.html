@@ -215,6 +215,19 @@ h1,h2,h3{letter-spacing:-.01em}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c4d6e2;border-radius:99px;border:2px solid var(--paper)}
 @media(prefers-reduced-motion:reduce){.panel.active{animation:none}.card:hover,.kpicard:hover{transform:none}}
 
+
+/* Fix round 3 — topbar, ring label, gallery grid (21 Dec 2026) */
+@media(min-width:901px){
+.side{height:auto!important;min-height:0!important}
+#sidenav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+#sidenav::-webkit-scrollbar{display:none}
+#sidenav button{width:auto!important;flex:0 0 auto;white-space:nowrap}
+#report-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#report-list .item{margin:0;display:flex;flex-direction:column}
+#report-list .item img{width:100%;max-width:none;height:190px;object-fit:cover;aspect-ratio:auto}
+}
+.ring .rv small{font-size:9px;letter-spacing:.02em;max-width:76px;margin:0 auto}
+
 </style>
 </head>
 <body>
@@ -245,7 +258,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div class="mobile-role"><button id="m-role-student" class="btn small" style="min-height:44px">Student</button><button id="m-role-operator" class="btn small ghost" style="min-height:44px">Operator</button></div>
 <div id="m-pin-box" style="display:none;width:100%"><label>Operator PIN (demo: 2468)</label><input id="m-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN"><button class="btn small" id="m-pin-go" style="margin-top:6px">Unlock operator mode</button></div>
 <div class="spacer"></div>
-<div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5f7488" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="global-search" placeholder="Search public reports by category, colour, brand or features..."></div>
+<div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5f7488" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="global-search" placeholder="Search reports…"></div>
 <button class="bell" id="bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a43" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="bell-dot" style="display:none"></span></button>
 <span class="pill matched" title="Demonstration account — sample data, not a real student record">Demonstration account</span> <span class="muted">Prototype — data saves on this device.</span>
 </div>
