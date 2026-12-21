@@ -155,6 +155,66 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* LifeLoop-style product restyle (21 Dec 2026) */
+:root{--ink:#07303f;--ink2:#0a4257;--wash:#0e7c86;--aqua:#14b8a6;--accent:#f97316;--accent-d:#ea580c;--paper:#f5f8fa;--line:#e2eaf0;--radius:16px;--shadow:0 1px 2px rgba(7,48,63,.05),0 10px 30px rgba(7,48,63,.07)}
+.btn{background:var(--accent)}
+.btn:hover{background:var(--accent-d)}
+.btn.aqua{background:var(--wash)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{background:linear-gradient(120deg,#062a38,#0a4a63 60%,#0e7c86);border-radius:20px;padding:28px 26px 24px;color:#fff;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:30px;line-height:1.15;max-width:560px}
+.hero .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.hero .step4{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.hero .step4 small{display:block;color:#fbbf24;font-weight:700;letter-spacing:.06em;font-size:11px}
+.hero .step4 b{font-size:15px}
+.hero .step4 span{display:block;color:#cfe8ef;font-size:12.5px;margin-top:2px;line-height:1.4}
+.kpistrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpicard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.kpicard small{color:var(--mut);font-weight:700;letter-spacing:.06em;font-size:11px;text-transform:uppercase}
+.kpicard .n{font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+.kpicard .s{color:var(--mut);font-size:12.5px;margin-top:2px}
+.kpicard.dark{background:var(--ink);border-color:var(--ink)}
+.kpicard.dark .n{color:#fff}.kpicard.dark small{color:#7dd3c8}.kpicard.dark .s{color:#bcd9e4}
+@media(max-width:900px){.kpistrip{grid-template-columns:1fr 1fr}.hero .steps4{grid-template-columns:1fr 1fr}.hero h1{font-size:23px}}
+@media(min-width:901px){
+.shell{grid-template-columns:1fr}
+.side{flex-direction:row;align-items:center;flex-wrap:wrap;height:auto;padding:10px 22px;gap:14px;z-index:30;box-shadow:0 6px 24px rgba(7,48,63,.12)}
+.side .logo{margin:0}
+.side nav{flex-direction:row;margin:0;flex:1;justify-content:center;flex-wrap:wrap}
+.side nav button{width:auto;padding:9px 13px;border-radius:999px}
+.side nav button.active{background:rgba(20,184,166,.22);box-shadow:inset 0 -2px 0 var(--accent);border-left:none}
+.side .rolebar{margin:0}
+.side #nav-role-note,.side .foot{display:none}
+.side #pin-box{flex-basis:100%;order:5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px!important}
+.main{max-width:1180px;width:100%;margin:0 auto}
+}
+
+
+/* Refinement round 2 — motion, score ring, meters (21 Dec 2026) */
+.panel.active{animation:llfade .28s ease both}
+@keyframes llfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card,.kpicard,.item{transition:transform .16s ease,box-shadow .16s ease}
+.card:hover,.kpicard:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(7,48,63,.10)}
+.btn{background:linear-gradient(135deg,#fb923c,#f97316);box-shadow:0 4px 14px rgba(249,115,22,.28)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost,.btn.light{box-shadow:none}
+input,select,textarea{transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--wash);box-shadow:0 0 0 3px rgba(14,124,134,.16);outline:none}
+.topbar{background:rgba(245,248,250,.85);backdrop-filter:blur(10px)}
+h1,h2,h3{letter-spacing:-.01em}
+.ringwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .rv b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring .rv small{display:block;color:var(--mut);font-size:10.5px;font-weight:700;letter-spacing:.05em}
+.meter{height:8px;border-radius:99px;background:#e6eef4;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wash),var(--aqua));transition:width .5s ease}
+.meterlab{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:4px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c4d6e2;border-radius:99px;border:2px solid var(--paper)}
+@media(prefers-reduced-motion:reduce){.panel.active{animation:none}.card:hover,.kpicard:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -202,7 +262,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="bigact a3" data-goto="track"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b>Track My Case</b></button>
 </div>
 <button class="btn light" data-goto="schedule" style="margin-top:12px">View laundry schedule</button>
+<div class="steps4">
+<button class="step4" data-goto="gallery"><small>STEP 1</small><b>Report</b><span>Log a missing or found item with a photo.</span></button>
+<button class="step4" data-goto="gallery"><small>STEP 2</small><b>Match</b><span>The portal suggests likely matches with reasons.</span></button>
+<button class="step4" data-goto="operator"><small>STEP 3</small><b>Verify</b><span>Operator checks features, photo and cloth tags.</span></button>
+<button class="step4" data-goto="track"><small>STEP 4</small><b>Exchange</b><span>Verified handover, tracked to Resolved.</span></button>
 </div>
+</div>
+<div class="kpistrip">
+<div class="kpicard"><small>Items in system</small><div class="n" id="kpi-reports">–</div><div class="s">Missing + found reports</div></div>
+<div class="kpicard"><small>Matches suggested</small><div class="n" id="kpi-matches">–</div><div class="s">Awaiting student review</div></div>
+<div class="kpicard dark"><small>Resolved</small><div class="n" id="kpi-resolved">–</div><div class="s">Verified exchanges complete</div></div>
+<div class="kpicard"><small>Bags flagged</small><div class="n" id="kpi-flagged">–</div><div class="s">Uncollected, needs attention</div></div>
+</div>
+<div class="card mt"><div class="ringwrap">
+<div class="ring"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#e6eef4" stroke-width="11"/><circle id="health-ring" cx="59" cy="59" r="50" fill="none" stroke="url(#hg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs></svg><div class="rv"><div><b id="health-val">–</b><small>SYSTEM HEALTH</small></div></div></div>
+<div style="flex:1;min-width:220px"><h3>Laundry system health</h3><p class="muted" id="health-note" style="margin-top:6px;line-height:1.55">Computed live from open cases, suggested matches and flagged bags.</p><button class="btn small aqua" data-goto="track" style="margin-top:10px">Track a case</button> <button class="btn small ghost" data-goto="gallery">Review matches</button></div>
+</div></div>
+<div style="display:none">
 <div class="card mt" style="border-left:5px solid var(--aqua);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="muted" style="letter-spacing:.08em;font-size:12px">NEXT LAUNDRY COLLECTION</span><br><b id="home-next-day" style="font-size:20px"></b><br><span class="muted" id="home-next-sub"></span></div></div>
 <div id="home-announce"></div>
 
@@ -545,6 +622,45 @@ function doTrack(){var id=$('track-id').value.trim().toUpperCase();var r=reports
 box.innerHTML='<div class="item"><b>'+esc(r.rid)+'</b> — '+(r.kind==='lost'?'Missing':'Found')+' '+esc(r.itemName||r.type)+(r.itemName?'':' ('+esc(r.colour)+')')+' <span class="pill '+pillCls(r.status)+'">'+(r.status==='Exchanged'?'Resolved':r.status==='Matched'?'Possible match':r.status)+'</span>'+stepper+'<p class="muted">Next step: '+next+'</p><div class="tl">'+hist+'</div></div>'}else if(d){var st=d.status||'Submitted';box.innerHTML='<div class="item"><b>'+esc(d.cid)+'</b> — Complaint: '+esc(d.type)+' ('+esc(d.kind)+') <span class="pill '+pillCls(st)+'">'+st+'</span><p class="muted">Next step: '+(st==='Resolved'?'Closed. Thank you for confirming.':st==='Resolution Proposed'?'Confirm on the Complaints tab whether it is resolved.':'The operator is working through the queue.')+'</p></div>'}else{box.innerHTML='<p class="err">No case found with ID '+esc(id)+'. Check the ID on your confirmation and try again.</p>'}}
 $('track-btn').addEventListener('click',doTrack);
 rematch();render();
+
+/* Live KPI strip */
+function updateHeroKpis(){try{
+var r=(typeof reports!=='undefined'&&reports)?reports:[];
+var f=(typeof flags!=='undefined'&&flags)?flags:[];
+var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+set('kpi-reports',r.length);
+set('kpi-matches',r.filter(function(x){return x.matchId&&x.status!=='Exchanged'&&x.status!=='Verified'}).length);
+set('kpi-resolved',r.filter(function(x){return x.status==='Exchanged'}).length);
+set('kpi-flagged',f.length);
+}catch(e){}}
+updateHeroKpis();setInterval(updateHeroKpis,1200);
+
+
+/* Refinement round 2: health ring, count-up KPIs, match meters */
+function llHealth(){try{
+var r=(typeof reports!=='undefined'&&reports)?reports:[];
+var f=(typeof flags!=='undefined'&&flags)?flags:[];
+var open=r.filter(function(x){return x.status!=='Exchanged'}).length;
+var matched=r.filter(function(x){return x.matchId&&x.status!=='Exchanged'}).length;
+var score=r.length?Math.max(5,Math.min(98,Math.round(55+matched*8-f.length*7-(open-matched)*3))):82;
+var ring=document.getElementById('health-ring'),val=document.getElementById('health-val'),note=document.getElementById('health-note');
+if(ring)ring.style.strokeDashoffset=String(314-(314*score/100));
+if(val)val.textContent=score;
+if(note)note.textContent=matched+' suggested match'+(matched===1?'':'es')+' waiting for review, '+f.length+' bag'+(f.length===1?'':'s')+' flagged uncollected. Verify a match and watch the score move.';
+}catch(e){}}
+function llMeters(){try{
+document.querySelectorAll('#panel-gallery .item').forEach(function(card){
+if(card.querySelector('.meter'))return;
+var t=card.textContent||'';
+var pct=/Strong/.test(t)?90:/Good/.test(t)?70:/Possible/.test(t)?45:0;
+if(!pct)return;
+var m=document.createElement('div');m.className='meter';m.innerHTML='<i style="width:'+pct+'%"></i>';
+var lab=document.createElement('div');lab.className='meterlab';lab.textContent='Match confidence '+pct+'% — suggestion only, verification decides';
+card.appendChild(m);card.appendChild(lab);
+});}catch(e){}}
+function llTick(){updateHeroKpis();llHealth();llMeters()}
+llTick();setInterval(llTick,1500);
+
 </script>
 </body>
 </html>
