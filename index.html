@@ -734,7 +734,7 @@ llHeroNext();setInterval(llHeroNext,1500);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('report-modal').classList.remove('open')});
 
 /* Student login */
-var GOOGLE_CLIENT_ID='1004170960739-69v2r8p8jddq2uv2i6b7c8a9s0d1f2g3.apps.googleusercontent.com';
+var GOOGLE_CLIENT_ID='1004170960739-69v2pg1a8m45rl0c57bg4u7qucanml3o.apps.googleusercontent.com';
 function allowedEmail(e){e=(e||'').toLowerCase();return /@iimbg\.ac\.in$/.test(e)||e==='nu299563@gmail.com'}
 function currentUser(){return load('user',null)}
 function showLogin(){var u=currentUser();if(u&&!allowedEmail(u.email)){localStorage.removeItem('llp_user');u=null}var ls=$('login-screen');if(ls)ls.classList.toggle('open',!u);var chip=$('user-chip');if(chip){chip.style.display=u?'inline-flex':'none';if(u)$('user-name').textContent=u.name.split(' ')[0]}}
