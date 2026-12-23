@@ -285,7 +285,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div id="pin-box" style="display:none;margin:10px 4px;max-width:100%"><label>Operator PIN</label><input id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" style="width:100%;box-sizing:border-box"><button class="btn small" id="pin-go" style="margin-top:6px">Unlock operator mode</button><p class="muted" style="font-size:12px"></p></div>
 
 <nav id="sidenav">
-<button data-tab="home" data-role="student" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+
 <button data-tab="student" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student Dashboard</button>
 <button data-tab="gallery" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Lost &amp; Found</button>
 <button data-tab="track" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Track</button>
@@ -309,7 +309,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div class="content">
 
 <!-- HOME -->
-<section id="panel-home" class="panel active">
+<section id="panel-home" class="panel">
 <div class="hero"><div class="bubbles"></div>
 <div><h1>One platform. Better visibility over your campus laundry.</h1></div><div class="heroside"><small>NEXT LAUNDRY DAY</small><b id="hero-next-day">—</b><span id="hero-next-sub"></span></div>
 
@@ -347,7 +347,7 @@ h1,h2,h3{letter-spacing:-.01em}
 </section>
 
 <!-- STUDENT -->
-<section id="panel-student" class="panel">
+<section id="panel-student" class="panel active">
 <div class="card" style="border-left:5px solid var(--wash)"><h3>Your active cases</h3><div id="active-cases"><div class="item"><b>No active cases yet</b><p class="muted">No reports yet.</p><button class="btn small" data-open-report="lost">Report a missing item</button></div></div></div>
 <div class="grid g4 mt" id="stu-kpis"></div>
 <div class="grid g2 mt">
@@ -500,7 +500,7 @@ h1,h2,h3{letter-spacing:-.01em}
 </div>
 
 <nav class="bottomnav" id="bottomnav">
-<button data-tab="home" data-role="student" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+
 <button data-tab="student" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Student</button>
 <button data-tab="gallery" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Gallery</button>
 <button data-tab="track" data-role="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Track</button>
@@ -664,7 +664,7 @@ $('fb-form').addEventListener('submit',function(e){e.preventDefault();fbs.unshif
 $('global-search').addEventListener('input',function(){goTab('gallery');render()});
 function sha(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
 var PIN_HASH=''+sha('2468');
-function setRole(r){var _op=r==='operator';var _rs=$('role-student'),_ro=$('role-operator');if(_rs)_rs.classList.toggle('on',r==='student');if(_ro)_ro.classList.toggle('on',r==='operator');var _ms=$('m-role-student'),_mo=$('m-role-operator');if(_ms)_ms.className='btn small'+(r==='student'?'':' ghost');if(_mo)_mo.className='btn small'+(r==='operator'?'':' ghost');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});var rn=document.getElementById('nav-role-note');if(rn)rn.textContent=_op?'Operator tools: queue, complaints, bags, audit.':'Student tools: report, track, schedule.';var _pb=$('pin-box'),_mb=$('m-pin-box');if(_pb)_pb.style.display='none';if(_mb)_mb.style.display='none';if(r==='operator'){var sess=load('opSession',0);if(Date.now()-sess>30*60000){if(window.innerWidth>900){var box=$('pin-box');if(box){box.style.display='block';var inp=$('pin-input');inp.value='';inp.focus()}}else{var mbox=$('m-pin-box');if(mbox){mbox.style.display='block';var minp=$('m-pin-input');minp.value='';minp.focus()}}toast('Enter the operator PIN to unlock Operator mode.');goTab('operator');return}}save('role',r);$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');var ms=$('m-role-student'),mo=$('m-role-operator');if(ms){ms.className='btn small'+(r==='student'?'':' ghost')}if(mo){mo.className='btn small'+(r==='operator'?'':' ghost')}document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});document.querySelector('.side').style.background=r==='operator'?'linear-gradient(180deg,#123324,#1d5c3f)':'';if(r==='operator')goTab('operator');else goTab('home');toast(r==='operator'?'Operator mode — verification and operations tools.':'Student mode — reporting and tracking.')}
+function setRole(r){var _op=r==='operator';var _rs=$('role-student'),_ro=$('role-operator');if(_rs)_rs.classList.toggle('on',r==='student');if(_ro)_ro.classList.toggle('on',r==='operator');var _ms=$('m-role-student'),_mo=$('m-role-operator');if(_ms)_ms.className='btn small'+(r==='student'?'':' ghost');if(_mo)_mo.className='btn small'+(r==='operator'?'':' ghost');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});var rn=document.getElementById('nav-role-note');if(rn)rn.textContent=_op?'Operator tools: queue, complaints, bags, audit.':'Student tools: report, track, schedule.';var _pb=$('pin-box'),_mb=$('m-pin-box');if(_pb)_pb.style.display='none';if(_mb)_mb.style.display='none';if(r==='operator'){var sess=load('opSession',0);if(Date.now()-sess>30*60000){if(window.innerWidth>900){var box=$('pin-box');if(box){box.style.display='block';var inp=$('pin-input');inp.value='';inp.focus()}}else{var mbox=$('m-pin-box');if(mbox){mbox.style.display='block';var minp=$('m-pin-input');minp.value='';minp.focus()}}toast('Enter the operator PIN to unlock Operator mode.');goTab('operator');return}}save('role',r);$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');var ms=$('m-role-student'),mo=$('m-role-operator');if(ms){ms.className='btn small'+(r==='student'?'':' ghost')}if(mo){mo.className='btn small'+(r==='operator'?'':' ghost')}document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});document.querySelector('.side').style.background=r==='operator'?'linear-gradient(180deg,#123324,#1d5c3f)':'';if(r==='operator')goTab('operator');else goTab('student');toast(r==='operator'?'Operator mode — verification and operations tools.':'Student mode — reporting and tracking.')}
 $('role-student').addEventListener('click',function(){setRole('student')});
 $('role-operator').addEventListener('click',function(){setRole('operator')});
 (function(){var r=load('role','student');document.querySelectorAll('[data-role]').forEach(function(b){b.style.display=(b.dataset.role===r)?'':'none'});$('role-student').classList.toggle('on',r==='student');$('role-operator').classList.toggle('on',r==='operator');var ms=$('m-role-student'),mo=$('m-role-operator');if(ms){ms.className='btn small'+(r==='student'?'':' ghost')}if(mo){mo.className='btn small'+(r==='operator'?'':' ghost')}if(r==='operator'){document.querySelector('.side').style.background='linear-gradient(180deg,#123324,#1d5c3f)';goTab('operator')}})();
