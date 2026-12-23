@@ -269,10 +269,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div id="g_id_onload" style="display:none"></div>
 <div class="login-or">or continue with college email</div>
 <form id="login-form">
-<label>Full name</label><input id="li-name" placeholder="e.g. Vaditya Siddharth Naik" required>
 <label>College email</label><input id="li-email" type="email" placeholder="you@iimbg.ac.in" required>
-<label>Registration number</label><input id="li-reg" placeholder="e.g. IPM/2355/05" required>
-<label>Hostel &amp; room</label><input id="li-room" placeholder="e.g. Shastri-9, Room 201A">
 <p class="err" id="li-err" style="display:none;color:#b03a2e;font-weight:600"></p>
 <button class="btn" type="submit" style="width:100%;margin-top:14px;padding:13px">Continue to LaundryLink</button>
 </form>
@@ -741,7 +738,7 @@ var GOOGLE_CLIENT_ID=''; /* Paste Google OAuth Client ID here to enable real Goo
 function currentUser(){return load('user',null)}
 function showLogin(){var u=currentUser();var ls=$('login-screen');if(ls)ls.classList.toggle('open',!u);var chip=$('user-chip');if(chip){chip.style.display=u?'inline-flex':'none';if(u)$('user-name').textContent=u.name.split(' ')[0]}}
 function completeLogin(u){save('user',u);showLogin();toast('Welcome, '+u.name.split(' ')[0]+'.');var rn=$('r-name');}
-if($('login-form')){$('login-form').addEventListener('submit',function(e){e.preventDefault();var email=$('li-email').value.trim().toLowerCase();var err=$('li-err');if(!/@iimbg\.ac\.in$/.test(email)){err.textContent='Use your college email ending in @iimbg.ac.in.';err.style.display='block';return}err.style.display='none';completeLogin({name:$('li-name').value.trim(),email:email,reg:$('li-reg').value.trim(),room:$('li-room').value.trim(),via:'college-email'})});
+if($('login-form')){$('login-form').addEventListener('submit',function(e){e.preventDefault();var email=$('li-email').value.trim().toLowerCase();var err=$('li-err');if(!/@iimbg\.ac\.in$/.test(email)){err.textContent='Use your college email ending in @iimbg.ac.in.';err.style.display='block';return}err.style.display='none';completeLogin({name:email.split('@')[0],email:email,via:'college-email'})});
 $('logout-btn').addEventListener('click',function(){localStorage.removeItem('llp_user');showLogin();toast('Logged out.')});
 $('google-login').addEventListener('click',function(){if(!GOOGLE_CLIENT_ID||!window.google||!google.accounts){toast('Google sign-in is being set up — continue with your college email below.');var em=$('li-email');if(em)em.focus();return}google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:function(resp){try{var payload=JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(!/@iimbg\.ac\.in$/.test(payload.email||'')){toast('Use your college Google account (@iimbg.ac.in).');return}completeLogin({name:payload.name,email:payload.email,reg:'',room:'',via:'google'})}catch(err){toast('Google sign-in failed. Try college email.')}}});google.accounts.id.prompt()});}
 showLogin();
