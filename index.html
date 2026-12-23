@@ -367,17 +367,16 @@ h1,h2,h3{letter-spacing:-.01em}
 
 <!-- GALLERY -->
 <section id="panel-gallery" class="panel">
-<div class="card"><h3>Find your missing clothes</h3>
-
-<div class="chiprow" id="colour-chips"></div>
-<div class="frow" style="margin-top:8px">
-<select id="f-kind"><option value="">All reports</option><option value="found">Found items</option><option value="lost">Missing items</option></select>
-<select id="f-status"><option value="">Any status</option><option>Reported</option><option>Matched</option><option>Verified</option><option>Exchanged</option></select>
-<select id="f-cat"><option value="">All categories</option><option>Shirt</option><option>T-shirt</option><option>Trousers</option><option>Jeans</option><option>Shorts</option><option>Kurta / ethnic wear</option><option>Towel</option><option>Bedsheet / pillow cover</option><option>Innerwear</option><option>Socks</option><option>Other</option></select>
-<input id="f-date" type="date" aria-label="Laundry date">
-<select id="f-hostel"><option value="">All hostels</option><option>Shastri</option><option>Bose</option><option>Saing</option><option>Tilak</option><option>Patel</option><option>Azad</option><option>Bhaskar</option><option>Gargi</option><option>Atri</option><option>Aryabhatta</option><option>Ashoka</option></select>
+<div class="card"><h3>Lost &amp; Found — all reported clothes</h3>
+<p class="muted">Every item reported missing or found in laundry bags, newest first. See yours? Tap “This looks like mine” and the operator will verify ownership.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<button type="button" class="chip on" data-mkt="all">All clothes</button>
+<button type="button" class="chip" data-mkt="found">Found in someone's bag</button>
+<button type="button" class="chip" data-mkt="lost">Missing</button>
+<button type="button" class="chip" data-mkt="done">Returned / resolved</button>
 </div>
-<p class="muted" id="search-count" style="margin-top:10px"></p><div id="report-list"></div>
+<p class="muted" id="search-count"></p>
+<div id="report-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div>
 </div>
 <div class="card mt"><h3>Bags not yet collected</h3><div id="flag-list-student"></div></div>
 </section>
@@ -543,7 +542,7 @@ function maskTag(t){return (t||'').replace(/[,\-]?\s*room\s*\S+/gi,'').replace(/
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function nid(){return 'LL-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 if(load('seedVer',0)!==6){['reports','flags','defects','fbs','notifs','myIds','anns','audit'].forEach(function(k){localStorage.removeItem('llp_'+k)});save('seedVer',6)}
-var reports=load('reports',null);
+var mktFilter='all';var reports=load('reports',null);
 if(!reports){reports=[];save('reports',reports)}
 var flags=load('flags',[]);
 var anns=load('anns',[]);
@@ -557,7 +556,7 @@ var titles={home:'Home',student:'Student Dashboard',gallery:'Lost & Found',track
 function goTab(tab){window.scrollTo(0,0);if(tab!=='operator'){var _pb2=$('pin-box'),_mb2=$('m-pin-box');if(_pb2)_pb2.style.display='none';if(_mb2)_mb2.style.display='none'}if(tab==='operator'){var lk=$('op-locked'),cn=$('op-console');var sess=load('opSession',0);var locked=(Date.now()-sess>30*60000);if(lk)lk.style.display=locked?'block':'none';if(cn)cn.style.display=locked?'none':'block'}document.querySelectorAll('#sidenav button,#bottomnav button').forEach(function(b){var on=b.dataset.tab===tab;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});$('panel-'+tab).classList.add('active');$('page-title').textContent=titles[tab]||tab;window.scrollTo(0,0)}
 document.querySelectorAll('#sidenav button,#bottomnav button').forEach(function(b){b.addEventListener('click',function(){goTab(b.dataset.tab)})});
 var _ms=$('m-role-student'),_mo=$('m-role-operator');if(_ms)_ms.addEventListener('click',function(){setRole('student')});if(_mo)_mo.addEventListener('click',function(){setRole('operator')});
-document.addEventListener('click',function(e){if(e.target.closest('[data-confirm-submit]')){$('report-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return}
+document.addEventListener('click',function(e){var mk=e.target.closest('[data-mkt]');if(mk){mktFilter=mk.dataset.mkt;document.querySelectorAll('[data-mkt]').forEach(function(c){c.classList.toggle('on',c===mk)});render();return}if(e.target.closest('[data-confirm-submit]')){$('report-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return}
 var chp=e.target.closest('[data-colour]');if(chp){chipColour=chipColour===chp.dataset.colour?'':chp.dataset.colour;render()}var gt=e.target.closest('[data-goto]');if(gt)goTab(gt.dataset.goto);var ok=e.target.closest('[data-opkpi]');if(ok){var a=ok.dataset.opkpi;var pri=$('op-pri'),srch=$('op-search');function scrollToId(id){var el=$(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'});el.style.outline='3px solid #f97316';el.style.outlineOffset='3px';setTimeout(function(){el.style.outline=''},1800)}if(a==='defects'){toast('Opening defect complaints…');scrollToId('op-defects-card')}else if(a==='bags'){toast('Opening uncollected bags…');scrollToId('op-bags-card');var fw=$('fl-who');if(fw)setTimeout(function(){fw.focus()},500)}else{if(pri)pri.value=(a==='queue-matched')?'Matched':(a==='queue-overdue')?'overdue':'';if(srch)srch.value='';if(a==='queue-longest'){var lg=reports.filter(function(r){return r.status!=='Exchanged'}).sort(function(x,y){return new Date(x.date)-new Date(y.date)})[0];if(lg&&srch)srch.value=lg.rid}render();toast(a==='queue-matched'?'Showing cases awaiting verification.':a==='queue-overdue'?'Showing overdue cases.':a==='queue-longest'?'Showing the longest-waiting case.':'Showing all reports in the verification queue.');scrollToId('op-queue-card')}return}
 var orp=e.target.closest('[data-open-report]');if(orp){$('report-form').style.display='';$('r-msg').innerHTML='';$('r-confirm').style.display='none';$('report-form').dataset.confirmed='';$('report-form').reset();$('r-preview').style.display='none';$('r-kind').value=orp.dataset.openReport;$('report-title').textContent=orp.dataset.openReport==='lost'?'Report missing clothes':'Report found clothes';$('report-modal').classList.add('open')}
 if(e.target.closest('[data-close]')||e.target.id==='report-modal')$('report-modal').classList.remove('open');
@@ -608,10 +607,9 @@ function barRow(label,val,max){return '<div class="bar-row"><span>'+label+'</spa
 function render(){showLogin();
 var cols={};reports.forEach(function(r){r.colour.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2)cols[w]=1})});
 $('colour-chips').innerHTML=Object.keys(cols).slice(0,8).map(function(c){return '<button class="chip'+(chipColour===c?' on':'')+'" data-colour="'+c+'">'+c+'</button>'}).join('')||'';
-var q=$('global-search').value.toLowerCase();var opQ=($('op-search')?$('op-search').value:'').toLowerCase();var fk=$('f-kind').value,fs2=$('f-status').value,fc=$('f-cat').value,fd=$('f-date').value,fh=$('f-hostel').value;
-var filtered=reports.filter(function(r){return(!chipColour||r.colour.toLowerCase().indexOf(chipColour)>-1)&&(!q||(r.type+' '+r.colour+' '+r.tag+' '+(r.rid||'')).toLowerCase().indexOf(q)>-1)&&(!fk||r.kind===fk)&&(!fs2||r.status===fs2)&&(!fc||r.type===fc)&&(!fd||r.date===fd)&&(!fh||(r.tag||'').toLowerCase().indexOf(fh.toLowerCase())>-1)});
+var q=$('global-search').value.toLowerCase();var opQ=($('op-search')?$('op-search').value:'').toLowerCase();var filtered=reports.filter(function(r){if(mktFilter==='found')return r.kind==='found';if(mktFilter==='lost')return r.kind==='lost';if(mktFilter==='done')return r.status==='Exchanged'||r.status==='Verified';return true});
 $('search-count').textContent=filtered.length?('Showing '+filtered.length+' report'+(filtered.length>1?'s':'')+(q?' for "'+q+'"':'')+' — '+filtered.filter(function(r){return r.kind==='found'}).length+' found, '+filtered.filter(function(r){return r.kind==='lost'}).length+' missing.'):'No results. Try a colour, item type or report ID — or report your item from Home.';
-$('report-list').innerHTML=filtered.map(function(r){return itemHTML(r,false)}).join('')||'<div class="item" style="text-align:center;padding:22px"><b>No matching reports</b><p class="muted">Nothing in the gallery matches yet. Report your item and we will suggest a match when one appears.</p><button class="btn small" data-open-report="lost">Report Missing Item</button></div>';
+$('report-list').innerHTML=filtered.map(function(r){return itemHTML(r,false)}).join('')||'<div class="item" style="text-align:center;padding:22px"><b>No clothes reported yet</b><p class="muted">When a student reports a missing item or finds someone else's clothes in their bag, it will appear here for everyone to see.</p><button class="btn small" data-open-report="lost">Report Missing Item</button></div>';
 var pri={'Verified':0,'Matched':1,'Under Review':2,'Reported':3,'Closed':4};function overdue(r){return r.status!=='Exchanged'&&(Date.now()-new Date(r.date))>2*86400000}var opPri=$('op-pri').value,opSort=$('op-sort').value;$('op-list').innerHTML=reports.filter(function(r){return r.status!=='Exchanged'&&r.status!=='Closed'&&(!opQ||(r.type+' '+r.colour+' '+r.tag+' '+(r.rid||'')+' '+r.status).toLowerCase().indexOf(opQ)>-1)&&(!opPri||(opPri==='overdue'?overdue(r):r.status===opPri))}).sort(function(a,b){if(opSort==='waiting')return new Date(a.date)-new Date(b.date);if(opSort==='submitted')return new Date(b.date)-new Date(a.date);if(opSort==='status')return (pri[a.status]-pri[b.status]);return (overdue(b)-overdue(a))||(pri[a.status]-pri[b.status])||(new Date(a.date)-new Date(b.date))}).map(function(r){return itemHTML(r,true)}).join('')||'<p class="muted">No open reports. The queue is clear.</p>';
 function flagHTML(withBtn){return flags.map(function(f,i){var days=Math.max(0,Math.round((Date.now()-new Date(f.date))/86400000));var st=days>=5&&f.status!=='Collected'?'Escalated to operator':(f.status||'Awaiting Collection');return '<div class="item"><span class="pill flag">'+st+'</span> <b>'+esc(withBtn?f.who:f.who.split(',')[0])+'</b> <span class="muted">· laundry '+esc(f.date)+' · '+days+' day'+(days===1?'':'s')+' waiting'+(f.loc?' · stored: '+esc(f.loc):'')+(days>=5?' · <b>escalated (5+ days uncollected)</b>':'')+(st==='Reminder Sent'?' · student notified':' · not yet notified')+'</span>'+(withBtn?'<br>'+(st==='Awaiting Collection'?'<button class="btn small ghost" data-bag="'+i+'" data-next="Reminder Sent">Mark reminder sent</button> ':'')+'<button class="btn small ghost" data-unflag="'+i+'">Confirm collection</button>':'')+'</div>'}).join('')||'<p class="muted">No uncollected bags. All clear.</p>'}
 $('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=flagHTML(true);
