@@ -128,7 +128,7 @@ tr.mine td{background:#eef6fb;font-weight:600}
 .modal.open{display:grid}
 .modal .box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px}.box h3{position:sticky;top:-22px;background:#fff;padding:8px 0;z-index:2}
 .modal .box h3{font-size:17px}
-.x{float:right;border:none;background:#eef3f7;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700}
+.x{position:sticky;top:0;float:right;z-index:5;border:none;background:#eef3f7;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;font:inherit}
 .bottomnav{display:none}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{overflow:hidden}.side .role-note{display:block;width:100%}.side{display:none}.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2,.frow{grid-template-columns:1fr}.content{padding:14px 14px 86px}.searchbox{min-width:0;flex:1}
 .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:6px 2px;gap:2px}
@@ -487,7 +487,7 @@ h1,h2,h3{letter-spacing:-.01em}
 </nav>
 
 <div class="modal" id="report-modal"><div class="box">
-<button class="x" data-close>Close</button>
+<button class="x" data-close aria-label="Close">✕ Close</button>
 <h3 id="report-title">Report clothes</h3>
 <form id="report-form" novalidate>
 <div class="steps" style="display:flex;gap:8px;margin-bottom:12px"><span class="pill matched" id="step1">1 · Item</span><span class="pill" id="step2">2 · Details &amp; photo</span><span class="pill" id="step3">3 · Reporter</span></div>
@@ -503,7 +503,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div><label>Distinguishing features <span class="muted">(optional)</span></label><input id="r-feat" placeholder="logo on chest"></div></div>
 <label>Photo <span class="muted">(max 5 MB)</span></label><input id="r-photo" type="file" accept="image/*"><p class="err" id="e-photo"></p>
 <img id="r-preview" style="max-width:170px;border-radius:9px;display:none;margin-top:8px" alt="Item photo preview">
-<button class="btn" type="submit" style="margin-top:14px">Submit report</button><p class="muted">* Required.</p>
+<button class="btn" type="submit" style="margin-top:14px">Submit report</button> <button class="btn ghost" type="button" data-close style="margin-top:14px">Cancel</button><p class="muted">* Required.</p>
 <p id="r-msg"></p>
 </form>
 <div id="r-confirm" style="display:none"></div>
@@ -534,7 +534,7 @@ var _ms=$('m-role-student'),_mo=$('m-role-operator');if(_ms)_ms.addEventListener
 document.addEventListener('click',function(e){if(e.target.closest('[data-confirm-submit]')){$('report-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return}
 var chp=e.target.closest('[data-colour]');if(chp){chipColour=chipColour===chp.dataset.colour?'':chp.dataset.colour;render()}var gt=e.target.closest('[data-goto]');if(gt)goTab(gt.dataset.goto);var ok=e.target.closest('[data-opkpi]');if(ok){var a=ok.dataset.opkpi;var pri=$('op-pri'),srch=$('op-search');function scrollToId(id){var el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}if(a==='defects'){scrollToId('op-defects-card')}else if(a==='bags'){scrollToId('op-bags-card');var fw=$('fl-who');if(fw)setTimeout(function(){fw.focus()},500)}else{if(pri)pri.value=(a==='queue-matched')?'Matched':(a==='queue-overdue')?'overdue':'';if(srch)srch.value='';if(a==='queue-longest'){var lg=reports.filter(function(r){return r.status!=='Exchanged'}).sort(function(x,y){return new Date(x.date)-new Date(y.date)})[0];if(lg&&srch)srch.value=lg.rid}render();scrollToId('op-queue-card')}return}
 var orp=e.target.closest('[data-open-report]');if(orp){$('report-form').style.display='';$('r-msg').innerHTML='';$('r-confirm').style.display='none';$('report-form').dataset.confirmed='';$('report-form').reset();$('r-preview').style.display='none';$('r-kind').value=orp.dataset.openReport;$('report-title').textContent=orp.dataset.openReport==='lost'?'Report missing clothes':'Report found clothes';$('report-modal').classList.add('open')}
-if(e.target.closest('[data-close]'))$('report-modal').classList.remove('open');
+if(e.target.closest('[data-close]')||e.target.id==='report-modal')$('report-modal').classList.remove('open');
 if(e.target.id==='verify-chain'){var v=verifyChain();toast(v.ok?'Audit chain intact — '+v.n+' entries verified.':'Chain broken at entry '+v.at+'.');render()}if(e.target.id==='pin-go'||e.target.id==='m-pin-go'||e.target.id==='op-pin-go'){var inpId=e.target.id==='pin-go'?'pin-input':(e.target.id==='m-pin-go'?'m-pin-input':'op-pin-input');var pv=$(inpId).value;if(sha(pv)!==PIN_HASH){toast('Incorrect PIN. Operator mode stays locked.');return}save('opSession',Date.now());var pb=$('pin-box');if(pb)pb.style.display='none';var mb=$('m-pin-box');if(mb)mb.style.display='none';setRole('operator');toast('Operator mode unlocked.');return}var vf=e.target.closest('[data-verify]');if(vf){var vbox=document.querySelector('[data-verifybox="'+vf.dataset.verify+'"]');if(vbox){vbox.style.display=vbox.style.display==='none'?'block':'none';return}}
 var vd=e.target.closest('[data-verifydone]');if(vd){var vr=reports.filter(function(x){return x.id===+vd.dataset.verifydone})[0];if(!vr.claim){toast('Verification starts after the student claims this item.');return}var vbox2=document.querySelector('[data-verifybox="'+vr.id+'"]');var boxes=vbox2?vbox2.querySelectorAll('input[type=checkbox]'):[];var all=true;boxes.forEach(function(b){if(!b.checked)all=false});if(!all){toast('Complete all four ownership checks before verifying.');return}reports.forEach(function(x){if(x.id===vr.id||x.id===vr.matchId){x.status='Verified';var prev=(x.hist&&x.hist.length)?x.hist[x.hist.length-1].h||'0':'0';var entry={s:'Verified — 4 ownership checks completed',t:new Date().toISOString()};entry.h=sha(prev+entry.s+entry.t+(x.rid||''));(x.hist=x.hist||[]).push(entry)}});save('reports',reports);auditLog(vr.rid+' verified (4 checks)');notify('Operator verification complete for '+vr.rid+'. Ready for collection.');toast('Verified. Ready for collection.');render()}
 var b=e.target.closest('[data-adv]');if(b&&(Date.now()-load('opSession',0)>30*60000)){toast('Operator session expired. Switch to Operator mode and sign in again.');return}if(b&&b.dataset.confirm&&b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to confirm';toast(b.dataset.confirm);return}if(b){var id=+b.dataset.adv,st=b.dataset.st;var r=reports.filter(function(x){return x.id===id})[0];reports.forEach(function(x){if(x.id===id||(r&&x.id===r.matchId)){x.status=st;var prev=(x.hist&&x.hist.length)?x.hist[x.hist.length-1].h||'0':'0';var entry={s:st==='Exchanged'?'Resolved':st,t:new Date().toISOString()};entry.h=sha(prev+entry.s+entry.t+(x.rid||''));(x.hist=x.hist||[]).push(entry)}});save('reports',reports);notify('Report '+(r?r.rid:'')+' is now '+(st==='Exchanged'?'Resolved':st)+'.');toast('Marked '+st+'.');render()}
@@ -707,6 +707,7 @@ llTick();setInterval(llTick,1500);
 function llHeroNext(){try{var a=document.getElementById('home-next-day'),b=document.getElementById('hero-next-day'),c=document.getElementById('home-next-sub'),e=document.getElementById('hero-next-sub');if(a&&b&&a.textContent)b.textContent=a.textContent;if(c&&e)e.textContent=c.textContent;}catch(err){}}
 llHeroNext();setInterval(llHeroNext,1500);
 
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('report-modal').classList.remove('open')});
 </script>
 </body>
 </html>
