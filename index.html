@@ -474,8 +474,7 @@ h1,h2,h3{letter-spacing:-.01em}
 <div id="se-cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px"></div>
 <div class="frow"><div><label>Collection point</label><input id="se-point"></div><div><label>Collect timing</label><input id="se-collect" placeholder="5:30–8:30pm"></div><div><label>Washed clothes distribution timing</label><input id="se-give" placeholder="7:00–9:30pm"></div></div>
 <button class="btn" id="se-save" style="margin-top:12px">Save schedule changes</button> <button class="btn ghost" id="se-reset" style="margin-top:12px">Reset to original schedule</button>
-<p class="muted">Saving updates the schedule table and next laundry day for students on this device, and posts a schedule-change announcement.</p></div>
-<div class="card mt"><h3>Timing announcements</h3><div id="ann-box"><p class="muted">No timing announcements yet.</p></div></div>
+<p class="muted">Saving updates the schedule table and next laundry day for students on this device, and </p></div>
 </section>
 
 <!-- FEEDBACK -->
@@ -498,7 +497,6 @@ h1,h2,h3{letter-spacing:-.01em}
 </section>
 
 </div>
-<footer style="padding:0 22px 26px;max-width:1180px;margin:0 auto" class="muted">LaundryLink — Team 4, Creativity &amp; Innovation, IIM Bodh Gaya.</footer>
 </div>
 </div>
 
@@ -617,7 +615,7 @@ var pri={'Verified':0,'Matched':1,'Under Review':2,'Reported':3,'Closed':4};func
 function flagHTML(withBtn){return flags.map(function(f,i){var days=Math.max(0,Math.round((Date.now()-new Date(f.date))/86400000));var st=days>=5&&f.status!=='Collected'?'Escalated to operator':(f.status||'Awaiting Collection');return '<div class="item"><span class="pill flag">'+st+'</span> <b>'+esc(withBtn?f.who:f.who.split(',')[0])+'</b> <span class="muted">· laundry '+esc(f.date)+' · '+days+' day'+(days===1?'':'s')+' waiting'+(f.loc?' · stored: '+esc(f.loc):'')+(days>=5?' · <b>escalated (5+ days uncollected)</b>':'')+(st==='Reminder Sent'?' · student notified':' · not yet notified')+'</span>'+(withBtn?'<br>'+(st==='Awaiting Collection'?'<button class="btn small ghost" data-bag="'+i+'" data-next="Reminder Sent">Mark reminder sent</button> ':'')+'<button class="btn small ghost" data-unflag="'+i+'">Confirm collection</button>':'')+'</div>'}).join('')||'<p class="muted">No uncollected bags. All clear.</p>'}
 $('flag-list-student').innerHTML=flagHTML(false);$('flag-list-op').innerHTML=flagHTML(true);
 var an=anns.map(function(a){return '<div class="ann">'+(a.change?'<span class="pill flag">Schedule change</span> ':'')+'<b>Operator:</b> '+esc(a.text)+'</div>'}).join('')||'<p class="muted">No timing announcements yet. When the operator posts a schedule change, it will appear here and on the home page.</p>';
-$('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
+if($('ann-box'))$('ann-box').innerHTML=an;$('ann-list-op').innerHTML=an;
 var upd=an+notifs.slice(0,2).map(function(n){return '<div class="ann">'+esc(n.t)+'</div>'}).join('');$('home-announce').innerHTML=anns.length?'<div class="card mt" style="border-left:5px solid var(--amber)"><h3>Latest announcement</h3>'+anns.slice(0,2).map(function(a){return '<div class="ann">'+(a.change?'<span class="pill flag">Schedule change</span> ':'')+'<b>Operator:</b> '+esc(a.text)+'</div>'}).join('')+'</div>':'';
 $('home-updates').innerHTML=upd||'<div class="item" style="text-align:center;padding:22px"><b>No new announcements at the moment.</b><p class="muted">Next laundry day: <b>'+(nextLaundry()?fmtDay(nextLaundry().dt):'')+'</b>.</p><button class="btn small" data-goto="schedule">View schedule</button></div>';
 var df=defects.map(function(d,i){var st=d.status||(d.resolved?'Resolved':'Submitted');var cstages=['Submitted','Acknowledged','Under Investigation','Resolution Proposed','Resolved'];var ci=cstages.indexOf(st);var prog='<div class="stepper">'+cstages.map(function(s,j){return '<div class="'+(j<ci?'done':j===ci?'now':'')+'">'+s+'</div>'}).join('')+'</div>';return '<div class="item"><span class="pill '+pillCls(st)+'">'+st+'</span> <span class="pill id">'+esc(d.cid||'')+'</span> <b>'+esc(d.type)+'</b> — '+esc(d.kind)+'<br><span class="muted">Cloth tag: '+esc(d.tag)+' · '+esc(d.date)+(d.res?' · wants: '+esc(d.res):'')+'</span>'+prog+(d.photo?'<img src="'+d.photo+'" alt="Defect photo">':'')+(st==='Resolution Proposed'?'<br><button class="btn small" data-cstatus="'+i+'" data-next="Resolved">Confirm resolved</button>':'')+'</div>'}).join('')||'<p class="muted">No complaints yet</b><p class="muted">If clothes come back damaged, report it and track resolution here.</p><button class="btn small" data-goto="complaints">Report a defect</button></div>';
