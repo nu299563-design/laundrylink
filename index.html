@@ -445,7 +445,7 @@ h1,h2,h3{letter-spacing:-.01em}
 </div>
 </div>
 
-<div class="card mt"><h3>Audit trail</h3><div id="audit-log"></div></div>
+
 
 <div class="card mt"><h3>Feedback received</h3><div id="fb-list-op"><p class="muted">No feedback yet.</p></div></div>
 </div>
@@ -646,7 +646,6 @@ $('stu-kpis').innerHTML=kpi(mine.filter(function(r){return r.status!=='Exchanged
 var act=mine.map(function(r){return '<div class="item"><span class="pill id">'+esc(r.rid)+'</span> <b>'+(r.kind==='lost'?'Missing':'Found')+': '+esc(r.itemName||r.type)+'</b>'+(r.itemName?'':' — '+esc(r.colour))+' <span class="pill '+pillCls(r.status)+'">'+r.status+'</span><br><span class="muted">'+esc(r.date)+' · cloth tag '+esc(r.tag)+'</span></div>'}).join('')+myC.map(function(d){var st=d.status||'Submitted';return '<div class="item"><span class="pill id">'+esc(d.cid)+'</span> <b>Complaint: '+esc(d.type)+'</b> — '+esc(d.kind)+' <span class="pill '+pillCls(st)+'">'+st+'</span><br><span class="muted">'+esc(d.date)+'</span></div>'}).join('');
 if(act&&$('my-activity')){$('my-activity').innerHTML=act}else if($('my-activity')){var tl=[];reports.slice(0,3).forEach(function(r){tl.push({t:r.date,txt:(r.kind==='found'?'Found item reported':'Missing item reported')+' — '+r.type+', '+r.colour+' ('+r.rid+')'})});flags.slice(0,2).forEach(function(f){tl.push({t:f.date,txt:'Bag flagged uncollected — '+f.who})});anns.slice(0,1).forEach(function(a){tl.push({t:'',txt:'Operator: '+a.text})});$('my-activity').innerHTML='<p class="muted">Your recent laundry activity will appear here. Meanwhile, recent campus activity:</p><div class="tl">'+tl.map(function(x){return '<div><b>'+esc(x.txt)+'</b>'+(x.t?' <span class="muted">'+esc(x.t)+'</span>':'')+'</div>'}).join('')+'</div><button class="btn small" data-open-report="lost" style="margin-top:10px">Report Missing Item</button>'}
 var audit=[];reports.forEach(function(r){(r.hist||[]).forEach(function(hh){audit.push({id:r.rid,s:hh.s,t:hh.t,h:hh.h})})});defects.forEach(function(d){audit.push({id:d.cid,s:d.status||'Submitted',t:d.date})});load('audit',[]).forEach(function(e){audit.push({id:'LOG',s:e.what,t:e.t,h:e.h})});audit.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
-var vc=verifyChain();$('audit-log').innerHTML='<p class="muted">Chain check: '+(vc.ok?'intact ('+vc.n+' log entries verified)':'BROKEN at entry '+vc.at)+' · <button class="btn small ghost" id="verify-chain">Re-verify</button></p>'+audit.slice(0,12).map(function(a){return '<div class="ann"><b>'+esc(a.id)+'</b> → '+esc(a.s)+' <span class="muted">'+new Date(a.t).toLocaleString('en-IN')+(a.h?' · #'+esc(a.h.slice(0,8)):'')+'</span></div>'}).join('')||'<p class="muted">No actions yet.</p>';
 var unread=notifs.filter(function(n){return!n.read}).length;
 $('bell-dot').style.display=unread?'block':'none';$('bell-dot').textContent=unread;
 $('stu-notifs').innerHTML=notifs.slice(0,5).map(function(n){return '<div class="ann'+(n.read?'':' unread')+'">'+(n.read?'':'<span class="pill matched">New</span> ')+esc(n.t)+(n.at?'<span class="when">'+new Date(n.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'</span>':'')+'</div>'}).join('')||'<div class="item"><b>No new notifications.</b><p class="muted">No notifications yet.</p></div>';
